@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Agentic AI Systems — Interactive Course</title>
+<style>
+  :root{
+    --bg:#0f1115; --surface:#171a21; --surface-2:#1e222b; --border:#2a2f3a;
+    --text:#e7e9ee; --muted:#9aa3b2; --faint:#6b7280;
+    --accent:#7c9cff; --accent-2:#5b7cff; --accent-soft:#20263a;
+    --green:#4ecb8b; --amber:#e7b95b; --code-bg:#11141a;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Layout */
+  .app{display:flex; min-height:100vh}
+  .sidebar{
+    width:300px; flex:0 0 300px; background:var(--surface);
+    border-right:1px solid var(--border); position:sticky; top:0; height:100vh;
+    overflow-y:auto; padding:20px 16px;
+  }
+  .main{flex:1 1 auto; max-width:900px; margin:0 auto; padding:32px 28px 96px; width:100%}
+  @media (max-width:820px){
+    .app{flex-direction:column}
+    .sidebar{width:100%; height:auto; position:static; border-right:none; border-bottom:1px solid var(--border)}
+    .main{padding:24px 18px 72px}
+  }
+
+  /* Sidebar */
+  .brand{font-size:15px; font-weight:600; letter-spacing:.2px; margin:2px 6px 4px}
+  .brand small{display:block; color:var(--muted); font-weight:400; font-size:12px; margin-top:2px}
+  .progress-wrap{margin:14px 6px 18px}
+  .progress-track{height:8px; background:var(--surface-2); border-radius:999px; overflow:hidden}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--accent-2),var(--accent)); transition:width .35s ease}
+  .progress-label{font-size:12px; color:var(--muted); margin-top:6px}
+  .nav-item{
+    display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:9px;
+    cursor:pointer; color:var(--text); font-size:14px; border:1px solid transparent;
+  }
+  .nav-item:hover{background:var(--surface-2)}
+  .nav-item.active{background:var(--accent-soft); border-color:var(--border)}
+  .nav-num{
+    flex:0 0 24px; width:24px; height:24px; border-radius:7px; background:var(--surface-2);
+    display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted);
+  }
+  .nav-item.done .nav-num{background:rgba(78,203,139,.15); color:var(--green)}
+  .nav-title{flex:1 1 auto; line-height:1.3}
+  .nav-check{color:var(--green); font-size:13px; opacity:0}
+  .nav-item.done .nav-check{opacity:1}
+  .nav-section{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--faint); margin:16px 8px 6px}
+
+  /* Content */
+  .eyebrow{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:600}
+  h1{font-size:30px; line-height:1.2; margin:8px 0 8px}
+  h2{font-size:22px; margin:34px 0 12px}
+  h3{font-size:17px; margin:22px 0 8px}
+  p{margin:12px 0}
+  .lede{color:var(--muted); font-size:16px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0}
+  .chip{font-size:12px; padding:5px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--border); color:var(--muted)}
+  .chip strong{color:var(--text); font-weight:600}
+  .meta-row{display:flex; flex-wrap:wrap; gap:18px; margin:14px 0; color:var(--muted); font-size:14px}
+  .meta-row b{color:var(--text); font-weight:600}
+
+  ul.clean{margin:10px 0; padding-left:20px}
+  ul.clean li{margin:6px 0}
+
+  /* Lesson card */
+  .lesson{border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); margin:18px 0; overflow:hidden}
+  .lesson-head{display:flex; align-items:center; gap:12px; padding:16px 18px; cursor:pointer}
+  .lesson-head:hover{background:var(--surface-2)}
+  .badge{font-size:11px; padding:3px 8px; border-radius:6px; font-weight:600; letter-spacing:.03em}
+  .badge.concept{background:rgba(124,156,255,.14); color:var(--accent)}
+  .badge.handsOn{background:rgba(231,185,91,.14); color:var(--amber)}
+  .badge.assessment{background:rgba(78,203,139,.14); color:var(--green)}
+  .lesson-title{flex:1 1 auto; font-weight:600; font-size:16px}
+  .lesson-time{color:var(--faint); font-size:12px}
+  .chevron{color:var(--muted); transition:transform .2s ease}
+  .lesson.open .chevron{transform:rotate(90deg)}
+  .lesson-body{display:none; padding:0 18px 18px; border-top:1px solid var(--border)}
+  .lesson.open .lesson-body{display:block}
+  .obj{background:var(--surface-2); border-radius:10px; padding:12px 14px; margin:14px 0}
+  .obj .obj-label{font-size:12px; color:var(--muted); margin-bottom:4px}
+
+  /* Code */
+  pre{background:var(--code-bg); border:1px solid var(--border); border-radius:10px; padding:0; margin:14px 0; overflow:hidden}
+  .code-head{display:flex; align-items:center; justify-content:space-between; padding:8px 12px; border-bottom:1px solid var(--border); font-size:12px; color:var(--muted); background:var(--surface-2)}
+  .code-copy{background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:6px; padding:3px 9px; font-size:11px; cursor:pointer}
+  .code-copy:hover{color:var(--text); border-color:var(--accent)}
+  pre code{display:block; padding:14px; overflow-x:auto; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:13px; line-height:1.55; color:#d7dbe6; white-space:pre}
+
+  /* Resources */
+  .res-list{display:flex; flex-direction:column; gap:8px; margin:14px 0}
+  .res{display:flex; align-items:flex-start; gap:10px; padding:11px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface-2)}
+  .res-type{font-size:10px; font-weight:700; letter-spacing:.05em; padding:3px 7px; border-radius:5px; flex:0 0 auto; margin-top:1px}
+  .rt-video{background:rgba(231,185,91,.16); color:var(--amber)}
+  .rt-documentation,.rt-article{background:rgba(124,156,255,.16); color:var(--accent)}
+  .rt-course{background:rgba(78,203,139,.16); color:var(--green)}
+  .res-main{flex:1 1 auto; font-size:14px}
+  .res-main .res-note{color:var(--muted); font-size:13px; margin-top:2px}
+  .res-src{color:var(--faint); font-size:12px}
+
+  /* Milestone */
+  .milestone{border:1px solid var(--accent-2); border-radius:var(--radius); background:linear-gradient(180deg,rgba(91,124,255,.08),transparent); padding:18px; margin:24px 0}
+  .milestone .m-eyebrow{font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--accent); font-weight:600}
+  .milestone h3{margin:6px 0 10px}
+  .m-field{margin:10px 0}
+  .m-field .k{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
+  .checkline{display:flex; align-items:flex-start; gap:10px; margin:8px 0; cursor:pointer}
+  .checkline input{margin-top:4px; accent-color:var(--accent); width:16px; height:16px; flex:0 0 auto}
+
+  .completebar{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:26px; padding:16px 18px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+  .btn{background:var(--accent-2); color:#fff; border:none; border-radius:9px; padding:10px 16px; font-size:14px; font-weight:600; cursor:pointer}
+  .btn:hover{background:var(--accent)}
+  .btn.ghost{background:transparent; border:1px solid var(--border); color:var(--text)}
+  .btn.ghost:hover{border-color:var(--accent)}
+  .navbtns{display:flex; justify-content:space-between; gap:12px; margin-top:28px}
+  .callout{border-left:3px solid var(--accent); background:var(--surface); padding:12px 16px; border-radius:0 10px 10px 0; margin:16px 0; color:var(--muted); font-size:14px}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Building Agentic AI Systems<small>Self-paced · build Repo Copilot as you go</small></div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0% complete</div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ */
+/* Course data (authored content — modules, lessons, code, resources)  */
+/* ------------------------------------------------------------------ */
+const COURSE = {
+  title: "Building Agentic AI Systems",
+  tagline: "Go from a single LLM call to a deployed, multi-agent codebase assistant.",
+  level: "Intermediate", hours: 40, language: "English",
+  description: [
+    "The bar for what AI-powered agents can do keeps rising: they don't just chat, they use tools, retrieve and refine information, and execute complex objectives at scale. This course teaches you to build those systems — and you learn by building one.",
+    "Across eight modules you design structured tool interfaces, add retrieval and knowledge graphs, orchestrate multiple agents with LangGraph, evaluate and trace your runs, and deploy a multi-tenant agent API. Every module adds a milestone to a single capstone: Repo Copilot, a multi-agent codebase assistant."
+  ],
+  objectives: [
+    "Understand the strengths and limits of LLMs and why agent paradigms help",
+    "Produce structured outputs for reliable function calls and API integrations",
+    "Build retrieval and knowledge-graph tooling for domain knowledge",
+    "Orchestrate multi-agent systems with LangGraph",
+    "Evaluate, trace and scale agents into a deployable API"
+  ],
+  prerequisites: [
+    "Intermediate Python (OOP and common libraries)",
+    "Introductory deep learning (attention and transformers)",
+    "Comfort using an API and the command line"
+  ],
+  skills: ["Designing tools & structured outputs","Building retrieval systems","Orchestrating multi-agent graphs","Evaluating & tracing agents","Deploying agent APIs","Designing codebase agents"],
+  technologies: [
+    {name:"Python",cat:"language"},{name:"Claude API",cat:"platform"},{name:"LangGraph",cat:"framework"},
+    {name:"LangChain",cat:"framework"},{name:"Langfuse",cat:"platform"},{name:"FastAPI",cat:"framework"},
+    {name:"Chroma",cat:"library"},{name:"Tree-sitter",cat:"library"}
+  ],
+  heroVideo: {title:"Multi-agent systems: a complete hands-on guide", url:"https://www.youtube.com/watch?v=RXOvZIn-oSA"},
+  modules: [
+    {
+      n:1, title:"Foundations of agents & LLMs",
+      summary:"What LLMs can and cannot do, and the agent loop that turns a model into something that acts.",
+      objectives:["Explain LLM strengths and limitations","Describe an agent as a goal, tools and a loop","Run a minimal single-call agent"],
+      lessons:[
+        {title:"Why agents? LLM strengths and limits", type:"concept", time:60,
+         objectives:["Explain what LLMs are good and bad at","Describe an agent as a goal, tools and a loop"],
+         body:[
+           {t:"Large language models are astonishing pattern completers, but on their own they are stateless, cannot take actions, and will happily invent facts. Understanding those limits is the whole reason agents exist."},
+           {t:"An agent is a simple idea: give the model a goal, a set of tools, and a loop. It decides what to do next, we run the tool, feed back the result, and repeat until the goal is met. Everything else in this course refines that loop."}
+         ],
+         resources:[
+           {title:"Building Effective AI Agents", type:"article", url:"https://www.anthropic.com/research/building-effective-agents", source:"Anthropic", note:"The mental model for when to use a workflow vs. an agent. Read this first."},
+           {title:"LangGraph: agent orchestration framework", type:"documentation", url:"https://www.langchain.com/langgraph", source:"LangChain", note:"What LangGraph is and why graphs beat ad-hoc control flow."}
+         ]},
+        {title:"Your first repo Q&A call", type:"handsOn", time:90,
+         objectives:["Call the Claude API","Feed a file into the prompt and get an answer"],
+         body:[
+           {t:"Let's make the loop concrete with the smallest possible version: read one file and answer a question about it."},
+           {code:{lang:"python", file:"copilot.py", code:`import anthropic, sys, pathlib
+
+client = anthropic.Anthropic()
+path, question = sys.argv[1], sys.argv[2]
+source = pathlib.Path(path).read_text()
+
+msg = client.messages.create(
+    model="claude-sonnet-5",  # current Sonnet; swap for your chosen Claude model
+    max_tokens=1024,
+    messages=[{
+        "role": "user",
+        "content": f"File {path}:\\n\\n{source}\\n\\nQuestion: {question}",
+    }],
+)
+print(msg.content[0].text)`}},
+           {t:"Run it with a file and a question. This is Repo Copilot, milestone 1 — everything from here adds tools, retrieval and collaboration around this core."}
+         ],
+         resources:[
+           {title:"Anthropic Academy: Build with Claude", type:"course", url:"https://www.anthropic.com/learn/build-with-claude", source:"Anthropic", note:"Structured outputs and tool use, hands-on with the Claude API."}
+         ]}
+      ],
+      milestone:{title:"M1 · Minimal repo Q&A CLI",
+        goal:"Build a command-line tool that loads a source file and answers plain-English questions about it with a single Claude call.",
+        deliverable:"A copilot ask <file> <question> CLI that prints an answer.",
+        criteria:["Reads a file and includes it in the prompt","Returns a relevant answer to a question about the code","Fails gracefully when the file is missing"]}
+    },
+    {
+      n:2, title:"Structured outputs & tool schemas",
+      summary:"Bottleneck the model through schemas so its decisions become validated, machine-parseable actions.",
+      objectives:["Explain why structured output matters","Define tool schemas","Validate and repair model output"],
+      lessons:[
+        {title:"From free text to structured actions", type:"concept", time:60,
+         objectives:["Explain why structured output matters","Describe the schema bottleneck"],
+         body:[
+           {t:"Free text is fine for a demo and a disaster in production. If the model sometimes says 'I'll read config.py' and sometimes 'let me check the config', your code cannot reliably act on it."},
+           {t:"The fix is to bottleneck the model through a schema. Instead of prose, it emits a structured action — a tool name plus typed arguments — that your code validates and executes deterministically."}
+         ],
+         resources:[
+           {title:"Writing effective tools for AI agents", type:"article", url:"https://www.anthropic.com/engineering/writing-tools-for-agents", source:"Anthropic", note:"How to design the agent-computer interface so tool calls actually work."},
+           {title:"Anthropic Academy: Build with Claude", type:"course", url:"https://www.anthropic.com/learn/build-with-claude", source:"Anthropic", note:"Hands-on with tool use and structured output."}
+         ]},
+        {title:"Define and validate tool schemas", type:"handsOn", time:90,
+         objectives:["Write tool schemas","Validate model output against them"],
+         body:[
+           {t:"Define the actions your agent may take as tool schemas, then validate every response against them."},
+           {code:{lang:"json", file:"read_file.tool.json", code:`{
+  "name": "read_file",
+  "description": "Read a file from the repository.",
+  "input_schema": {
+    "type": "object",
+    "properties": {"path": {"type": "string"}},
+    "required": ["path"]
+  }
+}`}},
+           {t:"Pass these tools to the model and it returns a tool_use block with structured input you can trust. Reject or repair anything that does not match the schema — never act on unvalidated output."}
+         ],
+         resources:[
+           {title:"Writing effective tools for AI agents", type:"article", url:"https://www.anthropic.com/engineering/writing-tools-for-agents", source:"Anthropic", note:"Tool design patterns that make validation easy."}
+         ]}
+      ],
+      milestone:{title:"M2 · Structured action layer",
+        goal:"Replace free-text answers with structured tool calls: the agent chooses between read_file, list_dir and search and returns validated JSON.",
+        deliverable:"A schema plus parser that turns model output into a typed, validated action object.",
+        criteria:["Tool schemas defined for read_file, list_dir and search","Model output is validated against the schema","Invalid output is rejected or repaired, never silently used"]}
+    },
+    {
+      n:3, title:"Environment tooling & filesystem access",
+      summary:"Design and implement the tools that let the agent observe and act on a real repository.",
+      objectives:["Design a clean agent-computer interface","Implement file, search and test tools","Feed tool results back into the loop"],
+      lessons:[
+        {title:"The agent-computer interface", type:"concept", time:60,
+         objectives:["Define the ACI","Explain why tool quality dominates outcomes"],
+         body:[
+           {t:"The agent-computer interface (ACI) is the set of tools you expose. It is the highest-leverage part of the system: good tools make a mediocre model useful; bad tools make a great model useless."},
+           {t:"Design tools the way you would design an API for a careful but literal junior engineer: clear names, a small surface area, and helpful error messages returned as observations the model can reason about."}
+         ],
+         resources:[
+           {title:"Writing effective tools for AI agents", type:"article", url:"https://www.anthropic.com/engineering/writing-tools-for-agents", source:"Anthropic", note:"The reference for tool design."},
+           {title:"Effective context engineering for AI agents", type:"article", url:"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", source:"Anthropic", note:"Managing what the model sees — the highest-leverage skill."}
+         ]},
+        {title:"Implement filesystem and test tools", type:"handsOn", time:120,
+         objectives:["Implement read, list, search and test tools","Feed tool results back into the loop"],
+         body:[
+           {t:"Implement the four tools your codebase agent needs and wire them into the loop."},
+           {code:{lang:"python", file:"tools.py", code:`import pathlib, subprocess
+
+def read_file(path):
+    return pathlib.Path(path).read_text()
+
+def list_dir(path="."):
+    return [str(p) for p in pathlib.Path(path).iterdir()]
+
+def search(query):
+    return subprocess.run(["rg", "-n", query], capture_output=True, text=True).stdout
+
+def run_tests():
+    r = subprocess.run(["pytest", "-q"], capture_output=True, text=True)
+    return r.stdout + r.stderr`}},
+           {t:"Return each tool result to the model as the next message, then let it choose the following action. That read-act-observe cycle is the agent loop from module 1, now grounded in a real repository."}
+         ],
+         resources:[
+           {title:"Effective context engineering for AI agents", type:"article", url:"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", source:"Anthropic", note:"How to keep tool output focused and useful."}
+         ]}
+      ],
+      milestone:{title:"M3 · Real codebase tools",
+        goal:"Implement the tools for real — read files, list directories, grep the repo and run the tests — wired into the agent loop.",
+        deliverable:"A tool layer the agent can call to observe and act on an actual repository.",
+        criteria:["read_file, list_dir, search and run_tests execute against a real repo","The loop calls a tool, feeds the result back, and continues","Tool errors are returned to the model as observations"]}
+    },
+    {
+      n:4, title:"Retrieval & RAG over the codebase",
+      summary:"Embed the repo and retrieve only the snippets that matter for the task at hand.",
+      objectives:["Explain semantic retrieval for code","Chunk and embed a repository","Expose retrieval as a tool"],
+      lessons:[
+        {title:"Semantic retrieval for code", type:"concept", time:60,
+         objectives:["Explain why retrieval beats stuffing context","Describe embedding-based search"],
+         body:[
+           {t:"Your agent cannot fit a whole codebase in its context window, and dumping files in wastes tokens and attention. Retrieval solves this: fetch only the snippets relevant to the task."},
+           {t:"Semantic search embeds code and queries into vectors, so 'where do we validate tokens?' finds the auth module even if it never uses the word 'token'. This is retrieval-augmented generation applied to code."}
+         ],
+         resources:[
+           {title:"RAG Tutorial 2025: complete introduction", type:"video", url:"https://www.youtube.com/watch?v=63B-3rqRFbQ", source:"YouTube", minutes:40, note:"Retrieval-augmented generation from scratch with a vector database."}
+         ]},
+        {title:"Index the repo with embeddings and Chroma", type:"handsOn", time:120,
+         objectives:["Chunk and embed a repository","Expose retrieval as a tool"],
+         body:[
+           {t:"Chunk the repo, embed the chunks, and store them in a vector database you can query."},
+           {code:{lang:"python", file:"retrieval.py", code:`import chromadb, pathlib
+
+col = chromadb.Client().create_collection("repo")
+for path in repo_files:
+    text = pathlib.Path(path).read_text()
+    for i, chunk in enumerate(chunk_code(text)):
+        col.add(ids=[f"{path}:{i}"], documents=[chunk],
+                metadatas=[{"path": path}])
+
+def search_code(query, k=5):
+    return col.query(query_texts=[query], n_results=k)`}},
+           {t:"Expose search_code as a tool. Now the agent retrieves relevant code before it answers — milestone 4 of Repo Copilot."}
+         ],
+         resources:[
+           {title:"RAG Tutorial 2025: complete introduction", type:"video", url:"https://www.youtube.com/watch?v=63B-3rqRFbQ", source:"YouTube", minutes:40, note:"Follow along to build your first vector index."}
+         ]}
+      ],
+      milestone:{title:"M4 · Semantic code search tool",
+        goal:"Index the repository with embeddings in Chroma and expose a search_code tool that retrieves the most relevant chunks for a query.",
+        deliverable:"A retrieval tool that returns ranked code snippets for a natural-language query.",
+        criteria:["The repo is chunked and embedded into a vector store","search_code returns relevant snippets with file and line info","The agent retrieves before it answers"]}
+    },
+    {
+      n:5, title:"Knowledge graphs & code structure",
+      summary:"Model code as a graph to answer structural questions that retrieval alone can't.",
+      objectives:["Contrast retrieval and graph queries","Extract symbols and call edges","Add graph-aware tools"],
+      lessons:[
+        {title:"Modeling code as a graph", type:"concept", time:60,
+         objectives:["Contrast retrieval with graph queries","Explain symbol and call graphs"],
+         body:[
+           {t:"Retrieval finds code that looks similar. It cannot answer 'what breaks if I change this function?' — that is a structural question about relationships."},
+           {t:"Model the codebase as a graph: nodes are symbols (functions, classes) and edges are calls, imports and references. Graph queries then answer questions embeddings can't."}
+         ],
+         resources:[
+           {title:"Effective context engineering for AI agents", type:"article", url:"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", source:"Anthropic", note:"Structured context, including graph-derived facts, sharpens the agent."}
+         ]},
+        {title:"Build a symbol graph with tree-sitter", type:"handsOn", time:150,
+         objectives:["Parse source with tree-sitter","Extract symbols and call edges"],
+         body:[
+           {t:"Use tree-sitter to parse source into a syntax tree, then extract symbols and call edges."},
+           {code:{lang:"python", file:"graph.py", code:`from tree_sitter_languages import get_parser
+
+parser = get_parser("python")
+tree = parser.parse(pathlib.Path(path).read_bytes())
+# Walk tree.root_node to collect function defs and call sites,
+# then store edges as caller -> callee.
+edges = extract_call_edges(tree.root_node)`}},
+           {t:"With the graph built, add find_references and who_calls tools. The agent now combines semantic retrieval (what is relevant) with graph traversal (what is connected)."}
+         ],
+         resources:[
+           {title:"Workflows and agents", type:"documentation", url:"https://docs.langchain.com/oss/python/langgraph/workflows-agents", source:"LangChain", note:"Patterns for composing tools like graph lookups into a workflow."}
+         ]}
+      ],
+      milestone:{title:"M5 · Graph-aware retrieval",
+        goal:"Parse the codebase with tree-sitter to build a symbol and dependency graph, then add who_calls and find_references tools.",
+        deliverable:"A code graph plus tools that answer structural questions retrieval alone cannot.",
+        criteria:["Symbols and call edges are extracted for the target language","find_references and who_calls return correct results","The agent combines graph and semantic retrieval"]}
+    },
+    {
+      n:6, title:"Multi-agent orchestration with LangGraph",
+      summary:"Compose planner, coder and reviewer agents into a stateful LangGraph workflow.",
+      objectives:["Decompose a task across specialized agents","Model agents as graph nodes with shared state","Route control flow with edges and conditions"],
+      lessons:[
+        {title:"Decomposing work across agents", type:"concept", time:60,
+         objectives:["Explain specialization of agents","Describe agents as graph nodes with shared state"],
+         body:[
+           {t:"One agent doing everything gets confused. Splitting the work into specialists — a planner, a coder and a reviewer — keeps each prompt focused and each step inspectable."},
+           {t:"In LangGraph, each agent is a node, edges define who runs next, and a shared state object carries the task, the plan and the diff between them. This is the orchestration backbone of Repo Copilot."}
+         ],
+         resources:[
+           {title:"LangGraph: multi-agent workflows", type:"article", url:"https://www.langchain.com/blog/langgraph-multi-agent-workflows", source:"LangChain", note:"How to wire multiple agents as nodes with shared state."},
+           {title:"Multi-agent systems: a complete hands-on guide", type:"video", url:"https://www.youtube.com/watch?v=RXOvZIn-oSA", source:"YouTube", minutes:50, note:"Design patterns for multi-agent systems, built live."},
+           {title:"Introduction to LangGraph (LangChain Academy)", type:"course", url:"https://academy.langchain.com/courses/intro-to-langgraph", source:"LangChain", minutes:240, note:"Free structured course; the fastest way to get fluent."}
+         ]},
+        {title:"Planner, coder and reviewer in LangGraph", type:"handsOn", time:150,
+         objectives:["Compose agents into a graph","Route control flow with conditions"],
+         body:[
+           {t:"Compose the three agents into a graph with shared state."},
+           {code:{lang:"python", file:"graph_app.py", code:`from langgraph.graph import StateGraph, END
+
+g = StateGraph(CopilotState)
+g.add_node("planner", planner)
+g.add_node("coder", coder)
+g.add_node("reviewer", reviewer)
+g.set_entry_point("planner")
+g.add_edge("planner", "coder")
+g.add_edge("coder", "reviewer")
+g.add_conditional_edges(
+    "reviewer",
+    lambda s: "coder" if s.changes_requested else END,
+)
+app = g.compile()`}},
+           {t:"The reviewer can loop back to the coder until the change passes. You now have a multi-agent system that plans, edits and reviews a code change."}
+         ],
+         resources:[
+           {title:"Multi-agent workflows: researcher, writer & critic", type:"video", url:"https://www.youtube.com/watch?v=kb0sbxw3wNc", source:"YouTube", minutes:35, note:"A concrete LangChain + LangGraph multi-agent walkthrough."},
+           {title:"LangGraph 0.3: prebuilt agents", type:"article", url:"https://blog.langchain.com/langgraph-0-3-release-prebuilt-agents/", source:"LangChain", note:"Supervisor and prebuilt patterns you can start from."}
+         ]}
+      ],
+      milestone:{title:"M6 · Multi-agent Repo Copilot",
+        goal:"Compose planner, coder and reviewer agents into a LangGraph graph with shared state so a task flows plan, edit, review.",
+        deliverable:"A LangGraph app that turns a task into a proposed, reviewed code change.",
+        criteria:["Three specialized nodes share one state object","Control flow routes between them via edges and conditions","A task produces a diff plus a review verdict"]}
+    },
+    {
+      n:7, title:"Concurrency, evaluation & the data flywheel",
+      summary:"Make runs observable and measurable with tracing, evaluation and parallelism.",
+      objectives:["Trace agent runs end to end","Build a task-success eval set","Parallelize independent work"],
+      lessons:[
+        {title:"Parallelism, evals and the data flywheel", type:"concept", time:60,
+         objectives:["Explain tracing vs evaluation","Describe the data flywheel"],
+         body:[
+           {t:"You can't improve what you can't see. Tracing records every tool call and agent step; evaluation scores whether the run actually succeeded."},
+           {t:"Together they create a data flywheel: real runs become traces, traces become an eval set, the eval set catches regressions, and you iterate with confidence. Parallelizing independent retrievals also cuts latency."}
+         ],
+         resources:[
+           {title:"Get started with tracing", type:"documentation", url:"https://langfuse.com/docs/observability/get-started", source:"Langfuse", note:"The basics of spans, traces and scores."}
+         ]},
+        {title:"Trace and evaluate with Langfuse", type:"handsOn", time:120,
+         objectives:["Add tracing with one callback","Run a headless eval set"],
+         body:[
+           {t:"Add Langfuse tracing with a single callback, then run an eval set headless."},
+           {code:{lang:"python", file:"trace.py", code:`from langfuse.langchain import CallbackHandler
+
+handler = CallbackHandler()
+result = app.invoke(task, config={"callbacks": [handler]})
+# In Langfuse: inspect the trace, then score whether the tests passed
+# to build a task-success metric across your eval set.`}},
+           {t:"Now every run is observable and every change is measurable — milestone 7. This is also where your installed Langfuse connector pays off."}
+         ],
+         resources:[
+           {title:"Open-source observability for LangGraph", type:"documentation", url:"https://langfuse.com/guides/cookbook/integration_langgraph", source:"Langfuse", note:"Drop-in tracing via a single callback handler."},
+           {title:"Trace and evaluate LangGraph agents", type:"documentation", url:"https://langfuse.com/guides/cookbook/example_langgraph_agents", source:"Langfuse", note:"Online and offline evaluation for agent runs."}
+         ]}
+      ],
+      milestone:{title:"M7 · Eval harness + tracing",
+        goal:"Add Langfuse tracing to every run and build a small evaluation set that scores whether the agent completed each task.",
+        deliverable:"Traced runs in Langfuse plus a repeatable eval that reports a task-success score.",
+        criteria:["Each run produces a Langfuse trace of tool calls and agents","An eval set of tasks runs headless","A success metric (e.g. tests pass) is reported per task"]}
+    },
+    {
+      n:8, title:"Scaling & a multi-tenant agent API",
+      summary:"Turn the agent into a deployable, multi-tenant service.",
+      objectives:["Separate agent logic from the API boundary","Isolate tenants and secrets","Deploy an observable agent API"],
+      lessons:[
+        {title:"From script to service", type:"concept", time:60,
+         objectives:["Separate agent logic from the API boundary","Explain multi-tenant isolation"],
+         body:[
+           {t:"A script on your laptop isn't a product. Turning the agent into a service means handling concurrent requests, isolating tenants, and keeping keys and state separate."},
+           {t:"Keep the agent logic untouched and wrap it in an API boundary. Each request carries a tenant identity that scopes its repo access, vector store and traces."}
+         ],
+         resources:[
+           {title:"Building Effective AI Agents", type:"article", url:"https://www.anthropic.com/research/building-effective-agents", source:"Anthropic", note:"Keep the system as simple as the job allows — even at scale."}
+         ]},
+        {title:"Wrap the agent in a FastAPI multi-tenant API", type:"handsOn", time:150,
+         objectives:["Expose the agent over HTTP","Scope requests per tenant"],
+         body:[
+           {t:"Expose the multi-agent system over HTTP with FastAPI."},
+           {code:{lang:"python", file:"api.py", code:`from fastapi import FastAPI
+
+api = FastAPI()
+
+@api.post("/copilot/{tenant}/run")
+def run(tenant: str, task: Task):
+    ctx = tenant_context(tenant)  # scoped repo, store, keys, traces
+    return app.invoke(task.dict(), config=ctx)`}},
+           {t:"Add auth, per-tenant rate limits and deploy. Finishing this milestone means your niche project — a multi-agent codebase assistant — is live and callable."}
+         ],
+         resources:[
+           {title:"Open-source observability for LangGraph", type:"documentation", url:"https://langfuse.com/guides/cookbook/integration_langgraph", source:"Langfuse", note:"Keep production traces flowing once you deploy."}
+         ]}
+      ],
+      milestone:{title:"M8 · Deployable Repo Copilot API",
+        goal:"Wrap the multi-agent system in a FastAPI service with per-tenant isolation so it can be called over HTTP.",
+        deliverable:"A running API that accepts a repo and task and returns the agent's work, ready to deploy.",
+        criteria:["A POST endpoint accepts a task and returns the result","Per-tenant state and keys are isolated","Traces and errors are observable in production"]}
+    }
+  ],
+  capstone:{
+    title:"Repo Copilot — a multi-agent codebase assistant",
+    tagline:"An agent that plans, retrieves, edits, tests and reviews changes to a real codebase — served as an API.",
+    problem:"Developers spend hours reading unfamiliar code, tracing call paths and making careful edits. Repo Copilot does the legwork: it understands a repository, proposes a change for a given task, runs the tests, and explains its reasoning — all behind a deployable API.",
+    tech:["Python","Claude API","LangGraph","LangChain","Chroma","Tree-sitter","Langfuse","FastAPI"],
+    success:[
+      "Given a task, it produces a plan and a concrete diff",
+      "It retrieves relevant code via semantic and graph search before editing",
+      "It runs the test suite and reports the results",
+      "Every run is traced and scored",
+      "It runs as a multi-tenant API you can deploy"
+    ],
+    finalDeliverable:"By the end you have a working, traced, multi-agent codebase assistant exposed over HTTP — a portfolio-ready, niche project that shows you can design agent tools, retrieval, orchestration, evaluation and deployment end to end."
+  }
+};
+
+/* ------------------------------------------------------------------ */
+/* Progress persistence                                                */
+/* ------------------------------------------------------------------ */
+const STORE_KEY = "agentCourseProgress.v1";
+function loadProgress(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; } }
+function saveProgress(p){ try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch(e){} }
+let progress = loadProgress();
+
+// Build the list of trackable items (2 lessons + 1 milestone per module).
+function moduleItemIds(m){
+  const ids = m.lessons.map((_,i)=>`m${m.n}-l${i}`);
+  ids.push(`m${m.n}-ms`);
+  return ids;
+}
+const ALL_IDS = COURSE.modules.flatMap(moduleItemIds);
+function isDone(id){ return !!progress[id]; }
+function setDone(id,val){ progress[id]=val; if(!val) delete progress[id]; saveProgress(progress); refreshProgress(); }
+function moduleComplete(m){ return moduleItemIds(m).every(isDone); }
+
+function refreshProgress(){
+  const done = ALL_IDS.filter(isDone).length;
+  const pct = Math.round(done/ALL_IDS.length*100);
+  document.getElementById("progressFill").style.width = pct+"%";
+  document.getElementById("progressLabel").textContent = pct+"% complete · "+done+"/"+ALL_IDS.length+" items";
+  document.querySelectorAll(".nav-item[data-mod]").forEach(el=>{
+    const m = COURSE.modules[+el.dataset.mod];
+    el.classList.toggle("done", moduleComplete(m));
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Rendering                                                           */
+/* ------------------------------------------------------------------ */
+const RT_LABEL = {video:"VIDEO", documentation:"DOCS", article:"READ", course:"COURSE"};
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+let current = "overview";
+
+function buildNav(){
+  const nav = document.getElementById("nav");
+  let html = "";
+  html += navItem("overview", "Overview", "★", null);
+  html += `<div class="nav-section">Modules</div>`;
+  COURSE.modules.forEach((m,i)=>{
+    html += navItem("mod-"+i, m.title, m.n, i);
+  });
+  html += `<div class="nav-section">Project</div>`;
+  html += navItem("capstone", "Capstone: Repo Copilot", "✦", null);
+  nav.innerHTML = html;
+  nav.querySelectorAll(".nav-item").forEach(el=>{
+    el.addEventListener("click", ()=>go(el.dataset.view));
+  });
+}
+function navItem(view, title, num, modIdx){
+  const dm = modIdx!==null ? `data-mod="${modIdx}"` : "";
+  return `<div class="nav-item" data-view="${view}" ${dm}>
+    <span class="nav-num">${num}</span>
+    <span class="nav-title">${esc(title)}</span>
+    <span class="nav-check">✓</span>
+  </div>`;
+}
+
+function go(view){
+  current = view;
+  document.querySelectorAll(".nav-item").forEach(el=>el.classList.toggle("active", el.dataset.view===view));
+  const main = document.getElementById("main");
+  if(view==="overview") main.innerHTML = renderOverview();
+  else if(view==="capstone") main.innerHTML = renderCapstone();
+  else if(view.startsWith("mod-")) main.innerHTML = renderModule(+view.split("-")[1]);
+  window.scrollTo(0,0);
+  wireInteractions();
+  refreshProgress();
+}
+
+function renderOverview(){
+  const c = COURSE;
+  const chips = c.technologies.map(t=>`<span class="chip"><strong>${esc(t.name)}</strong></span>`).join("");
+  return `
+    <div class="eyebrow">Self-paced course</div>
+    <h1>${esc(c.title)}</h1>
+    <p class="lede">${esc(c.tagline)}</p>
+    <div class="meta-row">
+      <span><b>Level:</b> ${c.level}</span>
+      <span><b>Est. time:</b> ~${c.hours} hours</span>
+      <span><b>Modules:</b> ${c.modules.length}</span>
+      <span><b>Language:</b> ${c.language}</span>
+    </div>
+    <div class="chips">${chips}</div>
+    ${c.description.map(p=>`<p>${esc(p)}</p>`).join("")}
+    <div class="callout"><b>How this works:</b> each module pairs concept + hands-on lessons with a build milestone. Complete the milestones in order and you finish the capstone — Repo Copilot — with them.</div>
+    <h2>What you'll learn</h2>
+    <ul class="clean">${c.objectives.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>
+    <h2>Skills you'll gain</h2>
+    <div class="chips">${c.skills.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
+    <h2>Prerequisites</h2>
+    <ul class="clean">${c.prerequisites.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+    <h2>Start here</h2>
+    <p>Warm up with the overview video, then open Module 1 in the sidebar.</p>
+    <div class="res-list">
+      <a class="res" href="${c.heroVideo.url}" target="_blank" rel="noopener">
+        <span class="res-type rt-video">VIDEO</span>
+        <span class="res-main">${esc(c.heroVideo.title)}<div class="res-src">YouTube</div></span>
+      </a>
+    </div>
+    <div class="navbtns"><span></span><button class="btn" onclick="go('mod-0')">Begin Module 1 →</button></div>
+  `;
+}
+
+function renderModule(idx){
+  const m = COURSE.modules[idx];
+  let html = `
+    <div class="eyebrow">Module ${m.n} of ${COURSE.modules.length}</div>
+    <h1>${esc(m.title)}</h1>
+    <p class="lede">${esc(m.summary)}</p>
+    <div class="obj"><div class="obj-label">By the end of this module you can</div>
+      <ul class="clean">${m.objectives.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
+    <h2>Lessons</h2>
+  `;
+  m.lessons.forEach((les,i)=>{
+    const id = `m${m.n}-l${i}`;
+    html += renderLesson(les, id, i);
+  });
+  html += renderMilestone(m, idx);
+
+  const prev = idx>0 ? `<button class="btn ghost" onclick="go('mod-${idx-1}')">← Module ${idx}</button>` : `<button class="btn ghost" onclick="go('overview')">← Overview</button>`;
+  const next = idx<COURSE.modules.length-1 ? `<button class="btn" onclick="go('mod-${idx+1}')">Module ${idx+2} →</button>` : `<button class="btn" onclick="go('capstone')">See the capstone →</button>`;
+  html += `<div class="navbtns">${prev}${next}</div>`;
+  return html;
+}
+
+function renderLesson(les, id, i){
+  const done = isDone(id);
+  const body = les.body.map(b=>{
+    if(b.t) return `<p>${esc(b.t)}</p>`;
+    if(b.code){
+      const cd = b.code;
+      return `<pre><div class="code-head"><span>${esc(cd.file||cd.lang)}</span><button class="code-copy" data-copy="${encodeURIComponent(cd.code)}">Copy</button></div><code>${esc(cd.code)}</code></pre>`;
+    }
+    return "";
+  }).join("");
+  const res = les.resources && les.resources.length ? `
+    <h3>Resources</h3>
+    <div class="res-list">${les.resources.map(r=>renderResource(r)).join("")}</div>` : "";
+  const obj = les.objectives && les.objectives.length ? `<div class="obj"><div class="obj-label">Lesson objectives</div><ul class="clean">${les.objectives.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>` : "";
+  return `
+    <div class="lesson${i===0?' open':''}" data-lesson="${id}">
+      <div class="lesson-head">
+        <span class="badge ${les.type}">${les.type==='handsOn'?'HANDS-ON':les.type.toUpperCase()}</span>
+        <span class="lesson-title">${esc(les.title)}</span>
+        <span class="lesson-time">${les.time} min</span>
+        <span class="chevron">›</span>
+      </div>
+      <div class="lesson-body">
+        ${obj}${body}${res}
+        <label class="checkline"><input type="checkbox" data-check="${id}" ${done?'checked':''}> <span>Mark this lesson complete</span></label>
+      </div>
+    </div>`;
+}
+
+function renderResource(r){
+  const cls = "rt-"+r.type;
+  const label = RT_LABEL[r.type] || r.type.toUpperCase();
+  const mins = r.minutes ? ` · ${r.minutes} min` : "";
+  return `<a class="res" href="${r.url}" target="_blank" rel="noopener">
+    <span class="res-type ${cls}">${label}</span>
+    <span class="res-main">${esc(r.title)}
+      ${r.note?`<div class="res-note">${esc(r.note)}</div>`:""}
+      <div class="res-src">${esc(r.source||"")}${mins}</div>
+    </span>
+  </a>`;
+}
+
+function renderMilestone(m, idx){
+  const id = `m${m.n}-ms`;
+  const done = isDone(id);
+  return `
+    <div class="milestone">
+      <div class="m-eyebrow">Build milestone · adds to Repo Copilot</div>
+      <h3>${esc(m.milestone.title)}</h3>
+      <div class="m-field"><div class="k">Goal</div><div>${esc(m.milestone.goal)}</div></div>
+      <div class="m-field"><div class="k">Deliverable</div><div>${esc(m.milestone.deliverable)}</div></div>
+      <div class="m-field"><div class="k">Done when</div>
+        <div id="crit-${idx}">${m.milestone.criteria.map((c,ci)=>`
+          <label class="checkline"><input type="checkbox" data-crit="${id}::${ci}"> <span>${esc(c)}</span></label>`).join("")}</div>
+      </div>
+      <label class="checkline" style="margin-top:12px"><input type="checkbox" data-check="${id}" ${done?'checked':''}> <span><b>Milestone complete</b></span></label>
+    </div>`;
+}
+
+function renderCapstone(){
+  const c = COURSE.capstone;
+  return `
+    <div class="eyebrow">Capstone project</div>
+    <h1>${esc(c.title)}</h1>
+    <p class="lede">${esc(c.tagline)}</p>
+    <h2>The problem</h2>
+    <p>${esc(c.problem)}</p>
+    <h2>Tech stack</h2>
+    <div class="chips">${c.tech.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>
+    <h2>The build path</h2>
+    <div class="callout">You don't build this at the end — you build it one milestone per module. Here's the whole path:</div>
+    <div class="res-list">${COURSE.modules.map((m,i)=>`
+      <div class="res">
+        <span class="res-type ${moduleComplete(m)?'rt-course':'rt-documentation'}">${moduleComplete(m)?'DONE':'M'+m.n}</span>
+        <span class="res-main">${esc(m.milestone.title)}<div class="res-note">${esc(m.milestone.deliverable)}</div></span>
+      </div>`).join("")}</div>
+    <h2>Success criteria</h2>
+    <ul class="clean">${c.success.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+    <h2>What you'll have at the end</h2>
+    <p>${esc(c.finalDeliverable)}</p>
+    <div class="navbtns"><button class="btn ghost" onclick="go('mod-7')">← Module 8</button><button class="btn" onclick="go('overview')">Back to overview</button></div>
+  `;
+}
+
+/* ------------------------------------------------------------------ */
+/* Interactions                                                        */
+/* ------------------------------------------------------------------ */
+function wireInteractions(){
+  // Collapsible lessons
+  document.querySelectorAll(".lesson-head").forEach(h=>{
+    h.addEventListener("click", e=>{
+      if(e.target.closest(".code-copy")) return;
+      h.parentElement.classList.toggle("open");
+    });
+  });
+  // Copy code
+  document.querySelectorAll(".code-copy").forEach(b=>{
+    b.addEventListener("click", e=>{
+      e.stopPropagation();
+      const text = decodeURIComponent(b.dataset.copy);
+      navigator.clipboard?.writeText(text);
+      const old = b.textContent; b.textContent = "Copied"; setTimeout(()=>b.textContent=old, 1200);
+    });
+  });
+  // Completion checkboxes
+  document.querySelectorAll("input[data-check]").forEach(cb=>{
+    cb.addEventListener("change", ()=> setDone(cb.dataset.check, cb.checked));
+  });
+  // Criteria checkboxes (persisted, and auto-complete the milestone when all checked)
+  document.querySelectorAll("input[data-crit]").forEach(cb=>{
+    const key = "crit::"+cb.dataset.crit;
+    cb.checked = !!progress[key];
+    cb.addEventListener("change", ()=>{
+      progress[key]=cb.checked; if(!cb.checked) delete progress[key]; saveProgress(progress);
+      const [msId] = cb.dataset.crit.split("::");
+      const group = cb.closest(".milestone");
+      const crits = group.querySelectorAll("input[data-crit]");
+      const all = [...crits].every(x=>x.checked);
+      const msBox = group.querySelector(`input[data-check="${msId}"]`);
+      if(all && msBox && !msBox.checked){ msBox.checked = true; setDone(msId, true); }
+    });
+  });
+}
+
+/* Init */
+buildNav();
+go("overview");
+</script>
+</body>
+</html>

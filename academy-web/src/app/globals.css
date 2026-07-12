@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+  --paper: #f4f3ee;
+  --ink: #3b3a36;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+/* Soft, low-glare selection. */
+::selection {
+  background-color: rgba(15, 118, 110, 0.16);
+}
+
+/* Comfortable measure for long-form reading. */
+.reading {
+  max-width: 43rem;
+  margin-inline: auto;
+}
+
+/* Gentle entrance animation. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth expand/collapse for the module accordion. */
+.collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.collapsible.open {
+  grid-template-rows: 1fr;
+}
+.collapsible > .collapsible-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation: none;
+  }
+  .collapsible {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

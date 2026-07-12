@@ -1,0 +1,27 @@
+{
+  "name": "academy-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sanity Studio backend for the Agentic Academy course platform.",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typegen": "sanity schema extract && sanity typegen generate",
+    "import": "sanity dataset import course-seed.ndjson production"
+  },
+  "keywords": ["sanity", "course", "content-model", "agentic-ai"],
+  "dependencies": {
+    "@sanity/icons": "^3.5.0",
+    "@sanity/vision": "^3.70.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sanity": "^3.70.0",
+    "styled-components": "^6.1.13"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "typescript": "^5.4.0"
+  }
+}
