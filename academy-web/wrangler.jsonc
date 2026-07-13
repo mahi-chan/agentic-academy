@@ -1,0 +1,9 @@
+{
+  // Cloudflare static-assets deploy. After `npm run build` produces ./out,
+  // `npx wrangler deploy` uploads it as a static site.
+  "name": "academy-web",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./out"
+  }
+}

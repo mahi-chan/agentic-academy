@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
+import {client} from '@/sanity/client'
 import {sanityFetch} from '@/sanity/live'
-import {LESSON_QUERY, COURSE_NAV_QUERY} from '@/sanity/queries'
+import {LESSON_QUERY, COURSE_NAV_QUERY, ALL_LESSON_PATHS_QUERY} from '@/sanity/queries'
 import {Body} from '@/sanity/portable-text'
 import {LessonProgress} from '@/components/LessonProgress'
 import {ReadingProgress} from '@/components/ReadingProgress'
@@ -10,6 +11,19 @@ import {LessonDiagram} from '@/components/LessonDiagram'
 type Params = {params: Promise<{slug: string; lesson: string}>}
 
 type NavLesson = {slug: string; title: string; lessonType?: string}
+
+export async function generateStaticParams() {
+  const courses = await client.withConfig({useCdn: false}).fetch(ALL_LESSON_PATHS_QUERY)
+  const params: {slug: string; lesson: string}[] = []
+  for (const c of (courses as any[]) || []) {
+    for (const m of c.modules || []) {
+      for (const l of m.lessons || []) {
+        if (c.course && l?.slug) params.push({slug: c.course, lesson: l.slug})
+      }
+    }
+  }
+  return params
+}
 
 export async function generateMetadata({params}: Params) {
   const {lesson} = await params

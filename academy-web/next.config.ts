@@ -1,8 +1,11 @@
 import type {NextConfig} from 'next'
 
 const nextConfig: NextConfig = {
-  // Shows Sanity fetches with cache HIT/MISS in the dev console.
-  logging: {fetches: {fullUrl: true}},
+  // Static export: `next build` writes a plain HTML/CSS/JS site to ./out,
+  // which any static host (Cloudflare, Netlify, GitHub Pages) can serve.
+  output: 'export',
+  trailingSlash: true,
+  images: {unoptimized: true},
 }
 
 export default nextConfig

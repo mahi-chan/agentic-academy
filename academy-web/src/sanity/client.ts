@@ -1,4 +1,4 @@
-import {createClient} from 'next-sanity'
+import {createClient} from '@sanity/client'
 import {apiVersion, dataset, projectId} from './env'
 
 export const client = createClient({
@@ -6,7 +6,4 @@ export const client = createClient({
   dataset,
   apiVersion,
   useCdn: true,
-  stega: {
-    studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || 'http://localhost:3333',
-  },
 })
