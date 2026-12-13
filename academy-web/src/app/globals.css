@@ -63,3 +63,19 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Teal dot for markdown bullet items (ul only; ol keeps its numbers). */
+.md-ul > li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.md-ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0.125rem;
+  top: 0.7rem;
+  height: 0.375rem;
+  width: 0.375rem;
+  border-radius: 9999px;
+  background-color: rgb(20 184 166 / 0.8);
+}

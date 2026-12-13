@@ -1,0 +1,61 @@
+# Runs on every pull request into master (and on pushes to master).
+# The nightly course + digest run waits for this check to pass before it
+# merges; if it fails, the pull request stays open for a fix.
+name: Content check
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: academy-web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: academy-web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Validate content
+        run: npm run validate
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Check every course, lesson and digest page was exported
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const missing = [];
+            const has = (p) => fs.existsSync(path.join("out", p, "index.html")) || missing.push(p);
+            has("courses"); has("digest");
+            for (const slug of fs.readdirSync("content/courses")) {
+              if (slug.startsWith("_")) continue;
+              const c = JSON.parse(fs.readFileSync(`content/courses/${slug}/course.json`, "utf8"));
+              has(`courses/${slug}`);
+              for (const m of c.modules) for (const l of m.lessons) has(`courses/${slug}/${l}`);
+            }
+            if (fs.existsSync("content/digest"))
+              for (const f of fs.readdirSync("content/digest")) if (f.endsWith(".md")) has(`digest/${f.slice(0, -3)}`);
+            if (missing.length) { console.error("Missing pages:\n" + missing.join("\n")); process.exit(1); }
+            console.log("All content pages exported.");
+          '
