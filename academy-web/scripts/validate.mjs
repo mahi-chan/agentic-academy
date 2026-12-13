@@ -156,7 +156,7 @@ for (const dir of courseDirs) {
       if (!arr(L.objectives) || L.objectives.length < (strict ? 2 : 1)) err(lw, `needs at least ${strict ? 2 : 1} "objectives"`)
       if (!str(content)) err(lw, 'body is empty')
       checkFences(lw, content)
-      if (/^#\s/m.test(content)) warn(lw, 'uses a top-level "# " heading; the page already shows the title, start sections at "## "')
+      if (/^#\s/m.test(content.replace(/```[\s\S]*?```/g, ''))) warn(lw, 'uses a top-level "# " heading; the page already shows the title, start sections at "## "')
       if (strict && words(content) < 600) err(lw, `body is too thin for a full course (${words(content)} words, need 600+)`)
       if (strict && L.type === 'handsOn' && !/```/.test(content)) err(lw, 'a hands-on lesson needs at least one code block')
       checkResources(lw, L.resources)
