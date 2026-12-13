@@ -2,24 +2,14 @@
 
 import {useState} from 'react'
 import Link from 'next/link'
+import type {Module} from '@/lib/types'
 
-type Lesson = {
-  _id: string
-  title: string
-  slug: string
-  lessonType?: string
-  estimatedMinutes?: number
-}
-type Milestone = {title?: string; goal?: string}
-type Module = {
-  _id: string
-  title: string
-  summary?: string
-  lessons?: Lesson[]
-  milestone?: Milestone
-}
+type LessonInfo = {slug: string; title: string; type: string; estimatedMinutes: number}
+type ModuleView = Module & {lessonInfo: LessonInfo[]}
 
-export function ModuleAccordion({modules, courseSlug}: {modules: Module[]; courseSlug: string}) {
+const TYPE_LABEL: Record<string, string> = {handsOn: 'Hands-on', concept: 'Concept', assessment: 'Assessment'}
+
+export function ModuleAccordion({modules, courseSlug}: {modules: ModuleView[]; courseSlug: string}) {
   const [open, setOpen] = useState<Record<number, boolean>>({0: true})
 
   return (
@@ -28,7 +18,7 @@ export function ModuleAccordion({modules, courseSlug}: {modules: Module[]; cours
         const isOpen = !!open[i]
         return (
           <li
-            key={m._id}
+            key={m.slug}
             className="overflow-hidden rounded-2xl border border-stone-200/80 bg-white/60 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-stone-300 dark:border-stone-800 dark:bg-stone-900/40"
           >
             <button
@@ -63,28 +53,30 @@ export function ModuleAccordion({modules, courseSlug}: {modules: Module[]; cours
               <div className="collapsible-inner">
                 <div className="px-5 pb-5">
                   <ul className="space-y-1 border-t border-stone-100 pt-3 dark:border-stone-800">
-                    {(m.lessons || []).map((les) => (
-                      <li key={les._id}>
+                    {m.lessonInfo.map((les) => (
+                      <li key={les.slug}>
                         <Link
-                          href={'/courses/' + courseSlug + '/' + les.slug}
-                          className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-sm transition hover:bg-teal-50/60 dark:hover:bg-teal-950/25"
+                          href={'/courses/' + courseSlug + '/' + les.slug + '/'}
+                          className="group flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-sm transition hover:bg-teal-50/60 dark:hover:bg-teal-950/25"
                         >
                           <span className="flex items-center gap-2.5">
                             <span
                               className={
-                                'rounded px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide ' +
-                                (les.lessonType === 'handsOn'
+                                'flex-none rounded px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide ' +
+                                (les.type === 'handsOn'
                                   ? 'bg-teal-100 text-teal-800 dark:bg-teal-950/50 dark:text-teal-300'
-                                  : 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300')
+                                  : les.type === 'assessment'
+                                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
+                                    : 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300')
                               }
                             >
-                              {les.lessonType === 'handsOn' ? 'Hands-on' : 'Concept'}
+                              {TYPE_LABEL[les.type] || 'Concept'}
                             </span>
                             <span className="text-stone-700 group-hover:text-teal-800 dark:text-stone-300 dark:group-hover:text-teal-300">
                               {les.title}
                             </span>
                           </span>
-                          <span className="text-xs text-stone-400">{les.estimatedMinutes} min</span>
+                          <span className="flex-none text-xs text-stone-400">{les.estimatedMinutes} min</span>
                         </Link>
                       </li>
                     ))}
@@ -98,6 +90,22 @@ export function ModuleAccordion({modules, courseSlug}: {modules: Module[]; cours
                       <p className="mt-1 font-serif text-[0.95rem] leading-7 text-stone-600 dark:text-stone-400">
                         {m.milestone.goal}
                       </p>
+                      {m.milestone.deliverable && (
+                        <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+                          <span className="font-medium text-stone-700 dark:text-stone-300">Deliverable: </span>
+                          {m.milestone.deliverable}
+                        </p>
+                      )}
+                      {m.milestone.acceptanceCriteria && m.milestone.acceptanceCriteria.length > 0 && (
+                        <ul className="mt-2 space-y-1">
+                          {m.milestone.acceptanceCriteria.map((a) => (
+                            <li key={a} className="flex gap-2 text-sm text-stone-600 dark:text-stone-400">
+                              <span className="text-teal-600">✓</span>
+                              {a}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   )}
                 </div>

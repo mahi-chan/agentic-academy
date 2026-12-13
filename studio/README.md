@@ -1,4 +1,8 @@
-# Agentic Academy — Sanity Studio (backend)
+# Agentic Academy — Sanity Studio (legacy)
+
+> **No longer used by the site.** Since December 2026 all content lives as files in
+> `academy-web/content/` (see `../CONTENT_GUIDE.md`). This Studio and its seed are kept
+> for reference only; editing here does not change the website.
 
 The content backend for the platform. Editors create and edit courses here; the
 Next.js site in `../academy-web` renders whatever lives in this dataset.

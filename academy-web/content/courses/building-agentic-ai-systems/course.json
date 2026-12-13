@@ -1,0 +1,322 @@
+{
+  "slug": "building-agentic-ai-systems",
+  "title": "Building Agentic AI Systems",
+  "tagline": "Go from a single LLM call to a deployed, multi-agent codebase assistant.",
+  "level": "intermediate",
+  "language": "English",
+  "publishedOn": "2026-07-13",
+  "estimatedHours": 40,
+  "track": "ai",
+  "primaryTopic": "Agentic AI",
+  "topics": [
+    "LLM foundations",
+    "Structured outputs",
+    "Retrieval & RAG",
+    "Knowledge graphs",
+    "Multi-agent systems",
+    "Evaluation & observability",
+    "Scaling & deployment"
+  ],
+  "skills": [
+    "Designing tools & structured outputs",
+    "Building retrieval systems",
+    "Orchestrating multi-agent graphs",
+    "Evaluating & tracing agents",
+    "Deploying agent APIs",
+    "Designing codebase agents"
+  ],
+  "technologies": [
+    {
+      "title": "Python",
+      "category": "language",
+      "url": "https://www.python.org",
+      "description": "Primary language for the course."
+    },
+    {
+      "title": "Claude API",
+      "category": "platform",
+      "url": "https://www.anthropic.com/learn/build-with-claude",
+      "description": "Anthropic's LLM API for reasoning, tool use and structured output."
+    },
+    {
+      "title": "LangGraph",
+      "category": "framework",
+      "url": "https://www.langchain.com/langgraph",
+      "description": "Graph-based orchestration for agents and workflows."
+    },
+    {
+      "title": "LangChain",
+      "category": "framework",
+      "url": "https://docs.langchain.com",
+      "description": "Building blocks for LLM applications."
+    },
+    {
+      "title": "Langfuse",
+      "category": "platform",
+      "url": "https://langfuse.com",
+      "description": "Open-source tracing and evaluation for LLM apps."
+    },
+    {
+      "title": "FastAPI",
+      "category": "framework",
+      "url": "https://fastapi.tiangolo.com",
+      "description": "Async Python web framework for the agent API."
+    },
+    {
+      "title": "Chroma",
+      "category": "library",
+      "url": "https://www.trychroma.com",
+      "description": "Embedding vector store for code retrieval."
+    },
+    {
+      "title": "Tree-sitter",
+      "category": "library",
+      "url": "https://tree-sitter.github.io/tree-sitter/",
+      "description": "Fast source parser for building the code graph."
+    }
+  ],
+  "authors": [
+    {
+      "name": "Course Instructor",
+      "role": "Instructor"
+    }
+  ],
+  "learningObjectives": [
+    "Understand the strengths and limits of LLMs and why agent paradigms help",
+    "Produce structured outputs for reliable function calls and API integrations",
+    "Build retrieval and knowledge-graph tooling for domain knowledge",
+    "Orchestrate multi-agent systems with LangGraph",
+    "Evaluate, trace and scale agents into a deployable API"
+  ],
+  "prerequisites": [
+    "Intermediate Python (OOP and common libraries)",
+    "Introductory deep learning (attention and transformers)",
+    "Comfort using an API and the command line"
+  ],
+  "description": "The bar for what AI agents can do keeps rising: they don't just chat, they use tools, retrieve and refine information, and execute complex objectives at scale. This course teaches you to build those systems — and you learn by building one.\n\nAcross eight modules you design structured tool interfaces, add retrieval and knowledge graphs, orchestrate multiple agents with LangGraph, evaluate and trace your runs, and deploy a multi-tenant agent API. Every module adds a milestone to a single capstone: Repo Copilot, a multi-agent codebase assistant.",
+  "capstone": {
+    "title": "Repo Copilot — a multi-agent codebase assistant",
+    "tagline": "An agent that plans, retrieves, edits, tests and reviews changes to a real codebase — served as an API.",
+    "problemStatement": "Developers spend hours reading unfamiliar code, tracing call paths and making careful edits. Repo Copilot does the legwork: it understands a repository, proposes a change for a given task, runs the tests, and explains its reasoning — all behind a deployable API.",
+    "successCriteria": [
+      "Given a task, it produces a plan and a concrete diff",
+      "It retrieves relevant code via semantic and graph search before editing",
+      "It runs the test suite and reports the results",
+      "Every run is traced and scored",
+      "It runs as a multi-tenant API you can deploy"
+    ],
+    "overview": "Repo Copilot is the thread that runs through every module. You don't build it at the end — you build it incrementally, one milestone per module, so each new concept immediately improves a system you already have running.\n\nIt starts as a single Claude call that answers a question about one file. By the final module it plans changes, searches code semantically and structurally, coordinates a planner/coder/reviewer team, traces and scores itself, and serves all of that from a multi-tenant API.",
+    "finalDeliverable": "By the end you have a working, traced, multi-agent codebase assistant exposed over HTTP — a portfolio-ready, niche project that shows you can design agent tools, retrieval, orchestration, evaluation and deployment end to end."
+  },
+  "modules": [
+    {
+      "slug": "module-1-foundations",
+      "title": "Foundations of agents & LLMs",
+      "summary": "What LLMs can and cannot do, and the agent loop that turns a model into something that acts.",
+      "objectives": [
+        "Explain LLM strengths and limitations",
+        "Describe an agent as a goal, tools and a loop",
+        "Run a minimal single-call agent"
+      ],
+      "estimatedMinutes": 240,
+      "lessons": [
+        "why-agents",
+        "first-repo-qa-call"
+      ],
+      "milestone": {
+        "title": "M1 · Minimal repo Q&A CLI",
+        "goal": "Build a command-line tool that loads a source file and answers plain-English questions about it with a single Claude call.",
+        "deliverable": "A `copilot ask <file> <question>` CLI that prints an answer.",
+        "acceptanceCriteria": [
+          "Reads a file and includes it in the prompt",
+          "Returns a relevant answer to a question about the code",
+          "Fails gracefully when the file is missing"
+        ],
+        "estimatedMinutes": 150,
+        "buildNotes": "This is the seed of Repo Copilot: a bare read-act loop with one tool (read) and one step. Keep it tiny — every later milestone grows this same core."
+      }
+    },
+    {
+      "slug": "module-2-structured-outputs",
+      "title": "Structured outputs & tool schemas",
+      "summary": "Bottleneck the model through schemas so its decisions become validated, machine-parseable actions.",
+      "objectives": [
+        "Explain why structured output matters",
+        "Define tool schemas",
+        "Validate and repair model output"
+      ],
+      "estimatedMinutes": 240,
+      "lessons": [
+        "free-text-to-structured-actions",
+        "define-tool-schemas"
+      ],
+      "milestone": {
+        "title": "M2 · Structured action layer",
+        "goal": "Replace free-text answers with structured tool calls: the agent chooses between read_file, list_dir and search and returns validated JSON.",
+        "deliverable": "A schema plus parser that turns model output into a typed, validated action object.",
+        "acceptanceCriteria": [
+          "Tool schemas defined for read_file, list_dir and search",
+          "Model output is validated against the schema",
+          "Invalid output is rejected or repaired, never silently used"
+        ],
+        "estimatedMinutes": 180
+      }
+    },
+    {
+      "slug": "module-3-environment-tooling",
+      "title": "Environment tooling & filesystem access",
+      "summary": "Design and implement the tools that let the agent observe and act on a real repository.",
+      "objectives": [
+        "Design a clean agent-computer interface",
+        "Implement file, search and test tools",
+        "Feed tool results back into the loop"
+      ],
+      "estimatedMinutes": 300,
+      "lessons": [
+        "agent-computer-interface",
+        "implement-codebase-tools"
+      ],
+      "milestone": {
+        "title": "M3 · Real codebase tools",
+        "goal": "Implement the tools for real — read files, list directories, grep the repo and run the tests — wired into the agent loop.",
+        "deliverable": "A tool layer the agent can call to observe and act on an actual repository.",
+        "acceptanceCriteria": [
+          "read_file, list_dir, search and run_tests execute against a real repo",
+          "The loop calls a tool, feeds the result back, and continues",
+          "Tool errors are returned to the model as observations"
+        ],
+        "estimatedMinutes": 210
+      }
+    },
+    {
+      "slug": "module-4-retrieval-rag",
+      "title": "Retrieval & RAG over the codebase",
+      "summary": "Embed the repo and retrieve only the snippets that matter for the task at hand.",
+      "objectives": [
+        "Explain semantic retrieval for code",
+        "Chunk and embed a repository",
+        "Expose retrieval as a tool"
+      ],
+      "estimatedMinutes": 300,
+      "lessons": [
+        "semantic-retrieval-for-code",
+        "index-repo-embeddings"
+      ],
+      "milestone": {
+        "title": "M4 · Semantic code search tool",
+        "goal": "Index the repository with embeddings in Chroma and expose a search_code tool that retrieves the most relevant chunks for a query.",
+        "deliverable": "A retrieval tool that returns ranked code snippets for a natural-language query.",
+        "acceptanceCriteria": [
+          "The repo is chunked and embedded into a vector store",
+          "search_code returns relevant snippets with file and line info",
+          "The agent retrieves before it answers"
+        ],
+        "estimatedMinutes": 210
+      }
+    },
+    {
+      "slug": "module-5-knowledge-graphs",
+      "title": "Knowledge graphs & code structure",
+      "summary": "Model code as a graph to answer structural questions that retrieval alone can't.",
+      "objectives": [
+        "Contrast retrieval and graph queries",
+        "Extract symbols and call edges",
+        "Add graph-aware tools"
+      ],
+      "estimatedMinutes": 330,
+      "lessons": [
+        "modeling-code-as-a-graph",
+        "build-symbol-graph"
+      ],
+      "milestone": {
+        "title": "M5 · Graph-aware retrieval",
+        "goal": "Parse the codebase with tree-sitter to build a symbol and dependency graph, then add who_calls and find_references tools.",
+        "deliverable": "A code graph plus tools that answer structural questions retrieval alone cannot.",
+        "acceptanceCriteria": [
+          "Symbols and call edges are extracted for the target language",
+          "find_references and who_calls return correct results",
+          "The agent combines graph and semantic retrieval"
+        ],
+        "estimatedMinutes": 240
+      }
+    },
+    {
+      "slug": "module-6-multi-agent",
+      "title": "Multi-agent orchestration with LangGraph",
+      "summary": "Compose planner, coder and reviewer agents into a stateful LangGraph workflow.",
+      "objectives": [
+        "Decompose a task across specialized agents",
+        "Model agents as graph nodes with shared state",
+        "Route control flow with edges and conditions"
+      ],
+      "estimatedMinutes": 360,
+      "lessons": [
+        "decomposing-work-across-agents",
+        "planner-coder-reviewer"
+      ],
+      "milestone": {
+        "title": "M6 · Multi-agent Repo Copilot",
+        "goal": "Compose planner, coder and reviewer agents into a LangGraph graph with shared state so a task flows plan, edit, review.",
+        "deliverable": "A LangGraph app that turns a task into a proposed, reviewed code change.",
+        "acceptanceCriteria": [
+          "Three specialized nodes share one state object",
+          "Control flow routes between them via edges and conditions",
+          "A task produces a diff plus a review verdict"
+        ],
+        "estimatedMinutes": 300
+      }
+    },
+    {
+      "slug": "module-7-evaluation",
+      "title": "Concurrency, evaluation & the data flywheel",
+      "summary": "Make runs observable and measurable with tracing, evaluation and parallelism.",
+      "objectives": [
+        "Trace agent runs end to end",
+        "Build a task-success eval set",
+        "Parallelize independent work"
+      ],
+      "estimatedMinutes": 300,
+      "lessons": [
+        "parallelism-evals-flywheel",
+        "trace-evaluate-langfuse"
+      ],
+      "milestone": {
+        "title": "M7 · Eval harness + tracing",
+        "goal": "Add Langfuse tracing to every run and build a small evaluation set that scores whether the agent completed each task.",
+        "deliverable": "Traced runs in Langfuse plus a repeatable eval that reports a task-success score.",
+        "acceptanceCriteria": [
+          "Each run produces a Langfuse trace of tool calls and agents",
+          "An eval set of tasks runs headless",
+          "A success metric (e.g. tests pass) is reported per task"
+        ],
+        "estimatedMinutes": 240
+      }
+    },
+    {
+      "slug": "module-8-scaling-api",
+      "title": "Scaling & a multi-tenant agent API",
+      "summary": "Turn the agent into a deployable, multi-tenant service.",
+      "objectives": [
+        "Separate agent logic from the API boundary",
+        "Isolate tenants and secrets",
+        "Deploy an observable agent API"
+      ],
+      "estimatedMinutes": 360,
+      "lessons": [
+        "from-script-to-service",
+        "fastapi-multi-tenant-api"
+      ],
+      "milestone": {
+        "title": "M8 · Deployable Repo Copilot API",
+        "goal": "Wrap the multi-agent system in a FastAPI service with per-tenant isolation so it can be called over HTTP.",
+        "deliverable": "A running API that accepts a repo and task and returns the agent's work, ready to deploy.",
+        "acceptanceCriteria": [
+          "A POST endpoint accepts a task and returns the result",
+          "Per-tenant state and keys are isolated",
+          "Traces and errors are observable in production"
+        ],
+        "estimatedMinutes": 300
+      }
+    }
+  ]
+}

@@ -1,10 +1,11 @@
-import {sanityFetch} from '@/sanity/live'
-import {COURSES_QUERY} from '@/sanity/queries'
+import Link from 'next/link'
+import {getCourses, getDigests} from '@/lib/content'
 import {CourseCard} from '@/components/CourseCard'
+import {DigestCard} from '@/components/DigestCard'
 
-export default async function HomePage() {
-  const {data} = await sanityFetch({query: COURSES_QUERY})
-  const courses = (data as any[]) || []
+export default function HomePage() {
+  const courses = getCourses()
+  const [latest] = getDigests()
 
   return (
     <div className="animate-in">
@@ -13,25 +14,40 @@ export default async function HomePage() {
           Learn by building
         </p>
         <h1 className="mt-2 max-w-2xl text-3xl font-medium tracking-tight text-stone-800 sm:text-4xl dark:text-stone-100">
-          Courses you finish with a real project in hand
+          Full AI and data science courses, plus a daily digest
         </h1>
         <p className="mt-3 max-w-2xl font-serif text-lg leading-8 text-stone-600 dark:text-stone-300">
-          Every course here is a hands-on build. You don't just read about the ideas — you ship a real,
-          portfolio-ready project, one milestone per module.
+          Every course is a hands-on build with modules, exercises, quizzes and a capstone project. Every night
+          there's a new course and a digest of what changed in tech, a repo worth starring and tools worth setting
+          up.
         </p>
       </section>
 
-      {courses.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-stone-300 p-10 text-center text-sm text-stone-500 dark:border-stone-700">
-          No courses yet. Import the seed content into your dataset, then refresh.
-        </p>
-      ) : (
+      {latest && (
+        <section className="mb-12">
+          <div className="mb-4 flex items-baseline justify-between">
+            <h2 className="text-xl font-medium tracking-tight text-stone-800 dark:text-stone-100">Daily digest</h2>
+            <Link href="/digest/" className="text-sm font-medium text-teal-700 hover:text-teal-600 dark:text-teal-400">
+              All digests →
+            </Link>
+          </div>
+          <DigestCard digest={latest} featured />
+        </section>
+      )}
+
+      <section>
+        <div className="mb-4 flex items-baseline justify-between">
+          <h2 className="text-xl font-medium tracking-tight text-stone-800 dark:text-stone-100">Latest courses</h2>
+          <Link href="/courses/" className="text-sm font-medium text-teal-700 hover:text-teal-600 dark:text-teal-400">
+            All courses →
+          </Link>
+        </div>
         <div className="grid gap-5 sm:grid-cols-2">
-          {courses.map((c) => (
-            <CourseCard key={c._id} course={c} />
+          {courses.slice(0, 6).map((c) => (
+            <CourseCard key={c.slug} course={c} />
           ))}
         </div>
-      )}
+      </section>
     </div>
   )
 }
