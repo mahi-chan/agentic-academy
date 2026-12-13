@@ -1,13 +1,13 @@
-# Runs on every pull request into main (and on pushes to main).
+# Runs on every pull request into master (and on pushes to master).
 # The nightly course + digest run waits for this check to pass before it
 # merges; if it fails, the pull request stays open for a fix.
 name: Content check
 
 on:
   pull_request:
-    branches: [main]
+    branches: [master]
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:

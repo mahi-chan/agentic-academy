@@ -273,20 +273,20 @@ error. Fix every error. Warnings are worth fixing but do not block.
 The nightly run starts at 11:07 PM Asia/Dhaka. It never installs packages itself: the
 **Content check** GitHub Actions workflow (`.github/workflows/content-check.yml`) runs
 `npm ci`, `npm run validate`, `npm run build` and a page-export check on every pull
-request into `main`.
+request into `master`.
 
-1. Start from the latest `main`. Create the branch `content/YYYY-MM-DD`.
+1. Start from the latest `master`. Create the branch `content/YYYY-MM-DD`.
 2. Read `content/courses/` and `content/digest/` so the new course and repo of the day
    do not repeat earlier ones.
 3. Write the new course folder and `digest/YYYY-MM-DD.md` following this guide.
 4. Commit with the message `content: YYYY-MM-DD course "<title>" + daily digest`.
-5. Open a pull request into `main` titled `Daily content YYYY-MM-DD: <course title>`,
+5. Open a pull request into `master` titled `Daily content YYYY-MM-DD: <course title>`,
    listing the course, its module titles and the digest headline.
 6. **Wait for the Content check to pass.** If it passes, merge the pull request
-   (squash) so each day is one commit on `main` that can be reverted on its own.
+   (squash) so each day is one commit on `master` that can be reverted on its own.
 7. **If the check fails,** read the log, push a fix to the same branch and wait again.
    If it still fails, leave the pull request open and unmerged and report what failed.
    Never merge a failing pull request, and never weaken the validator to get a pass.
 
-To undo a bad day: revert that day's commit on `main` (`git revert <sha>`) in a new
+To undo a bad day: revert that day's commit on `master` (`git revert <sha>`) in a new
 pull request.

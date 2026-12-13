@@ -4,8 +4,8 @@
 `npm run build` writes plain HTML/CSS/JS to `academy-web/out`. Content lives in the repo,
 so **no Sanity project, token or environment variable is needed** any more.
 
-Every merge into `main` (one per night from the daily content run) should trigger a
-rebuild on your host. Connect the host to the GitHub repo so pushes to `main` redeploy.
+Every merge into `master` (one per night from the daily content run) should trigger a
+rebuild on your host. Connect the host to the GitHub repo so pushes to `master` redeploy.
 
 ## Cloudflare Workers (the config in this repo)
 
@@ -15,7 +15,7 @@ settings:
 - Root directory: `academy-web`
 - Build command: `npm ci && npm run build`
 - Deploy command: `npx wrangler deploy`
-- Production branch: `main`
+- Production branch: `master`
 
 You can delete the old `NEXT_PUBLIC_SANITY_*` variables; they are no longer read.
 
@@ -31,7 +31,7 @@ Workers & Pages → Create → Pages → Connect to Git, then:
 ## Vercel
 
 New Project → import the repo → Root Directory `academy-web`. Vercel detects Next.js and
-redeploys on every push to `main`.
+redeploys on every push to `master`.
 
 ## Netlify
 
