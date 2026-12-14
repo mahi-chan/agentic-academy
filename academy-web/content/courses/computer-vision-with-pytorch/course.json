@@ -58,7 +58,7 @@
       "Top-1 breed accuracy of at least 85% on the official Oxford-IIIT Pet test split",
       "Foreground IoU of at least 0.80 on the test split",
       "Both models exported to ONNX, with outputs matching PyTorch to within 1e-3",
-      "End-to-end CPU latency under 300 ms per photo at 224 to 256 pixel inputs, measured and reported",
+      "End-to-end CPU latency under 300 ms per photo (classifier at 224 pixels, segmenter at 320 or less), measured and reported",
       "A failure gallery of at least 20 misclassified test images with a written diagnosis"
     ],
     "finalDeliverable": "A repository with training scripts, saved checkpoints, ONNX files, an inference script or small HTTP service, and a README with metrics, latency measurements and the failure analysis."
