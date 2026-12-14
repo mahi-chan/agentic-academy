@@ -1,0 +1,155 @@
+{
+  "slug": "practical-time-series-forecasting",
+  "title": "Practical Time Series Forecasting with Python",
+  "tagline": "Build, backtest and ship daily sales forecasts with honest baselines, statistical models, gradient boosting and calibrated intervals.",
+  "level": "intermediate",
+  "track": "data-science",
+  "language": "English",
+  "publishedOn": "2026-12-14",
+  "estimatedHours": 30,
+  "primaryTopic": "Forecasting",
+  "topics": ["Time series", "Forecasting", "Feature engineering", "Model evaluation"],
+  "skills": [
+    "Preparing time-indexed data with pandas",
+    "Decomposing series into trend and seasonality",
+    "Fitting ETS and SARIMAX models with statsmodels",
+    "Building leak-free features for gradient boosting forecasters",
+    "Backtesting forecasts with rolling origins",
+    "Producing calibrated prediction intervals and monitoring forecasts in production"
+  ],
+  "technologies": [
+    {"title": "Python", "category": "language", "url": "https://www.python.org"},
+    {"title": "pandas", "category": "library", "url": "https://pandas.pydata.org"},
+    {"title": "statsmodels", "category": "library", "url": "https://www.statsmodels.org/stable/index.html"},
+    {"title": "scikit-learn", "category": "library", "url": "https://scikit-learn.org/stable/"}
+  ],
+  "authors": [{"name": "Agentic Academy", "role": "Instructor"}],
+  "learningObjectives": [
+    "Prepare, resample and inspect time-indexed data without leaking the future",
+    "Set honest baselines and choose scale-free accuracy metrics such as MASE",
+    "Decompose a series into trend and multiple seasonal patterns and test for stationarity",
+    "Fit and compare exponential smoothing and SARIMAX models, including external regressors",
+    "Train a global gradient boosting forecaster across many series with lag and calendar features",
+    "Backtest every model over rolling origins and produce prediction intervals that actually cover",
+    "Reconcile forecasts across a hierarchy and monitor forecast quality after deployment"
+  ],
+  "prerequisites": [
+    "Comfortable Python and pandas (indexing, groupby, merging)",
+    "Basic statistics: mean, variance, regression",
+    "Some scikit-learn experience (fit, predict, train and test sets)"
+  ],
+  "description": "Forecasts drive stock orders, staffing rotas, budgets and capacity plans. A data scientist who can produce an accurate forecast, prove it is better than a simple rule and say how uncertain it is will be trusted with real decisions.\n\nThis course teaches the full workflow on one realistic dataset: four years of simulated daily sales for three shops, with weekly and yearly seasonality, growth, promotions, holidays and a gap in the records. You start with pandas and honest baselines, decompose the series, fit exponential smoothing and SARIMAX models, then build a global gradient boosting model with leak-free features. Module 5 is the heart of the course: you backtest every model over eight rolling origins and learn why one holdout window can crown the wrong model, then build prediction intervals and check their coverage. The last module covers hierarchies of series and what it takes to run a forecast in production.\n\nEvery script in the lessons was run with Python 3.13, pandas 3.1, statsmodels 0.15 and scikit-learn 1.10, and the numbers quoted are the measured outputs from the fixed seed, so you can check your work against them.",
+  "resources": [
+    {"title": "Forecasting: Principles and Practice (3rd ed.)", "url": "https://otexts.com/fpp3/", "type": "course", "source": "Hyndman and Athanasopoulos", "note": "The free standard textbook. The ideas map directly to Python even though its code is in R."},
+    {"title": "statsmodels time series analysis", "url": "https://www.statsmodels.org/stable/tsa.html", "type": "documentation", "source": "statsmodels", "note": "Reference for STL, MSTL, ETS, SARIMAX and the stationarity tests used in the course."},
+    {"title": "Time-related feature engineering", "url": "https://scikit-learn.org/stable/auto_examples/applications/plot_cyclical_feature_engineering.html", "type": "documentation", "source": "scikit-learn", "note": "Calendar features and TimeSeriesSplit with HistGradientBoostingRegressor on bike demand."},
+    {"title": "pandas time series user guide", "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html", "type": "documentation", "source": "pandas", "note": "Date ranges, frequencies, resampling and rolling windows."},
+    {"title": "A Gentle Introduction to Conformal Prediction", "url": "https://arxiv.org/abs/2107.07511", "type": "paper", "source": "Angelopoulos and Bates", "note": "The idea behind the calibrated intervals in module 5."}
+  ],
+  "capstone": {
+    "title": "Four-week sales forecast for a small retail chain",
+    "tagline": "Forecast 28 days of daily sales for three shops and the chain total, with evidence that the forecast beats the alternatives and intervals that hold.",
+    "problemStatement": "A chain of three shops orders stock every four weeks and wants a daily sales forecast for each shop and for the chain, 28 days ahead. Overstock is costly and empty shelves lose customers, so the operations lead also wants ranges, not just single numbers. Using the course's data generator (or a real public dataset of your choice), build and compare forecasting methods, pick one with a backtest, produce 80% intervals, make the shop and total forecasts add up, and write a short handover explaining how to run and monitor the forecast.",
+    "overview": "Module 1 prepares the data and sets baselines; module 2 explains its structure; modules 3 and 4 give you statistical and machine learning candidates; module 5 backtests them and adds intervals; module 6 reconciles the hierarchy and plans monitoring.",
+    "successCriteria": [
+      "A backtest over at least six rolling origins comparing at least two baselines, one statistical model and one machine learning model, reported as MASE per fold and on average",
+      "Leak-free features: every feature for a forecast day uses only data available at the forecast origin, shown with a check in code",
+      "80% prediction intervals whose coverage across the backtest folds is between 70% and 90%",
+      "Shop forecasts that add up to the chain forecast, with the reconciliation method named and justified",
+      "A one-page handover with the chosen model, its backtest results, the retraining schedule and the monitoring rule that triggers an alert"
+    ],
+    "finalDeliverable": "A repository or notebook that regenerates the data, runs the backtest and writes the final forecast with intervals to a CSV, plus the handover as Markdown."
+  },
+  "modules": [
+    {
+      "slug": "foundations",
+      "title": "Time series data and honest baselines",
+      "summary": "Load and repair a daily sales dataset with pandas, then set simple baselines and choose accuracy metrics that every later model must beat.",
+      "objectives": ["Build a complete daily index and fill short gaps", "Resample and compute rolling features without using the future", "Compute MAE, RMSE, MAPE and MASE for baseline forecasts"],
+      "estimatedMinutes": 210,
+      "lessons": ["time-series-data-with-pandas", "baselines-and-forecast-metrics"],
+      "milestone": {
+        "title": "M1 · Data and baselines",
+        "goal": "Have clean data and a scoreboard of baseline forecasts.",
+        "deliverable": "A notebook that generates the data, reports and fills the gap, plots weekly and monthly totals and prints a table of four baselines with MAE, RMSE, MAPE and MASE on a 28-day holdout.",
+        "acceptanceCriteria": ["The daily index is complete for every shop and the number of filled days is reported", "Rolling features use only past values, checked by comparing one row by hand", "The baseline table includes MASE computed with a seasonal naive scale from the training data only"],
+        "estimatedMinutes": 90
+      }
+    },
+    {
+      "slug": "structure",
+      "title": "Trend, seasonality and autocorrelation",
+      "summary": "Decompose sales into trend, weekly and yearly patterns, and use stationarity tests and autocorrelation plots to understand what a model must capture.",
+      "objectives": ["Decompose a series with STL and MSTL and measure the strength of each component", "Test stationarity with ADF and KPSS and choose differencing", "Read ACF and PACF values to suggest model orders"],
+      "estimatedMinutes": 200,
+      "lessons": ["decomposition-with-stl-and-mstl", "stationarity-and-autocorrelation"],
+      "milestone": {
+        "title": "M2 · Understand the series",
+        "goal": "Explain the structure of each shop's sales in numbers.",
+        "deliverable": "A short write-up with decomposition plots for each shop, the strength of trend, weekly and yearly seasonality, the result of ADF and KPSS tests before and after differencing, and the suggested model orders.",
+        "acceptanceCriteria": ["MSTL is used with both weekly and yearly periods and the strengths are reported", "Both ADF and KPSS are run, and the write-up explains why they can disagree", "The suggested seasonal and non-seasonal orders are justified from ACF and PACF values"],
+        "estimatedMinutes": 80
+      }
+    },
+    {
+      "slug": "statistical-models",
+      "title": "Exponential smoothing and SARIMAX",
+      "summary": "Fit and compare ETS and SARIMAX models, add promotions, holidays and Fourier terms as regressors, and check residuals.",
+      "objectives": ["Fit Holt-Winters and state-space ETS models and compare them by AIC", "Fit SARIMAX with external regressors and Fourier terms for yearly seasonality", "Check residuals with the Ljung-Box test"],
+      "estimatedMinutes": 240,
+      "lessons": ["exponential-smoothing", "arima-and-sarimax"],
+      "milestone": {
+        "title": "M3 · Statistical candidates",
+        "goal": "Produce two well-specified statistical forecasts for shop A.",
+        "deliverable": "Code that fits an ETS model and a SARIMAX model with promotion, holiday and Fourier regressors, reports AIC, the promotion effect, residual checks and MASE on the 28-day holdout.",
+        "acceptanceCriteria": ["At least four ETS variants are compared on AIC with the chosen one named", "The SARIMAX promotion coefficient is converted into a percentage effect on sales", "A Ljung-Box test on the chosen model's residuals is reported and interpreted"],
+        "estimatedMinutes": 100
+      }
+    },
+    {
+      "slug": "machine-learning",
+      "title": "Machine learning forecasters",
+      "summary": "Turn forecasting into supervised learning with lag, rolling and calendar features, and train one gradient boosting model across all shops.",
+      "objectives": ["Build lag and rolling features that respect the forecast horizon", "Train a global HistGradientBoostingRegressor across several series", "Explain which features drive the forecast with permutation importance"],
+      "estimatedMinutes": 240,
+      "lessons": ["feature-engineering-without-leakage", "global-gradient-boosting-models"],
+      "milestone": {
+        "title": "M4 · Machine learning candidate",
+        "goal": "Train a global model that forecasts every shop 28 days ahead.",
+        "deliverable": "A feature function, a trained global model and a table of MASE per shop on the holdout, plus the top features by permutation importance.",
+        "acceptanceCriteria": ["Every lag is at least the forecast horizon, or a recursive strategy is used and explained", "A test shows that changing future sales does not change any feature at the forecast origin", "MASE is reported for each shop with the scale computed from that shop's training data"],
+        "estimatedMinutes": 100
+      }
+    },
+    {
+      "slug": "evaluation",
+      "title": "Backtesting and uncertainty",
+      "summary": "Compare every model over rolling origins instead of one lucky window, then build prediction intervals and check that they cover what they claim.",
+      "objectives": ["Run a rolling-origin backtest with TimeSeriesSplit", "Summarise backtests by mean, spread and wins per model", "Build model-based, quantile and conformal intervals and measure their coverage"],
+      "estimatedMinutes": 240,
+      "lessons": ["backtesting-with-rolling-origins", "prediction-intervals-that-hold"],
+      "milestone": {
+        "title": "M5 · Pick a model and quantify uncertainty",
+        "goal": "Choose a forecasting method on evidence and attach honest intervals.",
+        "deliverable": "A backtest table over eight folds for at least five methods, a chosen method with reasons, and a coverage and width table for at least two kinds of 80% interval.",
+        "acceptanceCriteria": ["The backtest refits each model at every origin using only data up to that origin", "The choice of model cites mean MASE, its spread across folds and the number of folds won", "Interval coverage is measured on folds the intervals were not calibrated on"],
+        "estimatedMinutes": 100
+      }
+    },
+    {
+      "slug": "production",
+      "title": "Many series and production forecasting",
+      "summary": "Make forecasts add up across a hierarchy, then plan retraining, monitoring and the handover that keeps a forecast useful after launch.",
+      "objectives": ["Produce coherent forecasts with bottom-up and top-down reconciliation", "Design a retraining and monitoring routine with alert rules", "Write a forecast handover that others can run"],
+      "estimatedMinutes": 200,
+      "lessons": ["hierarchical-forecasting", "forecasting-in-production"],
+      "milestone": {
+        "title": "M6 · Ready to hand over",
+        "goal": "Deliver coherent forecasts and a plan to keep them accurate.",
+        "deliverable": "Reconciled shop and total forecasts with their accuracy compared to the unreconciled ones, and a monitoring function with a documented alert rule.",
+        "acceptanceCriteria": ["Shop forecasts add up exactly to the total after reconciliation, checked in code", "The monitoring function flags a simulated 20% bias within a week of it starting", "The handover names the retraining frequency, data checks and who acts on an alert"],
+        "estimatedMinutes": 80
+      }
+    }
+  ]
+}
