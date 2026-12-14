@@ -1,0 +1,210 @@
+{
+  "slug": "fine-tuning-open-llms-with-lora",
+  "title": "Fine-Tuning Open LLMs with LoRA, QLoRA and DPO",
+  "tagline": "Turn a small open model into a reliable specialist for one job, then evaluate, align and serve it.",
+  "level": "intermediate",
+  "track": "ai",
+  "language": "English",
+  "publishedOn": "2026-12-14",
+  "estimatedHours": 32,
+  "primaryTopic": "LLM fine-tuning",
+  "topics": ["Parameter-efficient fine-tuning", "Instruction tuning", "Preference optimization", "LLM evaluation", "Model serving"],
+  "skills": [
+    "Deciding between prompting, RAG and fine-tuning",
+    "Building and cleaning instruction datasets",
+    "Training LoRA and QLoRA adapters with TRL",
+    "Evaluating fine-tuned models for gains and regressions",
+    "Aligning a model with DPO preference pairs",
+    "Merging, publishing and serving adapters with vLLM"
+  ],
+  "technologies": [
+    {"title": "Python", "category": "language", "url": "https://www.python.org"},
+    {"title": "PyTorch", "category": "framework", "url": "https://pytorch.org"},
+    {"title": "Hugging Face Transformers", "category": "library", "url": "https://huggingface.co/docs/transformers"},
+    {"title": "TRL", "category": "library", "url": "https://huggingface.co/docs/trl"},
+    {"title": "PEFT", "category": "library", "url": "https://huggingface.co/docs/peft"},
+    {"title": "vLLM", "category": "framework", "url": "https://docs.vllm.ai"},
+    {"title": "lm-evaluation-harness", "category": "tool", "url": "https://github.com/EleutherAI/lm-evaluation-harness"}
+  ],
+  "authors": [{"name": "Agentic Academy", "role": "Instructor"}],
+  "learningObjectives": [
+    "Decide with evidence whether a problem needs prompting, retrieval or fine-tuning",
+    "Build a clean, deduplicated instruction dataset in the chat format a model expects",
+    "Train LoRA and 4-bit QLoRA adapters with TRL and read the training curves",
+    "Measure task gains and general-capability regressions before shipping",
+    "Run Direct Preference Optimization on top of a supervised adapter",
+    "Merge, publish and serve an adapter behind an OpenAI-compatible API"
+  ],
+  "prerequisites": [
+    "Comfortable Python, including virtual environments and pip",
+    "Basic PyTorch: tensors, devices and a training loop",
+    "Have called an LLM API or run a model locally at least once",
+    "Access to one NVIDIA GPU with 16 GB or more (a free Colab T4 works for the small model)"
+  ],
+  "description": "Most teams reach for fine-tuning too early or too late. This course teaches you to tell when it is the right tool, and then to do it properly: build a dataset that teaches the behaviour you want, train parameter-efficient adapters on a single GPU, prove the result is better with an evaluation you trust, and ship it.\n\nYou will work with the current Hugging Face stack (Transformers 5, TRL 1.x and PEFT) and a small open model, Qwen3-0.6B, so every lab fits on a free or cheap GPU. The same code scales to 4B and 8B models when you have the hardware.\n\nAcross six modules you build one project: a support-ticket triage assistant that reads a customer email and returns structured JSON with a category, a priority, a one-line summary and a draft reply. By the end it is trained, evaluated, preference-tuned and served.",
+  "resources": [
+    {"title": "TRL documentation: SFT Trainer", "url": "https://huggingface.co/docs/trl/sft_trainer", "type": "documentation", "source": "Hugging Face", "note": "The reference for every SFTConfig option used in this course."},
+    {"title": "TRL documentation: DPO Trainer", "url": "https://huggingface.co/docs/trl/dpo_trainer", "type": "documentation", "source": "Hugging Face", "note": "Dataset formats and what each logged DPO metric means."},
+    {"title": "PEFT documentation: LoRA", "url": "https://huggingface.co/docs/peft/main/en/developer_guides/lora", "type": "documentation", "source": "Hugging Face", "note": "LoraConfig options, initialization schemes and merging."},
+    {"title": "LoRA: Low-Rank Adaptation of Large Language Models", "url": "https://arxiv.org/abs/2106.09685", "type": "paper", "source": "Hu et al., 2021", "note": "The original paper; sections 4 and 7 are short and worth reading."},
+    {"title": "QLoRA: Efficient Finetuning of Quantized LLMs", "url": "https://arxiv.org/abs/2305.14314", "type": "paper", "source": "Dettmers et al., 2023", "note": "Introduces 4-bit NF4 quantization with LoRA on top."},
+    {"title": "Direct Preference Optimization", "url": "https://arxiv.org/abs/2305.18290", "type": "paper", "source": "Rafailov et al., 2023", "note": "Why preference tuning does not need a separate reward model."},
+    {"title": "vLLM: LoRA adapters", "url": "https://docs.vllm.ai/en/stable/features/lora/", "type": "documentation", "source": "vLLM", "note": "Serving one base model with many adapters."},
+    {"title": "lm-evaluation-harness", "url": "https://github.com/EleutherAI/lm-evaluation-harness", "type": "repository", "source": "EleutherAI", "note": "Standard benchmarks for regression checks, with PEFT support."}
+  ],
+  "capstone": {
+    "title": "Support-ticket triage assistant",
+    "tagline": "A small fine-tuned model that turns a customer email into structured, actionable JSON.",
+    "problemStatement": "A support team receives hundreds of emails a day. Someone has to read each one, decide what it is about and how urgent it is, and start a reply. A large hosted model can do this, but it is slow, costs money per email and sends customer data to a third party. Your job is to fine-tune a small open model that runs on the team's own GPU and does this one job reliably: read an email, return valid JSON with category, priority, summary and draft reply, and never invent order numbers or promises.",
+    "overview": "You build the capstone module by module. Module 1 defines the task and an evaluation set; module 2 builds the training data; module 3 trains the adapter; module 4 proves it works; module 5 improves reply quality with preference tuning; module 6 serves it behind an API that the team's tools can call.",
+    "successCriteria": [
+      "At least 98% of outputs on the held-out test set are valid JSON that matches the schema",
+      "Category accuracy and priority accuracy beat the prompted base model by at least 10 points each",
+      "No more than a 2-point drop on two general benchmarks compared with the base model",
+      "The DPO model wins at least 60% of blind pairwise comparisons of draft replies against the SFT-only model",
+      "The model is served with vLLM and a smoke-test script passes against the running endpoint"
+    ],
+    "finalDeliverable": "A repository with the dataset builder, training configs, evaluation scripts and report, the adapter on the Hugging Face Hub (private is fine), and a README that shows how to start the server and call it."
+  },
+  "modules": [
+    {
+      "slug": "when-to-fine-tune",
+      "title": "When fine-tuning is the right tool",
+      "summary": "Separate problems that need new knowledge from problems that need new behaviour, and learn how LoRA changes a model cheaply.",
+      "objectives": [
+        "Choose between prompting, retrieval and fine-tuning for a given problem",
+        "Explain how a LoRA adapter modifies a frozen weight matrix",
+        "Write a task definition and an evaluation set before any training"
+      ],
+      "estimatedMinutes": 210,
+      "lessons": ["prompting-rag-or-fine-tuning", "how-lora-works"],
+      "milestone": {
+        "title": "M1 · Task brief and baseline",
+        "goal": "Define the triage task precisely and measure how well a prompted base model already does it.",
+        "deliverable": "A one-page task brief, a JSON schema, 60 hand-checked test emails with gold labels, and baseline scores for the prompted Qwen3-0.6B.",
+        "acceptanceCriteria": [
+          "The schema lists every field with allowed values",
+          "Test emails cover every category and priority at least five times",
+          "Baseline JSON validity, category accuracy and priority accuracy are recorded in a results table"
+        ],
+        "estimatedMinutes": 150,
+        "buildNotes": "Keep the 60 test emails in a separate file and never train on them. Everything you report later is measured on this set."
+      }
+    },
+    {
+      "slug": "datasets",
+      "title": "Building a training dataset",
+      "summary": "Create, clean and format instruction data so the model learns the behaviour and nothing else.",
+      "objectives": [
+        "Generate and filter instruction examples for a narrow task",
+        "Deduplicate and split data without leaking test items",
+        "Apply a chat template and mask the loss to assistant turns"
+      ],
+      "estimatedMinutes": 240,
+      "lessons": ["instruction-data-that-teaches", "chat-templates-and-loss-masking"],
+      "milestone": {
+        "title": "M2 · Clean triage dataset",
+        "goal": "Produce a train and validation set in the conversational messages format.",
+        "deliverable": "train.jsonl and val.jsonl with at least 800 examples in total, plus a short data card listing sources, filters and counts.",
+        "acceptanceCriteria": [
+          "No example in train or val is a near duplicate of a test email (checked by script)",
+          "Every assistant message parses as JSON that matches the schema",
+          "The data card states the category and priority distribution"
+        ],
+        "estimatedMinutes": 180
+      }
+    },
+    {
+      "slug": "training",
+      "title": "Training with LoRA and QLoRA",
+      "summary": "Run supervised fine-tuning with TRL, shrink memory with 4-bit QLoRA and tune the few hyperparameters that matter.",
+      "objectives": [
+        "Train a LoRA adapter with SFTTrainer and save it",
+        "Train the same adapter on a 4-bit quantized base model",
+        "Read loss curves and pick learning rate, rank and epochs"
+      ],
+      "estimatedMinutes": 330,
+      "lessons": ["your-first-lora-run-with-trl", "qlora-on-a-single-gpu", "hyperparameters-that-matter"],
+      "milestone": {
+        "title": "M3 · First triage adapter",
+        "goal": "Train an adapter that produces schema-valid triage JSON.",
+        "deliverable": "A saved adapter folder, the training script, and a screenshot or CSV of training and validation loss.",
+        "acceptanceCriteria": [
+          "Validation loss decreases and does not rise for more than one evaluation in a row",
+          "The adapter produces valid JSON on 10 spot-checked test emails",
+          "The run is reproducible from the script with a fixed seed"
+        ],
+        "estimatedMinutes": 180
+      }
+    },
+    {
+      "slug": "evaluation",
+      "title": "Evaluating what you trained",
+      "summary": "Prove the adapter is better at the task and not worse at everything else.",
+      "objectives": [
+        "Score structured outputs automatically against gold labels",
+        "Run standard benchmarks to catch general regressions",
+        "Spot overfitting and memorisation in outputs"
+      ],
+      "estimatedMinutes": 240,
+      "lessons": ["building-a-task-eval", "catching-regressions-and-overfitting"],
+      "milestone": {
+        "title": "M4 · Evaluation report",
+        "goal": "Compare the prompted base model and the adapter on the test set and two general benchmarks.",
+        "deliverable": "eval.py, a results table and a one-page report with three good and three bad example outputs.",
+        "acceptanceCriteria": [
+          "The report shows JSON validity, category accuracy and priority accuracy for both models",
+          "Benchmark scores for base and adapter are reported on the same settings",
+          "Every failure category in the report has at least one concrete example"
+        ],
+        "estimatedMinutes": 150
+      }
+    },
+    {
+      "slug": "preference-tuning",
+      "title": "Preference tuning with DPO",
+      "summary": "Improve output quality that labels cannot capture by training on chosen and rejected pairs.",
+      "objectives": [
+        "Build preference pairs from model samples and a rubric",
+        "Train DPO on top of the supervised model",
+        "Interpret DPO reward metrics and detect a run going wrong"
+      ],
+      "estimatedMinutes": 270,
+      "lessons": ["building-preference-pairs", "training-and-reading-dpo"],
+      "milestone": {
+        "title": "M5 · Preference-tuned replies",
+        "goal": "Make draft replies clearer and safer without hurting classification.",
+        "deliverable": "A preference dataset of at least 300 pairs, a DPO adapter and a blind win-rate comparison against the SFT model.",
+        "acceptanceCriteria": [
+          "Category and priority accuracy stay within 1 point of the SFT model",
+          "The win-rate comparison uses at least 50 test emails with randomised order",
+          "rewards/accuracies in the final logs is above 0.7"
+        ],
+        "estimatedMinutes": 180
+      }
+    },
+    {
+      "slug": "shipping",
+      "title": "Shipping the model",
+      "summary": "Merge or keep adapters, publish them, and serve the model behind an OpenAI-compatible API.",
+      "objectives": [
+        "Merge an adapter into its base model and save the result",
+        "Publish an adapter with a useful model card",
+        "Serve base plus adapter with vLLM and test the endpoint"
+      ],
+      "estimatedMinutes": 240,
+      "lessons": ["merging-and-publishing-adapters", "serving-with-vllm"],
+      "milestone": {
+        "title": "M6 · Served triage API",
+        "goal": "Run the final model as a service the support team can call.",
+        "deliverable": "A start script for vLLM, a client script and a smoke test that sends five emails and validates the JSON.",
+        "acceptanceCriteria": [
+          "The smoke test passes against a freshly started server",
+          "The README documents the GPU memory needed and the start command",
+          "The adapter or merged model is pushed to the Hub with a model card"
+        ],
+        "estimatedMinutes": 150
+      }
+    }
+  ]
+}
