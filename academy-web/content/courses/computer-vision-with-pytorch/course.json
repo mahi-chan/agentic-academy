@@ -1,0 +1,206 @@
+{
+  "slug": "computer-vision-with-pytorch",
+  "title": "Deep Learning for Computer Vision with PyTorch",
+  "tagline": "Build image classifiers, object detectors and segmentation models, and ship them as fast ONNX services.",
+  "level": "intermediate",
+  "track": "ai",
+  "language": "English",
+  "publishedOn": "2026-12-14",
+  "estimatedHours": 34,
+  "primaryTopic": "Computer vision",
+  "topics": ["Convolutional neural networks", "Transfer learning", "Object detection", "Image segmentation", "Model deployment"],
+  "skills": [
+    "Loading and augmenting image data with torchvision transforms v2",
+    "Training and fine-tuning image classifiers",
+    "Fine-tuning Faster R-CNN on a custom detection dataset",
+    "Training semantic segmentation models and measuring IoU",
+    "Debugging vision models with failure galleries and saliency maps",
+    "Exporting to ONNX and serving with ONNX Runtime"
+  ],
+  "technologies": [
+    {"title": "Python", "category": "language", "url": "https://www.python.org"},
+    {"title": "PyTorch", "category": "framework", "url": "https://pytorch.org"},
+    {"title": "torchvision", "category": "library", "url": "https://docs.pytorch.org/vision/stable/index.html"},
+    {"title": "TorchMetrics", "category": "library", "url": "https://lightning.ai/docs/torchmetrics/stable/"},
+    {"title": "ONNX Runtime", "category": "framework", "url": "https://onnxruntime.ai"}
+  ],
+  "authors": [{"name": "Agentic Academy", "role": "Instructor"}],
+  "learningObjectives": [
+    "Represent images as tensors and build correct data pipelines with torchvision transforms v2",
+    "Explain how convolutions, pooling and residual connections let a network learn visual features",
+    "Fine-tune pretrained backbones and choose augmentation that improves generalisation",
+    "Fine-tune an object detector and evaluate it with mean average precision",
+    "Train a segmentation model and evaluate it with intersection over union",
+    "Debug failures systematically and export a model to ONNX for fast CPU or GPU inference"
+  ],
+  "prerequisites": [
+    "Comfortable Python and NumPy",
+    "Basic PyTorch: tensors, autograd, a simple training loop",
+    "High-school linear algebra (matrices, dot products)",
+    "A GPU is recommended (a free Colab or Kaggle GPU is enough)"
+  ],
+  "description": "Computer vision is where deep learning first proved itself, and it is still one of the most useful skills in applied AI: quality inspection, medical imaging, retail, agriculture, document processing and research such as camouflaged object detection all rest on the same building blocks.\n\nThis course teaches those blocks with current PyTorch (2.15) and torchvision (0.29). You start from pixels and tensors, build and train a convolutional network, then move quickly to how practitioners actually work: fine-tuning pretrained models. From there you go beyond classification to object detection with Faster R-CNN and segmentation with modern encoder-decoder models, and finish by debugging, exporting to ONNX and serving.\n\nYour running project is a pet photo analyser built on the Oxford-IIIT Pet dataset: it recognises one of 37 breeds and separates the animal from the background. A detection module on the Penn-Fudan pedestrian dataset adds bounding boxes to your toolkit.",
+  "resources": [
+    {"title": "torchvision: Transforming images, videos, boxes and more", "url": "https://docs.pytorch.org/vision/stable/transforms.html", "type": "documentation", "source": "PyTorch", "note": "The v2 transforms API used throughout the course."},
+    {"title": "TorchVision Object Detection Finetuning Tutorial", "url": "https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html", "type": "documentation", "source": "PyTorch", "note": "The official Penn-Fudan fine-tuning walkthrough; module 4 builds on it."},
+    {"title": "CS231n: Convolutional Neural Networks", "url": "https://cs231n.github.io/convolutional-networks/", "type": "course", "source": "Stanford", "note": "The clearest written explanation of how convolution layers work."},
+    {"title": "Deep Residual Learning for Image Recognition", "url": "https://arxiv.org/abs/1512.03385", "type": "paper", "source": "He et al., 2015", "note": "The ResNet paper; the backbone you fine-tune most often."},
+    {"title": "Faster R-CNN", "url": "https://arxiv.org/abs/1506.01497", "type": "paper", "source": "Ren et al., 2015", "note": "Region proposal networks, the core of the detector in module 4."},
+    {"title": "U-Net: Convolutional Networks for Biomedical Image Segmentation", "url": "https://arxiv.org/abs/1505.04597", "type": "paper", "source": "Ronneberger et al., 2015", "note": "The encoder-decoder idea behind most segmentation models."},
+    {"title": "torch.onnx documentation", "url": "https://docs.pytorch.org/docs/2.15/onnx.html", "type": "documentation", "source": "PyTorch", "note": "The exporter used in the last module."}
+  ],
+  "capstone": {
+    "title": "Pet photo analyser",
+    "tagline": "One service that names the breed and cuts the animal out of the photo.",
+    "problemStatement": "A pet-adoption website receives thousands of photos uploaded by shelters. Staff spend hours tagging each photo with the breed and cropping the animal for listing thumbnails. Build a vision service that takes a photo and returns the top-3 breed predictions with confidences and a foreground mask of the animal, fast enough to run on a CPU server, so staff only review uncertain cases.",
+    "overview": "Module 1 builds the data pipeline for Oxford-IIIT Pet; modules 2 and 3 produce the breed classifier; module 4 adds detection skills on Penn-Fudan, which you can reuse for multi-animal photos; module 5 trains the foreground segmentation model; module 6 debugs both models, exports them to ONNX and wraps them in a small service.",
+    "successCriteria": [
+      "Top-1 breed accuracy of at least 85% on the official Oxford-IIIT Pet test split",
+      "Foreground IoU of at least 0.80 on the test split",
+      "Both models exported to ONNX, with outputs matching PyTorch to within 1e-3",
+      "End-to-end CPU latency under 300 ms per photo (classifier at 224 pixels, segmenter at 320 or less), measured and reported",
+      "A failure gallery of at least 20 misclassified test images with a written diagnosis"
+    ],
+    "finalDeliverable": "A repository with training scripts, saved checkpoints, ONNX files, an inference script or small HTTP service, and a README with metrics, latency measurements and the failure analysis."
+  },
+  "modules": [
+    {
+      "slug": "image-data",
+      "title": "Images as data",
+      "summary": "Turn image files into correctly shaped, normalised tensors and build reliable input pipelines.",
+      "objectives": [
+        "Explain image tensors, channels, dtypes and normalisation",
+        "Build datasets and data loaders with torchvision transforms v2",
+        "Inspect batches visually before training"
+      ],
+      "estimatedMinutes": 210,
+      "lessons": ["images-as-tensors", "datasets-and-transforms-v2"],
+      "milestone": {
+        "title": "M1 · Pet data pipeline",
+        "goal": "Load Oxford-IIIT Pet with correct train, validation and test splits and transforms.",
+        "deliverable": "data.py exposing train, validation and test data loaders, plus a saved grid image of one augmented batch with labels.",
+        "acceptanceCriteria": [
+          "The validation split is carved from trainval with a fixed seed and never overlaps the test split",
+          "The batch grid shows correctly oriented, de-normalised images with matching breed names",
+          "Iterating one epoch of the train loader runs without errors and reports throughput in images per second"
+        ],
+        "estimatedMinutes": 120
+      }
+    },
+    {
+      "slug": "cnn-classifiers",
+      "title": "Convolutional networks from scratch",
+      "summary": "Understand what convolution layers compute and train a small CNN end to end.",
+      "objectives": [
+        "Compute output shapes and parameter counts of convolution layers",
+        "Explain why residual connections made deep networks trainable",
+        "Write a complete training and evaluation loop with mixed precision"
+      ],
+      "estimatedMinutes": 270,
+      "lessons": ["how-convolutional-networks-see", "training-a-classifier-from-scratch"],
+      "milestone": {
+        "title": "M2 · Baseline breed classifier",
+        "goal": "Train a small CNN from random weights to set a baseline.",
+        "deliverable": "train_scratch.py, the best checkpoint and a plot of training and validation accuracy per epoch.",
+        "acceptanceCriteria": [
+          "Validation accuracy is reported per epoch and the best checkpoint is saved",
+          "The baseline test accuracy is recorded in a results table",
+          "The run is reproducible from the script with a fixed seed"
+        ],
+        "estimatedMinutes": 150
+      }
+    },
+    {
+      "slug": "transfer-learning",
+      "title": "Transfer learning and augmentation",
+      "summary": "Fine-tune pretrained backbones and use augmentation and regularisation to generalise.",
+      "objectives": [
+        "Fine-tune a pretrained ResNet or ConvNeXt with discriminative learning rates",
+        "Choose augmentations that match real-world variation",
+        "Use label smoothing, MixUp and CutMix appropriately"
+      ],
+      "estimatedMinutes": 270,
+      "lessons": ["fine-tuning-pretrained-backbones", "augmentation-and-regularization"],
+      "milestone": {
+        "title": "M3 · Fine-tuned breed classifier",
+        "goal": "Reach strong breed accuracy by fine-tuning a pretrained backbone.",
+        "deliverable": "train_finetune.py, the best checkpoint and an updated results table comparing the scratch baseline, linear probing and full fine-tuning.",
+        "acceptanceCriteria": [
+          "Fine-tuned test accuracy is at least 85%",
+          "The table includes at least three configurations evaluated on the same test split",
+          "The chosen augmentation pipeline is justified in two or three sentences"
+        ],
+        "estimatedMinutes": 180
+      }
+    },
+    {
+      "slug": "detection",
+      "title": "Object detection",
+      "summary": "Locate and classify multiple objects with bounding boxes, and evaluate with mAP.",
+      "objectives": [
+        "Explain anchors, region proposals, IoU and non-maximum suppression",
+        "Fine-tune Faster R-CNN on a custom dataset",
+        "Evaluate detectors with mean average precision"
+      ],
+      "estimatedMinutes": 300,
+      "lessons": ["how-object-detectors-work", "fine-tuning-faster-rcnn"],
+      "milestone": {
+        "title": "M4 · Pedestrian detector",
+        "goal": "Fine-tune Faster R-CNN on Penn-Fudan and report mAP.",
+        "deliverable": "train_detector.py, a checkpoint, mAP and mAP@50 on a held-out split, and an image grid of predictions with scores.",
+        "acceptanceCriteria": [
+          "mAP@50 on the held-out images is at least 0.85",
+          "Boxes in the prediction grid are drawn at the correct positions on the original images",
+          "The score threshold used for the grid is stated and justified"
+        ],
+        "estimatedMinutes": 180
+      }
+    },
+    {
+      "slug": "segmentation",
+      "title": "Image segmentation",
+      "summary": "Label every pixel: semantic and instance segmentation with encoder-decoder models.",
+      "objectives": [
+        "Distinguish semantic, instance and panoptic segmentation",
+        "Train a segmentation model with joint image and mask transforms",
+        "Evaluate with IoU and Dice and inspect masks visually"
+      ],
+      "estimatedMinutes": 270,
+      "lessons": ["semantic-and-instance-segmentation", "training-a-segmentation-model"],
+      "milestone": {
+        "title": "M5 · Pet foreground segmenter",
+        "goal": "Train a model that separates the pet from the background.",
+        "deliverable": "train_seg.py, a checkpoint, test IoU and a grid of image, ground-truth mask and predicted mask for 12 test photos.",
+        "acceptanceCriteria": [
+          "Foreground IoU on the test split is at least 0.80",
+          "Images and masks are augmented jointly so they stay aligned (checked visually)",
+          "The grid includes at least three failure cases with a note on each"
+        ],
+        "estimatedMinutes": 180
+      }
+    },
+    {
+      "slug": "deployment",
+      "title": "Debugging and deployment",
+      "summary": "Find out why a model fails, then export it to ONNX and serve it fast.",
+      "objectives": [
+        "Build failure galleries and saliency maps to diagnose errors",
+        "Export models to ONNX with dynamic batch size and verify the outputs",
+        "Measure latency and serve predictions with ONNX Runtime"
+      ],
+      "estimatedMinutes": 240,
+      "lessons": ["debugging-vision-models", "exporting-and-serving-with-onnx"],
+      "milestone": {
+        "title": "M6 · Pet analyser service",
+        "goal": "Combine both models into a fast inference service.",
+        "deliverable": "ONNX files, analyse.py (image in, JSON out) and a latency report.",
+        "acceptanceCriteria": [
+          "ONNX outputs match PyTorch to within 1e-3 on 20 test images",
+          "Median and 95th-percentile CPU latency per photo are reported",
+          "analyse.py returns top-3 breeds with probabilities and writes the mask as a PNG"
+        ],
+        "estimatedMinutes": 150
+      }
+    }
+  ]
+}
