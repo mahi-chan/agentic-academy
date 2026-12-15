@@ -98,33 +98,28 @@ export type Lesson = {
 }
 
 export type NewsItem = {title: string; summary: string; category: string; source: string; url: string}
-export type RepoPick = {
+// One entry in the workflow catalog (content/workflows/<slug>.md): a GitHub
+// repo or a tool, with why it helps, setup steps and how to use it. Digests
+// point at entries by slug, so each pick has its own page at /workflows/<slug>/.
+export type WorkflowArea = 'AI' | 'Agentic AI' | 'Data science' | 'CSE'
+export type CatalogEntry = {
+  slug: string
   name: string
+  kind: 'repo' | 'tool'
   url: string
-  description: string
-  whyItMatters: string
-  setup?: string
-  usage?: string
-  tags?: string[]
-}
-export type ToolPick = {
-  name: string
-  url: string
-  category: string
-  whatItDoes: string
-  setup: string
-  usage: string
+  area: WorkflowArea
+  addedOn: string
+  category?: string
   pricing?: string
-}
-export type GithubPick = {
-  name: string
-  url: string
-  area: 'AI' | 'Agentic AI' | 'Data science' | 'CSE'
   description: string
+  tags: string[]
   whyUseful: string
   setup: string
   usage: string
-  tags?: string[]
+  body: string
+  // Date of the first digest that featured this entry, and in which section.
+  featuredOn?: string
+  featuredAs?: 'githubPick' | 'repoOfTheDay' | 'tool'
 }
 export type Workflow = {title: string; summary: string; steps: string; links?: {title: string; url: string}[]}
 
@@ -133,9 +128,10 @@ export type Digest = {
   title: string
   summary: string
   news: NewsItem[]
-  githubPicks?: GithubPick[]
-  repoOfTheDay: RepoPick
-  tools: ToolPick[]
+  // Each of these is a slug in the digest file, resolved to its catalog entry.
+  githubPicks: CatalogEntry[]
+  repoOfTheDay?: CatalogEntry
+  tools: CatalogEntry[]
   workflow?: Workflow
   body: string
 }

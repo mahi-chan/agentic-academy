@@ -3,8 +3,17 @@
 Everything the site shows comes from files in `academy-web/content/`. There is no CMS
 step: add or edit files, open a pull request, and the site rebuilds from the repo.
 
-This guide is the contract for the **nightly run** that adds one full course and one
-daily digest every night. A human adding content follows the same rules.
+Two things keep the site growing every night:
+
+- **Courses are written ahead of time** (by Claude or a person) into `content/queue/`,
+  each planned for one night. The site does not show queued courses.
+- **The nightly publish** (`.github/workflows/nightly-publish.yml`, 11:07 PM Asia/Dhaka)
+  is a script with no LLM and no API key. It moves that night's course from the queue to
+  `content/courses/`, writes the daily digest from public news feeds and the GitHub
+  search API, adds the day's GitHub picks to the workflow catalog, validates and builds
+  the site, and merges the result through a pull request. See "Nightly publish" below.
+
+This guide is the contract for both. Anyone adding content by hand follows the same rules.
 
 ```
 academy-web/content/
@@ -13,6 +22,10 @@ academy-web/content/
 │       ├── course.json            # course, modules, milestones, capstone
 │       └── lessons/
 │           └── <lesson-slug>.md   # one file per lesson (frontmatter + markdown)
+├── queue/
+│   └── <course-slug>/             # same layout as courses/, waiting for its night
+├── workflows/
+│   └── <slug>.md                  # one catalog entry: a GitHub repo or a tool
 └── digest/
     └── YYYY-MM-DD.md              # one file per day (frontmatter + optional markdown)
 ```
@@ -21,19 +34,22 @@ Pages built from these files:
 
 | URL | Source |
 |---|---|
-| `/` | newest digest + 6 newest courses |
+| `/` | newest digest, its GitHub picks as cards, 6 newest courses |
 | `/courses/` | every course, newest `publishedOn` first |
 | `/courses/<course-slug>/` | `course.json` |
 | `/courses/<course-slug>/<lesson-slug>/` | `lessons/<lesson-slug>.md` |
 | `/digest/` | every digest, newest first |
-| `/digest/YYYY-MM-DD/` | `digest/YYYY-MM-DD.md` |
+| `/digest/YYYY-MM-DD/` | `digest/YYYY-MM-DD.md`, with its picks as cards |
+| `/workflows/` | the workflow catalog: every entry as a card, newest first, filterable by area |
+| `/workflows/<slug>/` | `workflows/<slug>.md`: why it helps, setup and usage |
 
 ## Dates and naming
 
 - **All dates are Asia/Dhaka dates** (UTC+6), written `YYYY-MM-DD`. A run that starts at
   11:07 PM Dhaka on 14 December uses `2026-12-14`, even though it is still the 14th
   in UTC too; a run after midnight Dhaka uses the new Dhaka date.
-- The validator rejects dates later than today in Dhaka.
+- The validator rejects dates later than today in Dhaka, except for queued courses,
+  whose `publishedOn` is the night they are planned for.
 - Slugs (course folders, module slugs, lesson file names) are `lowercase-kebab-case`,
   ASCII only, unique within their course. A course slug is never reused.
 
@@ -222,55 +238,78 @@ portfolio project.
 - **Freshness:** use current model names, library versions and APIs. If something has
   changed recently, say so in the lesson.
 
+## Course queue: `queue/<slug>/`
+
+A queued course has exactly the layout and rules of a published course (`course.json`
+plus `lessons/`), and the validator checks it against the full quality bar now, so the
+night it goes live cannot fail on it.
+
+- Set `publishedOn` to the Dhaka night it should go live. Each night has at most one
+  queued course (the validator checks).
+- The nightly publish takes the queued course with the **earliest** `publishedOn`,
+  re-dates it to that night and moves the folder to `courses/`. A missed night therefore
+  just shifts the queue by a day; nothing is lost.
+- When the queue is empty, the night goes out with the digest only, and the run log says
+  so. Keep at least a few days queued.
+- Never queue a slug or title that is already published.
+
+## Workflow catalog: `workflows/<slug>.md`
+
+Every GitHub repo, skill collection and tool the digest recommends is one catalog entry
+with its own page. The digest only lists the slugs, so the digest page stays a quick
+list of cards and the full explanation lives one click away.
+
+````markdown
+---
+name: "owner/repo"              # or a tool's name
+kind: repo                      # repo | tool
+url: "https://github.com/owner/repo"   # a repo must be https://github.com/owner/repo
+area: "Agentic AI"              # AI | Agentic AI | Data science | CSE
+addedOn: "2026-12-16"           # the date of the digest that first features it
+category: "Terminal"            # tools only: Git, Terminal, Python, Data, Productivity, ...
+pricing: "Free, open source (MIT)"   # tools only, optional
+description: "One or two sentences: what it is. The card shows about three lines."
+tags: ["mcp", "agents"]
+whyUseful: |
+  Markdown. Who should use it and what it saves them.
+setup: |
+  Exact install steps from its README or official docs, in code blocks.
+usage: |
+  A short real example, or the two or three things to do on day one.
+---
+
+Optional extra markdown shown at the end of the page.
+````
+
+- The file name is the slug: lowercase-kebab-case, usually the repo name
+  (`github-mcp-server.md`); use `owner-repo` when the name is taken.
+- One entry per repository or tool: the validator rejects two entries with the same `url`.
+- `area` drives the catalog filter. AI: models, inference, training, vision, NLP.
+  Agentic AI: agent skills, MCP servers, coding-agent workflows, agent frameworks.
+  Data science: analysis, dataframes, visualisation, data engineering, notebooks.
+  CSE: algorithms, systems, databases, developer tooling, terminal tools.
+
 ## Daily digest: `digest/YYYY-MM-DD.md`
 
 ````markdown
 ---
-date: 2026-12-14
+date: 2026-12-16
 title: "Short headline for the day"
 summary: "Two sentences: the biggest stories and why they matter."
 news:
   - title: "What happened, in plain words"
-    summary: "2 to 3 sentences in your own words. Say what the source says, nothing more."
+    summary: "2 to 3 sentences. Say what the source says, nothing more."
     category: "AI"            # AI | Data science | Developer tools | Open source | Cloud & infra | Security | Hardware | Research | Industry
     source: "Publisher name"
     url: "https://..."
-githubPicks:                    # GitHub workflows and skills: 5 to 8 repos, shown first on the page
-  - name: "owner/repo"
-    url: "https://github.com/owner/repo"
-    area: "Agentic AI"          # AI | Agentic AI | Data science | CSE
-    description: "One sentence: what it is."
-    whyUseful: |
-      Markdown. Who should use it and what it saves them.
-    setup: |
-      Exact install steps from its README, in code blocks.
-    usage: |
-      A short real example or the two or three things to do on day one.
-    tags: ["skills", "mcp"]     # optional
-repoOfTheDay:
-  name: "owner/repo"
-  url: "https://github.com/owner/repo"
-  description: "One sentence."
-  whyItMatters: |
-    Markdown. Who should use it and what it saves them.
-  setup: |
-    ```bash
-    git clone https://github.com/owner/repo
-    ```
-  usage: |
-    Markdown with a short real example.
-  tags: ["skills", "agents"]
-tools:
-  - name: "Tool name"
-    url: "https://official-site"
-    category: "Terminal"        # e.g. Terminal, Editor, AI coding, Notes, Automation, Data
-    pricing: "Free"             # optional
-    whatItDoes: "One or two sentences."
-    setup: |
-      Numbered steps with exact install commands for Windows, macOS and Linux where they differ.
-    usage: |
-      The two or three things to do with it on day one.
-workflow:                       # optional
+githubPicks:                    # GitHub workflows and skills: 5 to 8 catalog slugs (kind: repo)
+  - github-mcp-server
+  - polars
+repoOfTheDay: superpowers       # one catalog slug (kind: repo)
+tools:                          # at least 2 catalog slugs (kind: tool)
+  - lazygit
+  - zoxide
+workflow:                       # optional, a short how-to shown on the digest page
   title: "A workflow worth copying"
   summary: "One sentence."
   steps: |
@@ -281,29 +320,25 @@ workflow:                       # optional
       url: "https://..."
 ---
 
-Optional extra markdown (a short note, a tip of the day).
+Optional extra markdown, for example a link to tonight's new course.
 ````
 
 Digest rules:
 
 - **News:** at least 5 items, ideally 8 to 12, covering all of tech: AI and models,
   data science, developer tools, open source, cloud, security, hardware and research.
-  Every item links its original source (the company blog, paper, release notes or a
-  reputable outlet), published within the last 48 hours. Write summaries in your own
-  words, state only what the source says, and never invent numbers or quotes.
-- **GitHub workflows and skills (`githubPicks`):** 5 to 8 public GitHub repositories
-  every day, required from 2026-12-15. Spread them across the four areas: AI (models,
-  inference, training), Agentic AI (agent skills, MCP servers, Claude Code or Cursor
-  workflows, agent frameworks), Data science, and CSE (algorithms, systems, developer
-  tooling). Open each repo page on the day and take setup and usage from its README or
-  official docs; run the example if you can. Never repeat a repo from any earlier
-  digest's `githubPicks` or `repoOfTheDay` (the validator checks). The page shows this
-  section first, before the news.
-- **Repo of the day:** a public repository worth starring, often a collection of
-  agent skills, prompts, MCP servers, workflows or a tool. Never repeat one (the
-  validator checks). Give real setup and usage steps taken from its README.
-- **Tools:** at least 2 productivity or workflow tools with install steps and day-one
-  usage. Repeating a tool is allowed but flagged.
+  Every item links its original source, published within the last 48 hours. State only
+  what the source says, and never invent numbers or quotes. The nightly script takes the
+  title and the feed's own short description, and fills up with the most discussed
+  Hacker News stories of the day.
+- **GitHub workflows and skills (`githubPicks`):** 5 to 8 repositories a day, required
+  from 2026-12-15, spread across the four areas. Each slug must have a catalog entry
+  with `kind: repo`. A repository is never featured twice, as a pick or as repo of the
+  day (the validator checks).
+- **Repo of the day:** one catalog repo worth starring, never repeated.
+- **Tools:** at least 2 catalog entries with `kind: tool`. Featuring a tool again is
+  allowed but flagged.
+- Every catalog entry a digest adds should have `addedOn` equal to that digest's date.
 - Leave out anything you could not verify.
 
 ## Validate and build
@@ -312,33 +347,51 @@ From `academy-web/`:
 
 ```bash
 npm ci               # install exactly what package-lock.json lists
-npm run validate     # checks every course and digest against this guide
+npm run validate     # checks every course, queued course, digest and catalog entry
 npm run build        # static export to academy-web/out
-npm run check        # both of the above
+npm run check        # both of the above, plus a check that every page was exported
+npm run nightly      # the nightly script (writes files; DRY_RUN=1 only prints)
 ```
 
 `npm run validate` prints `error` lines with the file and the problem and exits 1 on any
 error. Fix every error. Warnings are worth fixing but do not block.
 
-## Nightly run checklist
+## Nightly publish
 
-The nightly run starts at 11:07 PM Asia/Dhaka. It never installs packages itself: the
-**Content check** GitHub Actions workflow (`.github/workflows/content-check.yml`) runs
-`npm ci`, `npm run validate`, `npm run build` and a page-export check on every pull
-request into `master`.
+`.github/workflows/nightly-publish.yml` runs at 11:07 PM Asia/Dhaka (17:07 UTC; GitHub
+can start scheduled runs a few minutes late) and whenever someone presses **Run
+workflow** on the Actions tab, optionally with a Dhaka date. It uses only the
+repository's built-in `GITHUB_TOKEN`: no API key and no LLM.
 
-1. Start from the latest `master`. Create the branch `content/YYYY-MM-DD`.
-2. Read `content/courses/` and `content/digest/` so the new course, the GitHub picks and
-   the repo of the day do not repeat earlier ones.
-3. Write the new course folder and `digest/YYYY-MM-DD.md` following this guide.
-4. Commit with the message `content: YYYY-MM-DD course "<title>" + daily digest`.
-5. Open a pull request into `master` titled `Daily content YYYY-MM-DD: <course title>`,
-   listing the course, its module titles and the digest headline.
-6. **Wait for the Content check to pass.** If it passes, merge the pull request
-   (squash) so each day is one commit on `master` that can be reverted on its own.
-7. **If the check fails,** read the log, push a fix to the same branch and wait again.
-   If it still fails, leave the pull request open and unmerged and report what failed.
-   Never merge a failing pull request, and never weaken the validator to get a pass.
+1. If `digest/<date>.md` already exists, it stops and changes nothing.
+2. `scripts/nightly.mjs` moves the next queued course live (see "Course queue") and
+   writes the digest: news from public RSS feeds and Hacker News, 7 GitHub picks (2
+   Agentic AI, 2 AI, 2 Data science, 1 CSE) from the GitHub search API among
+   well-starred, recently active repositories the catalog does not have yet, a repo of
+   the day (a new, already popular AI or agent repository) and 2 tools. Setup and usage
+   come from each README's install and usage sections. Each pick becomes a catalog entry.
+3. It runs `npm run validate`, `npm run build` and the page-export check.
+4. **Only if all three pass,** it commits to `content/<date>`, opens a pull request into
+   `master` titled `Daily content <date>: <course title>` and squash-merges it, so each
+   night is one commit on `master` that Vercel deploys. If pull requests from Actions are
+   turned off in the repo settings, it pushes that one commit to `master` directly.
+5. **If a check fails,** nothing reaches `master`: it opens the pull request titled
+   `[check failed] ...` and leaves it open, and GitHub emails the repo owner that the run
+   failed. Fix the files on that branch, let the Content check pass, then merge it.
 
-To undo a bad day: revert that day's commit on `master` (`git revert <sha>`) in a new
-pull request.
+Pull requests opened by the workflow don't start the separate **Content check**, which
+is why the nightly run does the same checks itself before merging.
+
+## Writing courses for the queue
+
+1. Start from the latest `master` on a new branch, for example `queue/<course-slug>`.
+2. Read `content/courses/` and `content/queue/` so the new course does not repeat one.
+3. Write the course folder under `content/queue/` following this guide, with
+   `publishedOn` set to the first free night after the last queued course.
+4. Run `npm run check` until it passes with no errors.
+5. Open a pull request into `master` titled `Queue: <course title> (<date>)`, wait for
+   the Content check to pass, and squash-merge it. Never merge a failing pull request,
+   and never weaken the validator to get a pass.
+
+To undo a bad night: revert that night's commit on `master` (`git revert <sha>`) in a
+new pull request.
