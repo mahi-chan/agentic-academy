@@ -48,6 +48,10 @@ quiz:
       - "Testing a new recommendation model on the home page"
     answer: 1
     explanation: "When treatment and control users interact through shared supply, the control group is affected too (interference), and the simple comparison is biased. Cluster or switchback designs are needed."
+videos:
+  - youtubeId: "kTAFOCynWIg"
+    title: "Trustworthy Online Controlled Experiments at Large Scale w/ Ronny Kohavi"
+    channel: "Split"
 ---
 
 Every product team has opinions about what users want, and most of those opinions

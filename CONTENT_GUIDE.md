@@ -70,6 +70,13 @@ Pages built from these files:
     "successCriteria": ["...", "...", "..."],
     "finalDeliverable": "Markdown (optional)."
   },
+  "project": {
+    "title": "Store-sales forecaster",
+    "summary": "The one thing the learner builds across the whole course, in two sentences.",
+    "whatYouBuild": ["One line per part of the finished project", "...", "..."],
+    "setup": "Markdown: folder layout, the install command, where the data comes from.",
+    "finalResult": "What the learner has at the end; the capstone finishes it."
+  },
   "modules": [
     {
       "slug": "foundations",
@@ -84,7 +91,11 @@ Pages built from these files:
         "deliverable": "The concrete artifact.",
         "acceptanceCriteria": ["...", "..."],
         "estimatedMinutes": 120,
-        "buildNotes": "Markdown (optional)."
+        "buildNotes": "Markdown (optional).",
+        "tasks": ["Step the learner does, in order", "..."],
+        "starterCode": "Markdown with a fenced code block: the file to start from, with TODOs.",
+        "expectedOutput": "Markdown: what a working result prints or shows. Describe the shape, never invent exact numbers.",
+        "solution": "Markdown with a fenced code block: a checkpoint solution. The site shows it folded."
       }
     }
   ]
@@ -128,6 +139,12 @@ exercises:
       ```python
       pred = y.rolling(7).mean().shift(1)
       ```
+videos:
+  - youtubeId: "T-D1OfcDW1M"   # the 11 characters after watch?v=
+    title: "What is Retrieval-Augmented Generation (RAG)?"   # exactly as oEmbed returns it
+    channel: "IBM Technology"                                 # oEmbed author_name
+    minutes: 18            # optional; only if you saw the length
+    note: "Optional: which part to watch and why."
 quiz:
   - question: "Why must a time series split never shuffle rows?"
     options:
@@ -176,14 +193,29 @@ portfolio project.
   `content/courses/` first and never repeat a course; prefer a topic the catalog lacks.
 - **Size:** at least 5 modules, at least 2 lessons per module, at least 12 lessons in
   total; 20 to 45 estimated hours is typical.
-- **Every module:** a summary, objectives, and a build `milestone` with at least 2
-  acceptance criteria. The milestones together build the capstone.
+- **Every module:** a summary, objectives, and a project `milestone` with at least 2
+  acceptance criteria (see the build-along project rules below).
 - **Every lesson:** at least 2 objectives and at least 600 words of real teaching
   (explanations, worked examples, pitfalls), not an outline.
 - **Hands-on lessons:** at least one complete, runnable code block using current
   library APIs. Pin nothing that does not exist.
 - **Practice:** at least 1 exercise and at least 3 quiz questions per module, each quiz
   question with an `explanation`.
+- **Build-along project (every course):** a `project` in course.json, and a
+  `milestone` in every module with at least 2 `tasks`, `starterCode`, `expectedOutput`
+  and a `solution`. Each milestone adds to the same project, in the same files, so the
+  learner builds it step by step. The capstone finishes that project, not a new one.
+  Starter code and solutions must be runnable and use the same file and function names
+  as the lessons.
+- **Video tutorials (every course):** each lesson may list up to 2 `videos`, and every
+  module needs at least one lesson with a video (the validator warns for each lesson
+  without one). Use public YouTube tutorials from reputable sources (official channels,
+  university courses, well-known teachers) that teach what the lesson teaches.
+  **Never invent or guess a video id.** Check each id on the day you add it with
+  `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json`:
+  it must return a title and author, and copy `title` and `channel` from that answer. A
+  video that does not answer, is private or does not allow embedding is left out. If no
+  fitting video exists for a lesson, leave it without one rather than guess.
 - **Capstone:** a problem statement and at least 3 success criteria.
 - **Resources:** at least 3 course-level resources from official docs, papers or
   well-known courses, every link `https`. Only link pages you have actually opened.

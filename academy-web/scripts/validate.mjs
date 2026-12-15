@@ -13,6 +13,7 @@ const DIGEST = path.join(ROOT, 'digest')
 // Courses published on/after this date must meet the full quality bar.
 // Older ones (the original course) are checked for structure only.
 const QUALITY_BAR_FROM = '2026-12-14'
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/
 
 const LEVELS = ['beginner', 'intermediate', 'advanced']
 const TRACKS = ['ai', 'data-science', 'ml-engineering', 'agents', 'mlops', 'other']
@@ -110,6 +111,15 @@ for (const dir of courseDirs) {
   if (strict && (!arr(c.prerequisites) || c.prerequisites.length === 0)) err(where, 'needs "prerequisites"')
   if (strict && (!arr(c.resources) || c.resources.length < 3)) err(where, 'needs at least 3 course "resources"')
 
+  // build-along project (all courses)
+  if (!c.project) err(where, 'missing "project" (the build-along project)')
+  else {
+    need(`${where} project`, c.project, ['title', 'summary', 'setup', 'finalResult'])
+    if (!arr(c.project.whatYouBuild) || c.project.whatYouBuild.length < 3)
+      err(`${where} project`, 'needs at least 3 "whatYouBuild" items')
+  }
+
+  const courseVideoIds = new Map()
   const listed = new Set()
   const moduleSlugs = new Set()
   let lessonCount = 0
@@ -128,9 +138,23 @@ for (const dir of courseDirs) {
       if (strict && (!arr(m.milestone.acceptanceCriteria) || m.milestone.acceptanceCriteria.length < 2))
         err(`${mw} milestone`, 'needs at least 2 "acceptanceCriteria"')
     }
+    // Every module adds a step to the build-along project (all courses).
+    if (!m.milestone) err(mw, 'needs a build "milestone" (a step of the course project)')
+    else {
+      const mm = `${mw} milestone`
+      need(mm, m.milestone, ['starterCode', 'expectedOutput', 'solution'])
+      if (!arr(m.milestone.tasks) || m.milestone.tasks.length < 2) err(mm, 'needs at least 2 "tasks"')
+      for (const f of ['starterCode', 'solution']) {
+        if (str(m.milestone[f])) {
+          if (!/```/.test(m.milestone[f])) err(mm, `"${f}" needs a fenced code block`)
+          checkFences(`${mm} ${f}`, m.milestone[f])
+        }
+      }
+    }
 
     let moduleQuiz = 0
     let moduleExercises = 0
+    let moduleVideos = 0
     for (const ls of m.lessons) {
       lessonCount++
       const lw = `courses/${slug}/lessons/${ls}.md`
@@ -160,6 +184,23 @@ for (const dir of courseDirs) {
       if (strict && words(content) < 600) err(lw, `body is too thin for a full course (${words(content)} words, need 600+)`)
       if (strict && L.type === 'handsOn' && !/```/.test(content)) err(lw, 'a hands-on lesson needs at least one code block')
       checkResources(lw, L.resources)
+      if (L.videos === undefined || (arr(L.videos) && L.videos.length === 0))
+        warn(lw, 'has no "videos"; add one if a checked, fitting tutorial exists')
+      else if (!arr(L.videos)) err(lw, '"videos" must be a list')
+      else {
+        if (L.videos.length > 2) err(lw, 'at most 2 "videos" per lesson')
+        L.videos.forEach((v, i) => {
+          const vw = `${lw} videos[${i}]`
+          need(vw, v, ['youtubeId', 'title', 'channel'])
+          if (str(v.youtubeId) && !YOUTUBE_ID.test(v.youtubeId)) err(vw, '"youtubeId" must be the 11-character id from the watch URL')
+          if (v.minutes !== undefined && !(typeof v.minutes === 'number' && v.minutes > 0)) err(vw, '"minutes" must be a positive number')
+          if (str(v.youtubeId)) {
+            if (courseVideoIds.has(v.youtubeId)) warn(vw, `video ${v.youtubeId} is also used in ${courseVideoIds.get(v.youtubeId)}`)
+            else courseVideoIds.set(v.youtubeId, ls)
+          }
+          moduleVideos++
+        })
+      }
       if (L.exercises !== undefined) {
         if (!arr(L.exercises)) err(lw, '"exercises" must be a list')
         else
@@ -182,6 +223,7 @@ for (const dir of courseDirs) {
           })
       }
     }
+    if (moduleVideos < 1) err(mw, 'needs at least one lesson with a tutorial video')
     if (strict && moduleQuiz < 3) err(mw, `needs at least 3 quiz questions across its lessons (has ${moduleQuiz})`)
     if (strict && moduleExercises < 1) err(mw, 'needs at least 1 exercise across its lessons')
   })

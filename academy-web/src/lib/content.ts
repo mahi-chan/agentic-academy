@@ -55,6 +55,7 @@ export function getLesson(courseSlug: string, lessonSlug: string): Lesson | unde
     resources: data.resources || [],
     exercises: data.exercises || [],
     quiz: data.quiz || [],
+    videos: data.videos || [],
     body: content,
   }
 }

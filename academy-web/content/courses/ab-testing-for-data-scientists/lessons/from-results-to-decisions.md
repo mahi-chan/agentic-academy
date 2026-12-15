@@ -57,6 +57,10 @@ quiz:
       - "Because experiments cannot end"
     answer: 0
     explanation: "A long-running holdout shows whether the gain persists and helps calibrate how well short experiments predict lasting impact."
+videos:
+  - youtubeId: "bgOfi67iOJ4"
+    title: "Unlocking Information from Inconclusive A B Test Results"
+    channel: "Wingify"
 ---
 
 An analysis is only useful if it leads to a good decision. This final lesson covers

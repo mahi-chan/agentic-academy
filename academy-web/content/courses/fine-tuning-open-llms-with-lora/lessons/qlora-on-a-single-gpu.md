@@ -32,6 +32,10 @@ quiz:
       - "Nothing, bfloat16 is emulated at full speed"
     answer: 0
     explanation: "T4s run float16 natively. Mixed bfloat16 settings either fail or fall back to slow paths."
+videos:
+  - youtubeId: "G8mn5SVgThA"
+    title: "QLoRA: Efficient Finetuning of Quantized LLMs"
+    channel: "UW Information Technology"
 ---
 
 LoRA removed the memory cost of gradients and optimizer state for the base model, but

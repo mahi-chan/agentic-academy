@@ -60,6 +60,13 @@ quiz:
       - "A test run twice"
     answer: 0
     explanation: "Both arms get the same experience. Any systematic difference reveals a bug in assignment, logging or analysis."
+videos:
+  - youtubeId: "x6wenSpocxU"
+    title: "Diagnosing Sample Ratio Mismatch in Online Controlled Experiments"
+    channel: "KDD2019"
+  - youtubeId: "HEGI5QN3fXE"
+    title: "Ronny Kohavi: A/B Testing Pitfalls: Getting Numbers You Can Trust is Hard"
+    channel: "CXL"
 ---
 
 Before reading any result, check that the experiment ran the way it was designed. The

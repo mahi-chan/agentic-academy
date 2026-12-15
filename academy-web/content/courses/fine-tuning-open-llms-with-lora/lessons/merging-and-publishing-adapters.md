@@ -45,6 +45,10 @@ quiz:
       - "When the tool you deploy with only loads ordinary checkpoints"
     answer: 0
     explanation: "Separate adapters are small and can share one base in memory. Merging suits single-model deployment and tools without adapter support."
+videos:
+  - youtubeId: "uLrOI65XbDw"
+    title: "Everything you need to know about Fine-tuning and Merging LLMs: Maxime Labonne"
+    channel: "AI Engineer"
 ---
 
 The triage model is now two adapters stacked on a base: SFT, then DPO. Before you

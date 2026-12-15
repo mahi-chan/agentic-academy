@@ -58,6 +58,13 @@ quiz:
       - "max_tokens is too low"
     answer: 1
     explanation: "This is the vocabulary mismatch problem. Lexical search needs shared words. Embeddings, added in module 3, match on meaning and fix this case."
+videos:
+  - youtubeId: "sVcwVQRHIc8"
+    title: "Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer"
+    channel: "freeCodeCamp.org"
+  - youtubeId: "qN_2fnOPY-M"
+    title: "Local Retrieval Augmented Generation (RAG) from Scratch (step by step tutorial)"
+    channel: "Daniel Bourke"
 ---
 
 The quickest way to understand RAG is to build the smallest version that works and

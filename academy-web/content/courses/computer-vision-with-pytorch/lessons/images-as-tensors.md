@@ -42,6 +42,10 @@ quiz:
       - "Because PyTorch requires values between -1 and 1"
     answer: 0
     explanation: "A network is tuned to the input statistics it was trained on. Feeding a different scale changes every layer's activations and usually hurts accuracy."
+videos:
+  - youtubeId: "V_xro1bcAuA"
+    title: "PyTorch for Deep Learning & Machine Learning – Full Course"
+    channel: "freeCodeCamp.org"
 ---
 
 Every vision model, however sophisticated, starts with a grid of numbers. Getting that

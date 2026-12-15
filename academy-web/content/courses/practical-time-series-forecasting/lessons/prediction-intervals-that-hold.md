@@ -46,6 +46,13 @@ quiz:
       - "They are always narrower"
     answer: 1
     explanation: "Conformal methods calibrate on held-out errors. If the future behaves like the calibration period, coverage holds."
+videos:
+  - youtubeId: "Bj1U-Rrxk48"
+    title: "Max Mergenthaler and Fede Garza - Quantifying Uncertainty in Time Series Forecasting"
+    channel: "PyData"
+  - youtubeId: "nql000Lu_iE"
+    title: "A Tutorial on Conformal Prediction"
+    channel: "Anastasios Nikolas Angelopoulos"
 ---
 
 A point forecast says "we expect 300 units". The person ordering stock also needs to

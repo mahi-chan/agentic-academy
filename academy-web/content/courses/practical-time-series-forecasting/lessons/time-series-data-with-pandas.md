@@ -53,6 +53,10 @@ quiz:
       - "sales.rolling(28, center=True).mean()"
     answer: 1
     explanation: "A plain rolling mean includes today's value, and a centred one includes future values. Shifting first keeps only the past."
+videos:
+  - youtubeId: "jyNjMLnT2t4"
+    title: "Tutorial: Python Pandas For Time Series Analysis"
+    channel: "Quantitative Sciences"
 ---
 
 Every forecasting project starts with the same unglamorous work: getting the dates right.

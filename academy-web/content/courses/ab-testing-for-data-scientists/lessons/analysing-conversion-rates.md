@@ -63,6 +63,10 @@ quiz:
       - "Relative intervals are always symmetric"
     answer: 1
     explanation: "The relative lift is a ratio of two noisy estimates. A log-ratio or delta-method interval accounts for uncertainty in both."
+videos:
+  - youtubeId: "vemZtEM63GY"
+    title: "p-values: What they are and how to interpret them"
+    channel: "StatQuest with Josh Starmer"
 ---
 
 With the plan written and the experiment finished, the first question is the primary

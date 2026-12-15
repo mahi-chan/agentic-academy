@@ -67,6 +67,10 @@ quiz:
       - "Its accuracy is above 80%"
     answer: 1
     explanation: "Calibration is about confidence matching frequency, which matters when downstream logic uses thresholds on scores."
+videos:
+  - youtubeId: "G1hGwHVykDU"
+    title: "Lecture 14: Visualizing and Understanding"
+    channel: "Michigan Online"
 ---
 
 Your models train and the numbers look good. This lesson is about the bugs and

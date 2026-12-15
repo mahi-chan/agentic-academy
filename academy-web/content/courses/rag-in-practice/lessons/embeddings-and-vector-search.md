@@ -64,6 +64,10 @@ quiz:
       - "IndexHNSWFlat with M=64"
     answer: 0
     explanation: "Exact search over a few thousand vectors takes well under a millisecond and is always correct. Approximate indexes pay off at hundreds of thousands or millions of vectors."
+videos:
+  - youtubeId: "lR931Iz8Z6U"
+    title: "Vector Databases Full Course for Beginners – Embeddings, Similarity Search & ChromaDB"
+    channel: "freeCodeCamp.org"
 ---
 
 BM25 only finds chunks that share words with the question. People rarely use the

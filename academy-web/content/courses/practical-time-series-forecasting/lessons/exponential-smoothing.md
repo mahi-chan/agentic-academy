@@ -48,6 +48,10 @@ quiz:
       - "Damping is required for seasonal models"
     answer: 1
     explanation: "Damped trends were one of the most reliable improvements in forecasting competitions because real trends rarely continue at full speed."
+videos:
+  - youtubeId: "hAD5vVz07ZA"
+    title: "What are Exponential Smoothing Models"
+    channel: "Aric LaBarr"
 ---
 
 Exponential smoothing methods forecast with weighted averages of past observations, with

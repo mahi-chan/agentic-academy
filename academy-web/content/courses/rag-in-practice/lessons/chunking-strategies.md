@@ -52,6 +52,10 @@ quiz:
       - "BM25 does not work on long text"
     answer: 0
     explanation: "Each handbook file is about 100 words, so a whole document is a reasonable chunk. A 40 page manual is not. The hit rate also ignores how much text the model has to read, which the metric cannot see."
+videos:
+  - youtubeId: "8OJC21T2SL4"
+    title: "The 5 Levels Of Text Splitting For Retrieval"
+    channel: "Greg Kamradt"
 ---
 
 Chunking decides what the unit of search is. Too small, and a fact is cut in half or

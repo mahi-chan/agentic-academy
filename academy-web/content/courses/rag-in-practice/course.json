@@ -8,7 +8,14 @@
   "publishedOn": "2026-12-15",
   "estimatedHours": 28,
   "primaryTopic": "RAG",
-  "topics": ["Retrieval-augmented generation", "Semantic search", "Hybrid search", "Reranking", "LLM evaluation", "Tool use"],
+  "topics": [
+    "Retrieval-augmented generation",
+    "Semantic search",
+    "Hybrid search",
+    "Reranking",
+    "LLM evaluation",
+    "Tool use"
+  ],
   "skills": [
     "Ingesting and chunking documents for search",
     "Building hybrid BM25 and embedding retrieval",
@@ -18,15 +25,48 @@
     "Running retrieval as an agent tool"
   ],
   "technologies": [
-    {"title": "Python", "category": "language", "url": "https://www.python.org"},
-    {"title": "uv", "category": "tool", "url": "https://docs.astral.sh/uv/"},
-    {"title": "Sentence Transformers", "category": "library", "url": "https://sbert.net"},
-    {"title": "FAISS", "category": "library", "url": "https://github.com/facebookresearch/faiss"},
-    {"title": "bm25s", "category": "library", "url": "https://github.com/xhluca/bm25s"},
-    {"title": "pypdf", "category": "library", "url": "https://pypdf.readthedocs.io"},
-    {"title": "Claude API", "category": "platform", "url": "https://platform.claude.com/docs"}
+    {
+      "title": "Python",
+      "category": "language",
+      "url": "https://www.python.org"
+    },
+    {
+      "title": "uv",
+      "category": "tool",
+      "url": "https://docs.astral.sh/uv/"
+    },
+    {
+      "title": "Sentence Transformers",
+      "category": "library",
+      "url": "https://sbert.net"
+    },
+    {
+      "title": "FAISS",
+      "category": "library",
+      "url": "https://github.com/facebookresearch/faiss"
+    },
+    {
+      "title": "bm25s",
+      "category": "library",
+      "url": "https://github.com/xhluca/bm25s"
+    },
+    {
+      "title": "pypdf",
+      "category": "library",
+      "url": "https://pypdf.readthedocs.io"
+    },
+    {
+      "title": "Claude API",
+      "category": "platform",
+      "url": "https://platform.claude.com/docs"
+    }
   ],
-  "authors": [{"name": "Agentic Academy", "role": "Instructor"}],
+  "authors": [
+    {
+      "name": "Agentic Academy",
+      "role": "Instructor"
+    }
+  ],
   "learningObjectives": [
     "Explain how retrieval, augmentation and generation fit together, and when RAG is the right tool",
     "Load, clean and chunk documents so that search finds whole, meaningful passages",
@@ -42,12 +82,48 @@
   ],
   "description": "Most useful AI assistants answer from documents the model has never seen: a company handbook, product manuals, research papers, support tickets. Retrieval-augmented generation (RAG) is how they do it. It searches the documents first, hands the best passages to the model, and asks for an answer that cites them. It is simple to demo and surprisingly hard to make reliable.\n\nThis course builds one system from scratch, DocsQA, a cited question-answering assistant over a sample company handbook, in small Python files you write yourself. You start with a 45-line pipeline, then improve one stage per module: ingestion and chunking, hybrid search with BM25 and embeddings, cross-encoder reranking, grounded answers with Claude's citations, and an evaluation harness that tells you whether each change helped. The last module turns retrieval into a tool that Claude calls on its own and covers what changes in production.\n\nThe code was tested with Python 3.13, sentence-transformers 6.3, faiss-cpu 1.16, bm25s 0.3, pypdf 7.4 and anthropic 2.21. Answers use claude-sonnet-5-5 and grading uses claude-haiku-5-5; both names are set in one place so you can change them.",
   "resources": [
-    {"title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", "url": "https://arxiv.org/abs/2005.11401", "type": "paper", "source": "Lewis et al., NeurIPS 2020", "note": "The paper that named RAG. The introduction explains the core idea in two pages."},
-    {"title": "Citations", "url": "https://platform.claude.com/docs/en/build-with-claude/citations", "type": "documentation", "source": "Anthropic", "note": "Search result blocks and citation fields, used from module 4 on."},
-    {"title": "Sentence Transformers quickstart", "url": "https://sbert.net/docs/quickstart.html", "type": "documentation", "source": "Sentence Transformers", "note": "Embedding and cross-encoder basics with current APIs."},
-    {"title": "Faiss indexes", "url": "https://www.github.com/facebookresearch/faiss/wiki/Faiss-indexes", "type": "documentation", "source": "FAISS wiki", "note": "Which vector index to use at which scale."},
-    {"title": "bm25s", "url": "https://github.com/xhluca/bm25s", "type": "repository", "source": "Xing Han Lu", "note": "Fast BM25 in Python, with stemming, saving and loading."},
-    {"title": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods", "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf", "type": "paper", "source": "Cormack, Clarke and Buettcher, SIGIR 2009", "note": "The two-page paper behind the fusion method used in module 3."}
+    {
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "type": "paper",
+      "source": "Lewis et al., NeurIPS 2020",
+      "note": "The paper that named RAG. The introduction explains the core idea in two pages."
+    },
+    {
+      "title": "Citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "type": "documentation",
+      "source": "Anthropic",
+      "note": "Search result blocks and citation fields, used from module 4 on."
+    },
+    {
+      "title": "Sentence Transformers quickstart",
+      "url": "https://sbert.net/docs/quickstart.html",
+      "type": "documentation",
+      "source": "Sentence Transformers",
+      "note": "Embedding and cross-encoder basics with current APIs."
+    },
+    {
+      "title": "Faiss indexes",
+      "url": "https://www.github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+      "type": "documentation",
+      "source": "FAISS wiki",
+      "note": "Which vector index to use at which scale."
+    },
+    {
+      "title": "bm25s",
+      "url": "https://github.com/xhluca/bm25s",
+      "type": "repository",
+      "source": "Xing Han Lu",
+      "note": "Fast BM25 in Python, with stemming, saving and loading."
+    },
+    {
+      "title": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+      "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
+      "type": "paper",
+      "source": "Cormack, Clarke and Buettcher, SIGIR 2009",
+      "note": "The two-page paper behind the fusion method used in module 3."
+    }
   ],
   "capstone": {
     "title": "DocsQA for a real document set",
@@ -64,6 +140,20 @@
     ],
     "finalDeliverable": "A repository with the ingestion, retrieval, generation, evaluation and agent code, the evaluation set, a results table, and a README that explains how to rebuild the index and run the evaluation."
   },
+  "project": {
+    "title": "DocsQA: a question-answering assistant for your own documents",
+    "summary": "You build one assistant, DocsQA, step by step. It starts as a 50-line script over a sample staff handbook and grows into a cited, evaluated, hybrid-search RAG system with an agent mode, which you then point at documents you care about.",
+    "whatYouBuild": [
+      "first_rag.py: a working baseline that searches, then answers with citations",
+      "ingest.py: loading, cleaning and heading-aware chunking into data/chunks.jsonl",
+      "retrieve.py: dense, BM25 and hybrid (RRF) search with an optional cross-encoder reranker",
+      "generate.py: answers with numbered citations and quoted text, or a clear 'could not find it'",
+      "evaluate.py and data/eval.jsonl: recall@k, MRR, nDCG and an LLM judge you have checked",
+      "agent.py: agentic retrieval for multi-part questions, plus a launch checklist"
+    ],
+    "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nuv init docsqa && cd docsqa\nuv add anthropic bm25s PyStemmer sentence-transformers faiss-cpu pypdf numpy\nant auth login   # or set ANTHROPIC_API_KEY\n```\n\nThen create the sample handbook with `make_corpus.py` from lesson 2. Every milestone below adds files to this same `docsqa` folder, so commit after each one.",
+    "finalResult": "A DocsQA repository you can point at any document set: it ingests the files, answers with checkable citations, says when it cannot find an answer, and comes with an evaluation set and a results table that show each part earns its place. The capstone runs it on 20 or more real documents."
+  },
   "modules": [
     {
       "slug": "rag-foundations",
@@ -74,7 +164,10 @@
         "Build a working BM25 plus Claude pipeline and identify its weaknesses"
       ],
       "estimatedMinutes": 125,
-      "lessons": ["how-rag-works", "your-first-rag-pipeline"],
+      "lessons": [
+        "how-rag-works",
+        "your-first-rag-pipeline"
+      ],
       "milestone": {
         "title": "M1 · A working baseline",
         "goal": "Have a minimal RAG pipeline you will improve and compare against for the rest of the course.",
@@ -84,7 +177,16 @@
           "The assistant replies with a fixed 'could not find' sentence for at least two questions the handbook does not cover",
           "The note links each failing question to retrieval or generation with a one-line reason"
         ],
-        "estimatedMinutes": 90
+        "estimatedMinutes": 90,
+        "tasks": [
+          "Run make_corpus.py from the lesson to write the sample handbook into data/handbook/.",
+          "Fill in the TODOs in first_rag.py: split each file into paragraph chunks, index them with BM25, and write search() and ask().",
+          "Run the script and check each answer against the handbook text.",
+          "Ask five questions of your own, including two the handbook cannot answer, and note which stage (retrieval or generation) caused each wrong answer."
+        ],
+        "starterCode": "Start from this outline of `first_rag.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"first_rag.py\"\n\"\"\"A complete RAG pipeline in one file: BM25 search plus one Claude call.\"\"\"\nfrom pathlib import Path\nimport anthropic\nimport bm25s\n\n# 1. Ingest: one chunk per paragraph, labelled with its file name.\nchunks = []\n# TODO: complete this part as shown in the lesson\n\n# 2. Index: BM25 over the paragraph text.\nretriever = bm25s.BM25()\n# TODO: complete this part as shown in the lesson\n\ndef search(question: str, k: int = 3) -> list[dict]:\n    # TODO: implement search as in the lesson\n    raise NotImplementedError(\"TODO\")\n\n# 3. Augment and generate.\nclient = anthropic.Anthropic()\n\ndef ask(question: str) -> str:\n    # TODO: implement ask as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nif __name__ == \"__main__\":\n    for q in [\"How many sick days do I get?\", \"Can I claim a new laptop?\",\n              \"Is there a company car scheme?\"]:\n        print(f\"Q: {q}\\nA: {ask(q)}\\n\")\n```",
+        "expectedOutput": "Running `uv run first_rag.py` prints three question and answer pairs. The sick-days answer states the handbook's number and cites a passage like `[1]`. The company-car question gets the 'could not find it' sentence instead of a made-up answer. The exact wording varies from run to run; the citation and the refusal should not.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"first_rag.py\"\n\"\"\"A complete RAG pipeline in one file: BM25 search plus one Claude call.\"\"\"\nfrom pathlib import Path\n\nimport anthropic\nimport bm25s\n\n# 1. Ingest: one chunk per paragraph, labelled with its file name.\nchunks = []\nfor path in sorted(Path(\"data/handbook\").glob(\"*.md\")):\n    for para in path.read_text(encoding=\"utf-8\").split(\"\\n\\n\"):\n        if para.strip() and not para.startswith(\"# \"):\n            chunks.append({\"source\": path.name, \"text\": para.strip()})\n\n# 2. Index: BM25 over the paragraph text.\nretriever = bm25s.BM25()\nretriever.index(bm25s.tokenize([c[\"text\"] for c in chunks], stopwords=\"en\"))\n\n\ndef search(question: str, k: int = 3) -> list[dict]:\n    ids, scores = retriever.retrieve(bm25s.tokenize([question], stopwords=\"en\"), k=k)\n    return [chunks[int(i)] for i, s in zip(ids[0], scores[0]) if s > 0]\n\n\n# 3. Augment and generate.\nclient = anthropic.Anthropic()\n\n\ndef ask(question: str) -> str:\n    hits = search(question)\n    context = \"\\n\\n\".join(f\"[{i}] ({h['source']})\\n{h['text']}\" for i, h in enumerate(hits, 1))\n    response = client.messages.create(\n        model=\"claude-sonnet-5-5\",\n        max_tokens=2000,\n        system=(\"Answer using only the numbered passages. Cite them like [1]. \"\n                \"If they do not contain the answer, say you could not find it.\"),\n        messages=[{\"role\": \"user\",\n                   \"content\": f\"<passages>\\n{context}\\n</passages>\\n\\nQuestion: {question}\"}],\n    )\n    return \"\".join(b.text for b in response.content if b.type == \"text\")\n\n\nif __name__ == \"__main__\":\n    for q in [\"How many sick days do I get?\", \"Can I claim a new laptop?\",\n              \"Is there a company car scheme?\"]:\n        print(f\"Q: {q}\\nA: {ask(q)}\\n\")\n```"
       }
     },
     {
@@ -96,7 +198,10 @@
         "Chunk along document structure with a size cap and overlap, and measure the effect"
       ],
       "estimatedMinutes": 150,
-      "lessons": ["loading-and-cleaning-documents", "chunking-strategies"],
+      "lessons": [
+        "loading-and-cleaning-documents",
+        "chunking-strategies"
+      ],
       "milestone": {
         "title": "M2 · Ingestion pipeline",
         "goal": "Produce a chunk file from your own documents that search can rely on.",
@@ -106,7 +211,16 @@
           "inspect_docs.py output reviewed, with any scanned or empty files listed and excluded or noted",
           "chunk_experiment.py run with at least four settings and one sentence on which you chose and why"
         ],
-        "estimatedMinutes": 120
+        "estimatedMinutes": 120,
+        "tasks": [
+          "Run inspect_docs.py over data/handbook and over at least five of your own files; list any file that yields little or no text.",
+          "Complete ingest.py so every chunk carries an id, the document name, its heading path and cleaned text, then write data/chunks.jsonl.",
+          "Run chunk_experiment.py, then add at least one size and overlap setting of your own.",
+          "Pick one setting and write one sentence on why."
+        ],
+        "starterCode": "Start from this outline of `ingest.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"ingest.py\"\n\"\"\"Load documents, split them into heading-aware chunks and save chunks.jsonl.\"\"\"\nimport json\nimport re\nfrom dataclasses import dataclass, asdict\nfrom pathlib import Path\nfrom pypdf import PdfReader\n\n@dataclass\nclass Chunk:\n    id: str\n    doc: str\n    section: str\n    text: str\n\ndef load_text(path: Path) -> str:\n    # TODO: implement load_text as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef clean(body: str) -> str:\n    \"\"\"Tidy one section body (headings are already split off).\"\"\"\n    raise NotImplementedError(\"TODO\")\n\ndef split_sections(text: str) -> list[tuple[str, str]]:\n    \"\"\"Return (heading path, body) pairs, keeping the parent heading in the path.\"\"\"\n    raise NotImplementedError(\"TODO\")\n\ndef window(words: list[str], size: int, overlap: int) -> list[str]:\n    # TODO: implement window as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef chunk_document(doc: str, text: str, size: int = 180, overlap: int = 30) -> list[Chunk]:\n    # TODO: implement chunk_document as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef ingest(folder: str = \"data/handbook\", out: str = \"data/chunks.jsonl\") -> list[Chunk]:\n    # TODO: implement ingest as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef load_chunks(path: str = \"data/chunks.jsonl\") -> list[Chunk]:\n    # TODO: implement load_chunks as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nif __name__ == \"__main__\":\n    for c in ingest()[:3]:\n        print(c.id, \"|\", c.section, \"|\", c.text[:60])\n```",
+        "expectedOutput": "`data/chunks.jsonl` has one JSON object per line with `id`, `doc`, `section` and `text`. `inspect_docs.py` prints a line per file with its page or character count and flags empty or scanned files. `chunk_experiment.py` prints a table with one row per setting (whole documents and three section sizes) showing the number of chunks, hit@1 and hit@3, so you can see which chunk size finds the answer most often.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"inspect_docs.py\"\n\"\"\"Check how much usable text each document gives before you index it.\"\"\"\nimport re\nimport sys\nfrom pathlib import Path\n\nfrom pypdf import PdfReader\n\n\ndef pdf_pages(path: Path, mode: str = \"plain\") -> list[str]:\n    reader = PdfReader(path)\n    return [page.extract_text(extraction_mode=mode) or \"\" for page in reader.pages]\n\n\ndef clean(body: str) -> str:\n    body = re.sub(r\"-\\n(?=[a-z])\", \"\", body)              # re-join hyphenated words\n    body = re.sub(r\"(?<!\\n)\\n(?!\\n|- |\\d+\\. )\", \" \", body)  # unwrap hard-wrapped lines\n    body = re.sub(r\"[ \\t]+\", \" \", body)\n    return re.sub(r\"\\n{3,}\", \"\\n\\n\", body).strip()\n\n\ndef report(path: Path) -> None:\n    if path.suffix.lower() == \".pdf\":\n        pages = pdf_pages(path)\n    else:\n        pages = [path.read_text(encoding=\"utf-8\", errors=\"replace\")]\n    print(f\"\\n{path.name}: {len(pages)} page(s)\")\n    for number, text in enumerate(pages, 1):\n        words = len(text.split())\n        flag = \"  <- little or no text: scanned page or image?\" if words < 20 else \"\"\n        print(f\"  page {number}: {words} words{flag}\")\n    preview = clean(\"\\n\\n\".join(pages))[:300]\n    print(\"  preview:\", preview.replace(\"\\n\", \" / \"))\n\n\nif __name__ == \"__main__\":\n    folder = Path(sys.argv[1] if len(sys.argv) > 1 else \"data/handbook\")\n    for path in sorted(folder.glob(\"*\")):\n        if path.suffix.lower() in {\".md\", \".txt\", \".pdf\"}:\n            report(path)\n```\n\n```python title=\"ingest.py\"\n\"\"\"Load documents, split them into heading-aware chunks and save chunks.jsonl.\"\"\"\nimport json\nimport re\nfrom dataclasses import dataclass, asdict\nfrom pathlib import Path\n\nfrom pypdf import PdfReader\n\n\n@dataclass\nclass Chunk:\n    id: str\n    doc: str\n    section: str\n    text: str\n\n\ndef load_text(path: Path) -> str:\n    if path.suffix.lower() == \".pdf\":\n        reader = PdfReader(path)\n        pages = [page.extract_text() or \"\" for page in reader.pages]\n        return \"\\n\\n\".join(pages)\n    return path.read_text(encoding=\"utf-8\", errors=\"replace\")\n\n\ndef clean(body: str) -> str:\n    \"\"\"Tidy one section body (headings are already split off).\"\"\"\n    body = re.sub(r\"-\\n(?=[a-z])\", \"\", body)              # re-join hyphenated words\n    body = re.sub(r\"(?<!\\n)\\n(?!\\n|- |\\d+\\. )\", \" \", body)  # unwrap hard-wrapped lines\n    body = re.sub(r\"[ \\t]+\", \" \", body)\n    return re.sub(r\"\\n{3,}\", \"\\n\\n\", body).strip()\n\n\ndef split_sections(text: str) -> list[tuple[str, str]]:\n    \"\"\"Return (heading path, body) pairs, keeping the parent heading in the path.\"\"\"\n    sections, path, body = [], [], []\n    for line in text.replace(\"\\r\\n\", \"\\n\").split(\"\\n\"):\n        m = re.match(r\"^(#{1,6})\\s+(.*)\", line)\n        if m:\n            if body and \"\".join(body).strip():\n                sections.append((\" > \".join(path), \"\\n\".join(body).strip()))\n            level = len(m.group(1))\n            path = path[: level - 1] + [m.group(2).strip()]\n            body = []\n        else:\n            body.append(line)\n    if body and \"\".join(body).strip():\n        sections.append((\" > \".join(path), \"\\n\".join(body).strip()))\n    return sections\n\n\ndef window(words: list[str], size: int, overlap: int) -> list[str]:\n    if len(words) <= size:\n        return [\" \".join(words)]\n    step = size - overlap\n    return [\" \".join(words[i : i + size]) for i in range(0, len(words) - overlap, step)]\n\n\ndef chunk_document(doc: str, text: str, size: int = 180, overlap: int = 30) -> list[Chunk]:\n    chunks = []\n    for section, body in split_sections(text):\n        for piece in window(clean(body).split(), size, overlap):\n            chunks.append(Chunk(id=f\"{doc}#{len(chunks)}\", doc=doc, section=section,\n                                text=piece))\n    return chunks\n\n\ndef ingest(folder: str = \"data/handbook\", out: str = \"data/chunks.jsonl\") -> list[Chunk]:\n    chunks: list[Chunk] = []\n    for path in sorted(Path(folder).glob(\"*\")):\n        if path.suffix.lower() in {\".md\", \".txt\", \".pdf\"}:\n            chunks += chunk_document(path.stem, load_text(path))\n    with open(out, \"w\", encoding=\"utf-8\") as f:\n        for c in chunks:\n            f.write(json.dumps(asdict(c)) + \"\\n\")\n    print(f\"{len(chunks)} chunks from {folder} -> {out}\")\n    return chunks\n\n\ndef load_chunks(path: str = \"data/chunks.jsonl\") -> list[Chunk]:\n    with open(path, encoding=\"utf-8\") as f:\n        return [Chunk(**json.loads(line)) for line in f]\n\n\nif __name__ == \"__main__\":\n    for c in ingest()[:3]:\n        print(c.id, \"|\", c.section, \"|\", c.text[:60])\n```\n\n```python title=\"chunk_experiment.py\"\n\"\"\"Compare chunking settings by how often BM25 puts the answer in the top k.\"\"\"\nfrom pathlib import Path\n\nimport bm25s\n\nfrom ingest import Chunk, chunk_document, load_text\n\n# Each question is paired with a phrase that only the right passage contains.\nCHECKS = [\n    (\"How many sick days do I get?\", \"10 days of paid sick leave\"),\n    (\"When do carried-over leave days expire?\", \"expire on 31 March\"),\n    (\"What is the meal allowance in expensive cities?\", \"85 USD\"),\n    (\"Do I need a receipt for a 40 dollar taxi?\", \"itemised receipt\"),\n    (\"Who do I tell if I lose my phone?\", \"within 1 hour\"),\n    (\"Can I work from Spain for a month?\", \"20 working days\"),\n    (\"How much can I spend on courses and books?\", \"1,000 USD\"),\n]\n\n\ndef whole_documents(folder: Path) -> list[Chunk]:\n    return [Chunk(id=p.stem, doc=p.stem, section=\"\", text=load_text(p))\n            for p in sorted(folder.glob(\"*.md\"))]\n\n\ndef sectioned(folder: Path, size: int, overlap: int) -> list[Chunk]:\n    chunks = []\n    for p in sorted(folder.glob(\"*.md\")):\n        chunks += chunk_document(p.stem, load_text(p), size=size, overlap=overlap)\n    return chunks\n\n\ndef hit_rate(chunks: list[Chunk], k: int = 1) -> float:\n    texts = [f\"{c.section}\\n{c.text}\" for c in chunks]\n    index = bm25s.BM25()\n    index.index(bm25s.tokenize(texts, stopwords=\"en\", show_progress=False),\n                show_progress=False)\n    hits = 0\n    for question, phrase in CHECKS:\n        ids, _ = index.retrieve(bm25s.tokenize([question], stopwords=\"en\",\n                                                show_progress=False),\n                                k=min(k, len(chunks)), show_progress=False)\n        hits += any(phrase in chunks[int(i)].text for i in ids[0])\n    return hits / len(CHECKS)\n\n\nif __name__ == \"__main__\":\n    folder = Path(\"data/handbook\")\n    settings = {\"whole documents\": whole_documents(folder)}\n    for size, overlap in [(15, 5), (40, 10), (180, 30)]:\n        settings[f\"sections, {size} words, overlap {overlap}\"] = sectioned(folder, size, overlap)\n    print(f\"{'setting':<34}{'chunks':>7}{'hit@1':>8}{'hit@3':>8}\")\n    for name, chunks in settings.items():\n        print(f\"{name:<34}{len(chunks):>7}{hit_rate(chunks, 1):>8.2f}{hit_rate(chunks, 3):>8.2f}\")\n```"
       }
     },
     {
@@ -118,7 +232,10 @@
         "Combine BM25 and dense results with reciprocal rank fusion and compare the methods"
       ],
       "estimatedMinutes": 165,
-      "lessons": ["embeddings-and-vector-search", "hybrid-search-with-bm25-and-rrf"],
+      "lessons": [
+        "embeddings-and-vector-search",
+        "hybrid-search-with-bm25-and-rrf"
+      ],
       "milestone": {
         "title": "M3 · Hybrid retriever",
         "goal": "Have a retriever that finds the right passage for questions in users' own words.",
@@ -128,7 +245,16 @@
           "The comparison table and the list of misses for each method are saved in your notes",
           "The embedding model name is set in one place and recorded next to the saved results"
         ],
-        "estimatedMinutes": 120
+        "estimatedMinutes": 120,
+        "tasks": [
+          "Build DenseIndex (embeddings plus cosine similarity) and SparseIndex (BM25) over data/chunks.jsonl.",
+          "Write rrf() to fuse the two ranked lists, and a Retriever class that returns the top k chunks.",
+          "Run compare_retrievers.py and save the table and the misses for BM25, dense and hybrid search.",
+          "Set the embedding model name in one constant and record it next to your results."
+        ],
+        "starterCode": "Start from this outline of `retrieve.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"retrieve.py\"\n\"\"\"Dense, sparse and hybrid retrieval over chunks.jsonl, with optional reranking.\"\"\"\nimport os\nimport bm25s\nimport faiss\nimport numpy as np\nfrom sentence_transformers import CrossEncoder, SentenceTransformer\nfrom ingest import Chunk, load_chunks\nEMBED_MODEL = os.getenv(\"EMBED_MODEL\", \"Qwen/Qwen3-Embedding-0.6B\")\nRERANK_MODEL = os.getenv(\"RERANK_MODEL\", \"cross-encoder/ms-marco-MiniLM-L6-v2\")\n\ndef chunk_text(c: Chunk) -> str:\n    # Prepending the heading path gives short chunks the context they lack.\n    # TODO: implement chunk_text as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nclass DenseIndex:\n    def __init__(self, chunks: list[Chunk], model_name: str = EMBED_MODEL):\n        # TODO: implement __init__ as in the lesson\n        raise NotImplementedError(\"TODO\")\n\n    def search(self, query: str, k: int = 5) -> list[tuple[Chunk, float]]:\n        # TODO: implement search as in the lesson\n        raise NotImplementedError(\"TODO\")\n\nclass SparseIndex:\n    def __init__(self, chunks: list[Chunk]):\n        # TODO: implement __init__ as in the lesson\n        raise NotImplementedError(\"TODO\")\n\n    def search(self, query: str, k: int = 5) -> list[tuple[Chunk, float]]:\n        # TODO: implement search as in the lesson\n        raise NotImplementedError(\"TODO\")\n\ndef rrf(*rankings: list[tuple[Chunk, float]], k: int = 60) -> list[tuple[Chunk, float]]:\n    \"\"\"Reciprocal rank fusion: score = sum of 1 / (k + rank) over every ranking.\"\"\"\n    raise NotImplementedError(\"TODO\")\n\nclass Retriever:\n    def __init__(self, chunks: list[Chunk], rerank: bool = True):\n        # TODO: implement __init__ as in the lesson\n        raise NotImplementedError(\"TODO\")\n\n    def search(self, query: str, k: int = 4, candidates: int = 20) -> list[tuple[Chunk, float]]:\n        # TODO: implement search as in the lesson\n        raise NotImplementedError(\"TODO\")\n\nif __name__ == \"__main__\":\n    retriever = Retriever(load_chunks())\n    for chunk, score in retriever.search(\"How many sick days do I get?\"):\n        print(f\"{score:7.3f}  {chunk.id:14}  {chunk.section}\")\n```",
+        "expectedOutput": "`compare_retrievers.py` prints one line per method (bm25, dense, hybrid) with hit@1, hit@3 and the list of questions it missed. Hybrid search should miss no more than the better of BM25 and dense search on the sample questions.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"retrieve.py\"\n\"\"\"Dense, sparse and hybrid retrieval over chunks.jsonl, with optional reranking.\"\"\"\nimport os\n\nimport bm25s\nimport faiss\nimport numpy as np\nfrom sentence_transformers import CrossEncoder, SentenceTransformer\n\nfrom ingest import Chunk, load_chunks\n\nEMBED_MODEL = os.getenv(\"EMBED_MODEL\", \"Qwen/Qwen3-Embedding-0.6B\")\nRERANK_MODEL = os.getenv(\"RERANK_MODEL\", \"cross-encoder/ms-marco-MiniLM-L6-v2\")\n\n\ndef chunk_text(c: Chunk) -> str:\n    # Prepending the heading path gives short chunks the context they lack.\n    return f\"{c.section}\\n{c.text}\"\n\n\nclass DenseIndex:\n    def __init__(self, chunks: list[Chunk], model_name: str = EMBED_MODEL):\n        self.chunks = chunks\n        self.model = SentenceTransformer(model_name)\n        vecs = self.model.encode_document([chunk_text(c) for c in chunks],\n                                          normalize_embeddings=True)\n        self.index = faiss.IndexFlatIP(vecs.shape[1])   # inner product on unit vectors = cosine\n        self.index.add(np.asarray(vecs, dtype=\"float32\"))\n\n    def search(self, query: str, k: int = 5) -> list[tuple[Chunk, float]]:\n        q = self.model.encode_query([query], normalize_embeddings=True)\n        scores, ids = self.index.search(np.asarray(q, dtype=\"float32\"), k)\n        return [(self.chunks[i], float(s)) for i, s in zip(ids[0], scores[0]) if i != -1]\n\n\nclass SparseIndex:\n    def __init__(self, chunks: list[Chunk]):\n        self.chunks = chunks\n        self.bm25 = bm25s.BM25()\n        self.bm25.index(bm25s.tokenize([chunk_text(c) for c in chunks], stopwords=\"en\",\n                                       show_progress=False), show_progress=False)\n\n    def search(self, query: str, k: int = 5) -> list[tuple[Chunk, float]]:\n        tokens = bm25s.tokenize([query], stopwords=\"en\", show_progress=False)\n        k = min(k, len(self.chunks))\n        ids, scores = self.bm25.retrieve(tokens, k=k, show_progress=False)\n        return [(self.chunks[int(i)], float(s)) for i, s in zip(ids[0], scores[0]) if s > 0]\n\n\ndef rrf(*rankings: list[tuple[Chunk, float]], k: int = 60) -> list[tuple[Chunk, float]]:\n    \"\"\"Reciprocal rank fusion: score = sum of 1 / (k + rank) over every ranking.\"\"\"\n    fused: dict[str, float] = {}\n    by_id: dict[str, Chunk] = {}\n    for ranking in rankings:\n        for rank, (chunk, _) in enumerate(ranking, start=1):\n            fused[chunk.id] = fused.get(chunk.id, 0.0) + 1.0 / (k + rank)\n            by_id[chunk.id] = chunk\n    return sorted(((by_id[i], s) for i, s in fused.items()), key=lambda x: -x[1])\n\n\nclass Retriever:\n    def __init__(self, chunks: list[Chunk], rerank: bool = True):\n        self.dense = DenseIndex(chunks)\n        self.sparse = SparseIndex(chunks)\n        self.reranker = CrossEncoder(RERANK_MODEL) if rerank else None\n\n    def search(self, query: str, k: int = 4, candidates: int = 20) -> list[tuple[Chunk, float]]:\n        hits = rrf(self.dense.search(query, candidates), self.sparse.search(query, candidates))\n        hits = hits[:candidates]\n        if self.reranker is None:\n            return hits[:k]\n        ranked = self.reranker.rank(query, [chunk_text(c) for c, _ in hits], top_k=k)\n        return [(hits[r[\"corpus_id\"]][0], float(r[\"score\"])) for r in ranked]\n\n\nif __name__ == \"__main__\":\n    retriever = Retriever(load_chunks())\n    for chunk, score in retriever.search(\"How many sick days do I get?\"):\n        print(f\"{score:7.3f}  {chunk.id:14}  {chunk.section}\")\n```\n\n```python title=\"compare_retrievers.py\"\n\"\"\"Compare BM25, embeddings and hybrid fusion on the same questions.\"\"\"\nfrom chunk_experiment import CHECKS\nfrom ingest import load_chunks\nfrom retrieve import DenseIndex, SparseIndex, rrf\n\nchunks = load_chunks()\nsparse = SparseIndex(chunks)\ndense = DenseIndex(chunks)\n\nmethods = {\n    \"bm25\": lambda q, k: sparse.search(q, k),\n    \"dense\": lambda q, k: dense.search(q, k),\n    \"hybrid\": lambda q, k: rrf(dense.search(q, 20), sparse.search(q, 20))[:k],\n}\n\nfor name, search in methods.items():\n    hits1 = hits3 = 0\n    misses = []\n    for question, phrase in CHECKS:\n        top = [chunk.text for chunk, _ in search(question, 3)]\n        hits1 += bool(top) and phrase in top[0]\n        hits3 += any(phrase in text for text in top)\n        if not any(phrase in text for text in top):\n            misses.append(question)\n    n = len(CHECKS)\n    print(f\"{name:7} hit@1={hits1 / n:.2f}  hit@3={hits3 / n:.2f}  missed: {misses}\")\n```"
       }
     },
     {
@@ -140,7 +266,10 @@
         "Produce answers with structured citations and handle refusals and missing information"
       ],
       "estimatedMinutes": 155,
-      "lessons": ["reranking-with-cross-encoders", "grounded-answers-with-citations"],
+      "lessons": [
+        "reranking-with-cross-encoders",
+        "grounded-answers-with-citations"
+      ],
       "milestone": {
         "title": "M4 · Cited answers",
         "goal": "Answer questions end to end with sources a user can check.",
@@ -150,7 +279,16 @@
           "An unanswerable question gets a clear 'could not find it in the handbook' reply with no citations",
           "Reranking latency per query is measured and written down next to its effect on hit@1"
         ],
-        "estimatedMinutes": 120
+        "estimatedMinutes": 120,
+        "tasks": [
+          "Turn on the cross-encoder reranker in Retriever and time it per query with rerank_demo.py.",
+          "Complete generate.py: pass retrieved chunks to Claude as search results and print the answer with numbered citations and quoted text.",
+          "Answer five handbook questions and one question the handbook does not cover.",
+          "Write down the reranking latency next to its effect on hit@1."
+        ],
+        "starterCode": "Start from this outline of `generate.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"generate.py\"\n\"\"\"Answer a question from retrieved chunks with Claude, returning cited sources.\"\"\"\nimport os\nimport anthropic\nfrom ingest import Chunk\nANSWER_MODEL = os.getenv(\"ANSWER_MODEL\", \"claude-sonnet-5-5\")\n# TODO: complete this part as shown in the lesson\n\ndef as_search_results(hits: list[tuple[Chunk, float]]) -> list[dict]:\n    # TODO: implement as_search_results as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef answer(client: anthropic.Anthropic, question: str,\n           hits: list[tuple[Chunk, float]]) -> dict:\n    # TODO: implement answer as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nif __name__ == \"__main__\":\n    from ingest import load_chunks\n    from retrieve import Retriever\n\n    client = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY or an `ant auth login` profile\n    retriever = Retriever(load_chunks())\n    question = \"How many sick days do I get, and when do I need a doctor's note?\"\n    result = answer(client, question, retriever.search(question))\n    print(result[\"answer\"])\n    for s in result[\"sources\"]:\n        print(f\"  - {s['source']}: \\\"{s['quote']}\\\"\")\n```",
+        "expectedOutput": "`rerank_demo.py` prints the top five chunks before and after reranking. `generate.py` prints the answer, then one line per source with the document name and the exact quoted text it relied on. The unanswerable question prints the 'could not find it in the handbook' reply with no sources.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"rerank_demo.py\"\n\"\"\"Show how a cross-encoder reorders hybrid search candidates.\"\"\"\nfrom sentence_transformers import CrossEncoder\n\nfrom ingest import load_chunks\nfrom retrieve import RERANK_MODEL, DenseIndex, SparseIndex, chunk_text, rrf\n\nchunks = load_chunks()\ndense, sparse = DenseIndex(chunks), SparseIndex(chunks)\nreranker = CrossEncoder(RERANK_MODEL)\n\nquestion = \"Can I work from Spain for a month?\"\ncandidates = rrf(dense.search(question, 20), sparse.search(question, 20))[:10]\n\nprint(\"Before reranking (hybrid order):\")\nfor rank, (chunk, score) in enumerate(candidates[:5], 1):\n    print(f\"  {rank}. {chunk.id:14} fused={score:.4f}  {chunk.section}\")\n\nranked = reranker.rank(question, [chunk_text(c) for c, _ in candidates], top_k=5)\nprint(\"\\nAfter reranking (cross-encoder order):\")\nfor rank, r in enumerate(ranked, 1):\n    chunk = candidates[r[\"corpus_id\"]][0]\n    print(f\"  {rank}. {chunk.id:14} score={r['score']:.3f}  {chunk.section}\")\n\n# predict() scores arbitrary (query, passage) pairs, for example to set a cut-off.\npairs = [(question, chunk_text(c)) for c, _ in candidates[:3]]\nprint(\"\\nRaw pair scores:\", [round(float(s), 3) for s in reranker.predict(pairs)])\n```\n\n```python title=\"generate.py\"\n\"\"\"Answer a question from retrieved chunks with Claude, returning cited sources.\"\"\"\nimport os\n\nimport anthropic\n\nfrom ingest import Chunk\n\nANSWER_MODEL = os.getenv(\"ANSWER_MODEL\", \"claude-sonnet-5-5\")\n\nSYSTEM = (\n    \"You answer questions about the company handbook using only the search results \"\n    \"provided. If the results do not contain the answer, say you could not find it in \"\n    \"the handbook and suggest who to ask. Keep answers short and specific, and quote \"\n    \"numbers exactly as the handbook states them.\"\n)\n\n\ndef as_search_results(hits: list[tuple[Chunk, float]]) -> list[dict]:\n    return [\n        {\n            \"type\": \"search_result\",\n            \"source\": f\"handbook/{c.doc}.md\",\n            \"title\": c.section,\n            \"content\": [{\"type\": \"text\", \"text\": c.text}],\n            \"citations\": {\"enabled\": True},\n        }\n        for c, _ in hits\n    ]\n\n\ndef answer(client: anthropic.Anthropic, question: str,\n           hits: list[tuple[Chunk, float]]) -> dict:\n    response = client.messages.create(\n        model=ANSWER_MODEL,\n        max_tokens=4000,\n        system=SYSTEM,\n        output_config={\"effort\": \"medium\"},\n        messages=[{\n            \"role\": \"user\",\n            \"content\": as_search_results(hits) + [{\"type\": \"text\", \"text\": question}],\n        }],\n    )\n    if response.stop_reason == \"refusal\":\n        return {\"answer\": \"The model declined to answer this question.\", \"sources\": []}\n\n    parts, sources = [], []\n    for block in response.content:\n        if block.type != \"text\":            # skip thinking blocks\n            continue\n        parts.append(block.text)\n        for cite in block.citations or []:\n            if cite.type == \"search_result_location\":\n                sources.append({\"source\": cite.source, \"quote\": cite.cited_text})\n    return {\"answer\": \"\".join(parts).strip(), \"sources\": sources,\n            \"usage\": response.usage.model_dump()}\n\n\nif __name__ == \"__main__\":\n    from ingest import load_chunks\n    from retrieve import Retriever\n\n    client = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY or an `ant auth login` profile\n    retriever = Retriever(load_chunks())\n    question = \"How many sick days do I get, and when do I need a doctor's note?\"\n    result = answer(client, question, retriever.search(question))\n    print(result[\"answer\"])\n    for s in result[\"sources\"]:\n        print(f\"  - {s['source']}: \\\"{s['quote']}\\\"\")\n```"
       }
     },
     {
@@ -162,7 +300,10 @@
         "Score retrieval with recall, MRR and nDCG and answers with a checked LLM judge"
       ],
       "estimatedMinutes": 165,
-      "lessons": ["building-an-evaluation-set", "measuring-retrieval-and-answer-quality"],
+      "lessons": [
+        "building-an-evaluation-set",
+        "measuring-retrieval-and-answer-quality"
+      ],
       "milestone": {
         "title": "M5 · Evaluation harness",
         "goal": "Know how good the assistant is and which stage to improve next.",
@@ -172,7 +313,16 @@
           "A results table with recall@4, MRR and nDCG@4 for at least two retriever settings",
           "Judge verdicts compared with your own grades on at least 10 answers, with the agreement rate reported"
         ],
-        "estimatedMinutes": 150
+        "estimatedMinutes": 150,
+        "tasks": [
+          "Draft questions with draft_questions.py, then review every one by hand and save at least 20 to data/eval.jsonl, at least 4 of them unanswerable.",
+          "Complete evaluate.py: recall@k, reciprocal rank, nDCG@k and an LLM judge that returns a structured verdict.",
+          "Score at least two retriever settings and save the table.",
+          "Grade 10 answers yourself and report how often the judge agrees with you."
+        ],
+        "starterCode": "Start from this outline of `evaluate.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"evaluate.py\"\n\"\"\"Score retrieval (recall@k, MRR) and answers (LLM judge) on a labelled eval set.\"\"\"\nimport json\nimport math\nimport os\nfrom typing import Literal\nimport anthropic\nfrom pydantic import BaseModel\nJUDGE_MODEL = os.getenv(\"JUDGE_MODEL\", \"claude-haiku-5-5\")\n\ndef recall_at_k(retrieved: list[str], relevant: set[str], k: int) -> float:\n    # TODO: implement recall_at_k as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef reciprocal_rank(retrieved: list[str], relevant: set[str]) -> float:\n    # TODO: implement reciprocal_rank as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef ndcg_at_k(retrieved: list[str], relevant: set[str], k: int) -> float:\n    # TODO: implement ndcg_at_k as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nclass Verdict(BaseModel):\n    correctness: Literal[\"correct\", \"partially_correct\", \"incorrect\"]\n    faithful: bool          # every claim is supported by the context\n    reason: str\n\n# TODO: complete this part as shown in the lesson\n\ndef judge(client: anthropic.Anthropic, question: str, reference: str,\n          context: str, answer_text: str) -> Verdict:\n    # TODO: implement judge as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef load_eval(path: str = \"data/eval.jsonl\") -> list[dict]:\n    # TODO: implement load_eval as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef evaluate_retrieval(retriever, items: list[dict], k: int = 4) -> dict:\n    # TODO: implement evaluate_retrieval as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nif __name__ == \"__main__\":\n    from generate import answer\n    from ingest import load_chunks\n    from retrieve import Retriever\n\n    items = load_eval()\n    retriever = Retriever(load_chunks())\n    print(evaluate_retrieval(retriever, items))\n\n    client = anthropic.Anthropic()\n    graded = []\n    for item in items:\n        hits = retriever.search(item[\"question\"])\n        result = answer(client, item[\"question\"], hits)\n        context = \"\\n\\n\".join(c.text for c, _ in hits)\n        verdict = judge(client, item[\"question\"], item[\"reference\"], context, result[\"answer\"])\n        graded.append(verdict)\n        print(f\"{verdict.correctness:18} faithful={verdict.faithful!s:5}  {item['question']}\")\n    correct = sum(v.correctness == \"correct\" for v in graded) / len(graded)\n    faithful = sum(v.faithful for v in graded) / len(graded)\n    print(f\"correct: {correct:.0%}  faithful: {faithful:.0%}  ({len(graded)} questions)\")\n```",
+        "expectedOutput": "`evaluate.py` prints recall@4, MRR and nDCG@4 (each between 0 and 1) for the retriever, then one line per question with the judge's correctness label and whether the answer was faithful, and finally the share correct and the share faithful. Run it once per retriever setting for your table, and add the judge agreement rate from your own grades.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"draft_questions.py\"\n\"\"\"Draft evaluation questions from chunks with Claude, for a person to review.\"\"\"\nimport json\n\nimport anthropic\nfrom pydantic import BaseModel\n\nfrom ingest import load_chunks\n\n\nclass DraftQuestion(BaseModel):\n    question: str      # phrased the way an employee would ask, not copied from the text\n    reference: str     # the correct answer, using only this passage\n\n\nclass Drafts(BaseModel):\n    items: list[DraftQuestion]\n\n\nPROMPT = \"\"\"Here is one passage from a company handbook.\n\n<passage section=\"{section}\">\n{text}\n</passage>\n\nWrite {n} questions an employee might really ask that this passage answers. Use\neveryday words rather than the passage's wording, vary the style (short, specific,\nscenario-based), and give a reference answer for each that uses only this passage.\"\"\"\n\n\ndef draft(client: anthropic.Anthropic, n: int = 2,\n          out: str = \"data/eval_drafts.jsonl\") -> None:\n    with open(out, \"w\", encoding=\"utf-8\") as f:\n        for chunk in load_chunks():\n            response = client.messages.parse(\n                model=\"claude-sonnet-5-5\",\n                max_tokens=2000,\n                output_config={\"effort\": \"low\"},\n                messages=[{\"role\": \"user\", \"content\": PROMPT.format(\n                    section=chunk.section, text=chunk.text, n=n)}],\n                output_format=Drafts,\n            )\n            if response.parsed_output is None:      # e.g. a refusal; skip this chunk\n                continue\n            for item in response.parsed_output.items:\n                f.write(json.dumps({\"question\": item.question,\n                                    \"relevant\": [chunk.id],\n                                    \"reference\": item.reference,\n                                    \"reviewed\": False}) + \"\\n\")\n    print(f\"Drafts written to {out}. Review every line before using it.\")\n\n\nif __name__ == \"__main__\":\n    draft(anthropic.Anthropic())\n```\n\n```python title=\"evaluate.py\"\n\"\"\"Score retrieval (recall@k, MRR) and answers (LLM judge) on a labelled eval set.\"\"\"\nimport json\nimport math\nimport os\nfrom typing import Literal\n\nimport anthropic\nfrom pydantic import BaseModel\n\nJUDGE_MODEL = os.getenv(\"JUDGE_MODEL\", \"claude-haiku-5-5\")\n\n\ndef recall_at_k(retrieved: list[str], relevant: set[str], k: int) -> float:\n    return len(set(retrieved[:k]) & relevant) / len(relevant) if relevant else 0.0\n\n\ndef reciprocal_rank(retrieved: list[str], relevant: set[str]) -> float:\n    for rank, cid in enumerate(retrieved, start=1):\n        if cid in relevant:\n            return 1.0 / rank\n    return 0.0\n\n\ndef ndcg_at_k(retrieved: list[str], relevant: set[str], k: int) -> float:\n    dcg = sum(1 / math.log2(r + 1) for r, cid in enumerate(retrieved[:k], 1) if cid in relevant)\n    ideal = sum(1 / math.log2(r + 1) for r in range(1, min(len(relevant), k) + 1))\n    return dcg / ideal if ideal else 0.0\n\n\nclass Verdict(BaseModel):\n    correctness: Literal[\"correct\", \"partially_correct\", \"incorrect\"]\n    faithful: bool          # every claim is supported by the context\n    reason: str\n\n\nJUDGE_PROMPT = \"\"\"You grade answers from a handbook assistant.\n\n<question>{question}</question>\n<reference_answer>{reference}</reference_answer>\n<retrieved_context>{context}</retrieved_context>\n<answer>{answer}</answer>\n\ncorrectness: compare the answer with the reference answer. Extra correct detail is fine;\na wrong number or a missing key condition is not.\nfaithful: true only if every factual claim in the answer is supported by the retrieved\ncontext. An answer that says it could not find the information is faithful.\nGive a one-sentence reason.\"\"\"\n\n\ndef judge(client: anthropic.Anthropic, question: str, reference: str,\n          context: str, answer_text: str) -> Verdict:\n    response = client.messages.parse(\n        model=JUDGE_MODEL,\n        max_tokens=2000,\n        output_config={\"effort\": \"low\"},\n        messages=[{\"role\": \"user\", \"content\": JUDGE_PROMPT.format(\n            question=question, reference=reference, context=context, answer=answer_text)}],\n        output_format=Verdict,\n    )\n    return response.parsed_output\n\n\ndef load_eval(path: str = \"data/eval.jsonl\") -> list[dict]:\n    with open(path, encoding=\"utf-8\") as f:\n        return [json.loads(line) for line in f if line.strip()]\n\n\ndef evaluate_retrieval(retriever, items: list[dict], k: int = 4) -> dict:\n    rows = []\n    for item in items:\n        if not item[\"relevant\"]:            # unanswerable questions have no relevant chunk\n            continue\n        ids = [c.id for c, _ in retriever.search(item[\"question\"], k=k)]\n        rel = set(item[\"relevant\"])\n        rows.append((recall_at_k(ids, rel, k), reciprocal_rank(ids, rel), ndcg_at_k(ids, rel, k)))\n    n = len(rows)\n    return {f\"recall@{k}\": sum(r[0] for r in rows) / n, \"mrr\": sum(r[1] for r in rows) / n,\n            f\"ndcg@{k}\": sum(r[2] for r in rows) / n, \"questions\": n}\n\n\nif __name__ == \"__main__\":\n    from generate import answer\n    from ingest import load_chunks\n    from retrieve import Retriever\n\n    items = load_eval()\n    retriever = Retriever(load_chunks())\n    print(evaluate_retrieval(retriever, items))\n\n    client = anthropic.Anthropic()\n    graded = []\n    for item in items:\n        hits = retriever.search(item[\"question\"])\n        result = answer(client, item[\"question\"], hits)\n        context = \"\\n\\n\".join(c.text for c, _ in hits)\n        verdict = judge(client, item[\"question\"], item[\"reference\"], context, result[\"answer\"])\n        graded.append(verdict)\n        print(f\"{verdict.correctness:18} faithful={verdict.faithful!s:5}  {item['question']}\")\n    correct = sum(v.correctness == \"correct\" for v in graded) / len(graded)\n    faithful = sum(v.faithful for v in graded) / len(graded)\n    print(f\"correct: {correct:.0%}  faithful: {faithful:.0%}  ({len(graded)} questions)\")\n```"
       }
     },
     {
@@ -184,7 +334,10 @@
         "Plan index builds, freshness, access control, logging and monitoring"
       ],
       "estimatedMinutes": 155,
-      "lessons": ["agentic-retrieval-with-tool-use", "shipping-and-monitoring-rag"],
+      "lessons": [
+        "agentic-retrieval-with-tool-use",
+        "shipping-and-monitoring-rag"
+      ],
       "milestone": {
         "title": "M6 · Agent and launch plan",
         "goal": "Handle hard questions with an agent and be ready to put DocsQA in front of users.",
@@ -194,7 +347,16 @@
           "Searches and tokens per question are reported for one-shot and agentic answers",
           "The launch checklist covers re-indexing, access control, logging retention and three weekly metrics"
         ],
-        "estimatedMinutes": 150
+        "estimatedMinutes": 150,
+        "tasks": [
+          "Give Claude a search tool backed by your Retriever and complete run_agent() with a limit on searches and turns.",
+          "Ask four questions both one-shot and with the agent, including one two-part question.",
+          "Record searches and tokens per question for both modes.",
+          "Save the indexes once with persist_demo.py and write a one-page launch checklist: re-indexing, access control, log retention and three weekly metrics."
+        ],
+        "starterCode": "Start from this outline of `agent.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"agent.py\"\n\"\"\"Agentic retrieval: Claude decides what to search for, and how often.\"\"\"\nimport os\nimport anthropic\nfrom generate import as_search_results\nAGENT_MODEL = os.getenv(\"AGENT_MODEL\", \"claude-sonnet-5-5\")\n# TODO: complete this part as shown in the lesson\n\ndef run_agent(client: anthropic.Anthropic, retriever, question: str,\n              max_searches: int = 5, max_turns: int = 8) -> dict:\n    # TODO: implement run_agent as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nif __name__ == \"__main__\":\n    from ingest import load_chunks\n    from retrieve import Retriever\n\n    out = run_agent(anthropic.Anthropic(), Retriever(load_chunks()),\n                    \"I'm in probation. Can I work from abroad, and what's my learning budget?\")\n    print(\"searches:\", out[\"searches\"])\n    print(out[\"answer\"])\n```",
+        "expectedOutput": "`agent.py` prints the list of searches it made, then the answer. For the two-part question you should see at least two different search queries, and the answer should cite a source for each part. Your comparison table shows searches and input and output tokens per question for both modes, so you can see what the extra quality costs.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"agent.py\"\n\"\"\"Agentic retrieval: Claude decides what to search for, and how often.\"\"\"\nimport os\n\nimport anthropic\n\nfrom generate import as_search_results\n\nAGENT_MODEL = os.getenv(\"AGENT_MODEL\", \"claude-sonnet-5-5\")\n\nSEARCH_TOOL = {\n    \"name\": \"search_handbook\",\n    \"description\": (\n        \"Search the company handbook. Returns the most relevant passages. Use short, \"\n        \"specific queries, and search again with different words if the results do \"\n        \"not answer the question. Ask one thing per query.\"\n    ),\n    \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\"query\": {\"type\": \"string\", \"description\": \"What to look for\"}},\n        \"required\": [\"query\"],\n        \"additionalProperties\": False,\n    },\n    \"strict\": True,\n}\n\nSYSTEM = (\n    \"You answer employee questions from the company handbook. Use the search tool for \"\n    \"every fact you state; never answer from memory. Split questions with several parts \"\n    \"into separate searches. If searches do not find the answer, say so.\"\n)\n\n\ndef run_agent(client: anthropic.Anthropic, retriever, question: str,\n              max_searches: int = 5, max_turns: int = 8) -> dict:\n    messages = [{\"role\": \"user\", \"content\": question}]\n    searches = []\n    for _ in range(max_turns):       # a hard stop, in case the model keeps calling tools\n        response = client.messages.create(\n            model=AGENT_MODEL, max_tokens=8000, system=SYSTEM,\n            output_config={\"effort\": \"medium\"},\n            tools=[SEARCH_TOOL], messages=messages,\n        )\n        messages.append({\"role\": \"assistant\", \"content\": response.content})\n        if response.stop_reason != \"tool_use\":\n            break\n        results = []\n        for block in response.content:\n            if block.type != \"tool_use\":\n                continue\n            if len(searches) >= max_searches:\n                results.append({\"type\": \"tool_result\", \"tool_use_id\": block.id,\n                                \"content\": \"Search limit reached. Answer with what you have.\",\n                                \"is_error\": True})\n                continue\n            query = block.input[\"query\"]\n            searches.append(query)\n            hits = retriever.search(query, k=3)\n            results.append({\"type\": \"tool_result\", \"tool_use_id\": block.id,\n                            \"content\": as_search_results(hits)})\n        messages.append({\"role\": \"user\", \"content\": results})   # all results in one message\n\n    text = \"\".join(b.text for b in response.content if b.type == \"text\").strip()\n    return {\"answer\": text, \"searches\": searches, \"stop_reason\": response.stop_reason}\n\n\nif __name__ == \"__main__\":\n    from ingest import load_chunks\n    from retrieve import Retriever\n\n    out = run_agent(anthropic.Anthropic(), Retriever(load_chunks()),\n                    \"I'm in probation. Can I work from abroad, and what's my learning budget?\")\n    print(\"searches:\", out[\"searches\"])\n    print(out[\"answer\"])\n```\n\n```python title=\"persist_demo.py\"\n\"\"\"Build the indexes once, save them, and load them at start-up instead of rebuilding.\"\"\"\nfrom pathlib import Path\n\nimport bm25s\nimport faiss\nimport numpy as np\nfrom sentence_transformers import SentenceTransformer\n\nfrom ingest import load_chunks\nfrom retrieve import EMBED_MODEL, chunk_text\n\nout = Path(\"data/index\")\nout.mkdir(parents=True, exist_ok=True)\nchunks = load_chunks()\ntexts = [chunk_text(c) for c in chunks]\n\n# Build and save (run this when documents change).\nmodel = SentenceTransformer(EMBED_MODEL)\nvecs = np.asarray(model.encode_document(texts, normalize_embeddings=True), dtype=\"float32\")\ndense = faiss.IndexFlatIP(vecs.shape[1])\ndense.add(vecs)\nfaiss.write_index(dense, str(out / \"dense.faiss\"))\n\nsparse = bm25s.BM25()\nsparse.index(bm25s.tokenize(texts, stopwords=\"en\", show_progress=False), show_progress=False)\nsparse.save(str(out / \"bm25\"))\n\n# Load (run this when the service starts). Row i in both indexes is chunks[i].\ndense = faiss.read_index(str(out / \"dense.faiss\"))\nsparse = bm25s.BM25.load(str(out / \"bm25\"))\nprint(f\"Loaded {dense.ntotal} vectors and a BM25 index over {len(chunks)} chunks\")\n```"
       }
     }
   ]

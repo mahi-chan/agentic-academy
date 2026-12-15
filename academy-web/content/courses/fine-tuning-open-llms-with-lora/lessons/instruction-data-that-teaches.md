@@ -38,6 +38,10 @@ quiz:
       - "JSON validity will drop"
     answer: 1
     explanation: "Label imbalance teaches the prior. Add more minority examples or upsample them, and always report per-class accuracy."
+videos:
+  - youtubeId: "7xTGNNLPyMI"
+    title: "Deep Dive into LLMs like ChatGPT"
+    channel: "Andrej Karpathy"
 ---
 
 The quality of a fine-tuned model is capped by the quality of its training data. For a

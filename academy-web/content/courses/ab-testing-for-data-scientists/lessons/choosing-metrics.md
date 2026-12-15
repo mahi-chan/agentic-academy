@@ -57,6 +57,10 @@ quiz:
       - "Purchasers are not randomised"
     answer: 1
     explanation: "If the treatment changes who buys, the purchasers in each group are no longer comparable. Average order value among buyers can rise simply because marginal buyers dropped out."
+videos:
+  - youtubeId: "Ilw_voD95Fs"
+    title: "Metric Selection in A/B Testing: Easy Explanation for Data Science Interviews"
+    channel: "Emma Ding"
 ---
 
 An experiment can only answer the question its metrics ask. Teams that skip this step

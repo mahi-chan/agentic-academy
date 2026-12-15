@@ -6,6 +6,10 @@ objectives:
   - "Explain why retrieval beats stuffing the context window"
   - "Describe how embedding search works"
   - "Know what RAG means for a codebase"
+videos:
+  - youtubeId: "rw1YfQQttfo"
+    title: "Embeddings & Vector Databases Explained"
+    channel: "LearnThatStack"
 ---
 
 Your agent cannot hold a whole codebase in its context window, and even when it fits, dumping everything in wastes tokens and scatters the model's attention. The answer is retrieval: fetch only the few snippets relevant to the task, and give the model those.

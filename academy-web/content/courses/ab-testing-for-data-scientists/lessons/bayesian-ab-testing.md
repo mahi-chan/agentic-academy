@@ -60,6 +60,13 @@ quiz:
       - "Only with a uniform prior"
     answer: 1
     explanation: "Posterior statements are coherent at any time, but a decision rule applied repeatedly still has error rates that should be checked by simulation."
+videos:
+  - youtubeId: "HZGCoVF3YvM"
+    title: "Bayes theorem, the geometry of changing beliefs"
+    channel: "3Blue1Brown"
+  - youtubeId: "UxEFAkDlkiA"
+    title: "Bayesian A/B Testing - Marc Garcia"
+    channel: "PyData"
 ---
 
 The frequentist tools from earlier modules answer "how surprising is this data if

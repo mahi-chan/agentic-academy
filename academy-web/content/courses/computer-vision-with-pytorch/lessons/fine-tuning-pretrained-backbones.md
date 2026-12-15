@@ -54,6 +54,10 @@ quiz:
       - "Large learning rates are not allowed for convolutions"
     answer: 1
     explanation: "Discriminative learning rates preserve general features while letting the task-specific head move quickly."
+videos:
+  - youtubeId: "WUazOtlti0g"
+    title: "Lecture 11: Training Neural Networks II"
+    channel: "Michigan Online"
 ---
 
 Training from scratch gave you an honest but weak baseline. Now you will start from a

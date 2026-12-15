@@ -73,6 +73,13 @@ quiz:
       - "They tie"
     answer: 1
     explanation: "1/61 is about 0.0164. 1/63 + 1/63 is about 0.0317. Agreement between methods counts for more than a single top rank, which is the point of fusion."
+videos:
+  - youtubeId: "BXvCxG_H31M"
+    title: "Build your own Hybrid Search"
+    channel: "Abhishek Thakur"
+  - youtubeId: "lFf1gM-13Sk"
+    title: "Reciprocal Rank Fusion (RRF) with Qdrant + BM25 in Python"
+    channel: "Professor Py: Information Retrieval with Python"
 ---
 
 Lexical and semantic search fail in different places. BM25 misses paraphrases and

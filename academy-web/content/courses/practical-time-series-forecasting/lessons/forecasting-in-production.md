@@ -49,6 +49,10 @@ quiz:
       - "Store only the total"
     answer: 1
     explanation: "Without the forecasts as they were made, you cannot measure real accuracy, explain past decisions or roll back a bad model."
+videos:
+  - youtubeId: "ukWc6mv8ojw"
+    title: "Is My Data Drifting? Early Monitoring for Machine Learning Models in Production | PyData Global 2021"
+    channel: "PyData"
 ---
 
 A forecast that lives in a notebook helps nobody. In production, a forecast runs on a

@@ -8,7 +8,12 @@
   "publishedOn": "2026-12-14",
   "estimatedHours": 30,
   "primaryTopic": "Forecasting",
-  "topics": ["Time series", "Forecasting", "Feature engineering", "Model evaluation"],
+  "topics": [
+    "Time series",
+    "Forecasting",
+    "Feature engineering",
+    "Model evaluation"
+  ],
   "skills": [
     "Preparing time-indexed data with pandas",
     "Decomposing series into trend and seasonality",
@@ -18,12 +23,33 @@
     "Producing calibrated prediction intervals and monitoring forecasts in production"
   ],
   "technologies": [
-    {"title": "Python", "category": "language", "url": "https://www.python.org"},
-    {"title": "pandas", "category": "library", "url": "https://pandas.pydata.org"},
-    {"title": "statsmodels", "category": "library", "url": "https://www.statsmodels.org/stable/index.html"},
-    {"title": "scikit-learn", "category": "library", "url": "https://scikit-learn.org/stable/"}
+    {
+      "title": "Python",
+      "category": "language",
+      "url": "https://www.python.org"
+    },
+    {
+      "title": "pandas",
+      "category": "library",
+      "url": "https://pandas.pydata.org"
+    },
+    {
+      "title": "statsmodels",
+      "category": "library",
+      "url": "https://www.statsmodels.org/stable/index.html"
+    },
+    {
+      "title": "scikit-learn",
+      "category": "library",
+      "url": "https://scikit-learn.org/stable/"
+    }
   ],
-  "authors": [{"name": "Agentic Academy", "role": "Instructor"}],
+  "authors": [
+    {
+      "name": "Agentic Academy",
+      "role": "Instructor"
+    }
+  ],
   "learningObjectives": [
     "Prepare, resample and inspect time-indexed data without leaking the future",
     "Set honest baselines and choose scale-free accuracy metrics such as MASE",
@@ -40,11 +66,41 @@
   ],
   "description": "Forecasts drive stock orders, staffing rotas, budgets and capacity plans. A data scientist who can produce an accurate forecast, prove it is better than a simple rule and say how uncertain it is will be trusted with real decisions.\n\nThis course teaches the full workflow on one realistic dataset: four years of simulated daily sales for three shops, with weekly and yearly seasonality, growth, promotions, holidays and a gap in the records. You start with pandas and honest baselines, decompose the series, fit exponential smoothing and SARIMAX models, then build a global gradient boosting model with leak-free features. Module 5 is the heart of the course: you backtest every model over eight rolling origins and learn why one holdout window can crown the wrong model, then build prediction intervals and check their coverage. The last module covers hierarchies of series and what it takes to run a forecast in production.\n\nEvery script in the lessons was run with Python 3.13, pandas 3.1, statsmodels 0.15 and scikit-learn 1.10, and the numbers quoted are the measured outputs from the fixed seed, so you can check your work against them.",
   "resources": [
-    {"title": "Forecasting: Principles and Practice (3rd ed.)", "url": "https://otexts.com/fpp3/", "type": "course", "source": "Hyndman and Athanasopoulos", "note": "The free standard textbook. The ideas map directly to Python even though its code is in R."},
-    {"title": "statsmodels time series analysis", "url": "https://www.statsmodels.org/stable/tsa.html", "type": "documentation", "source": "statsmodels", "note": "Reference for STL, MSTL, ETS, SARIMAX and the stationarity tests used in the course."},
-    {"title": "Time-related feature engineering", "url": "https://scikit-learn.org/stable/auto_examples/applications/plot_cyclical_feature_engineering.html", "type": "documentation", "source": "scikit-learn", "note": "Calendar features and TimeSeriesSplit with HistGradientBoostingRegressor on bike demand."},
-    {"title": "pandas time series user guide", "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html", "type": "documentation", "source": "pandas", "note": "Date ranges, frequencies, resampling and rolling windows."},
-    {"title": "A Gentle Introduction to Conformal Prediction", "url": "https://arxiv.org/abs/2107.07511", "type": "paper", "source": "Angelopoulos and Bates", "note": "The idea behind the calibrated intervals in module 5."}
+    {
+      "title": "Forecasting: Principles and Practice (3rd ed.)",
+      "url": "https://otexts.com/fpp3/",
+      "type": "course",
+      "source": "Hyndman and Athanasopoulos",
+      "note": "The free standard textbook. The ideas map directly to Python even though its code is in R."
+    },
+    {
+      "title": "statsmodels time series analysis",
+      "url": "https://www.statsmodels.org/stable/tsa.html",
+      "type": "documentation",
+      "source": "statsmodels",
+      "note": "Reference for STL, MSTL, ETS, SARIMAX and the stationarity tests used in the course."
+    },
+    {
+      "title": "Time-related feature engineering",
+      "url": "https://scikit-learn.org/stable/auto_examples/applications/plot_cyclical_feature_engineering.html",
+      "type": "documentation",
+      "source": "scikit-learn",
+      "note": "Calendar features and TimeSeriesSplit with HistGradientBoostingRegressor on bike demand."
+    },
+    {
+      "title": "pandas time series user guide",
+      "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html",
+      "type": "documentation",
+      "source": "pandas",
+      "note": "Date ranges, frequencies, resampling and rolling windows."
+    },
+    {
+      "title": "A Gentle Introduction to Conformal Prediction",
+      "url": "https://arxiv.org/abs/2107.07511",
+      "type": "paper",
+      "source": "Angelopoulos and Bates",
+      "note": "The idea behind the calibrated intervals in module 5."
+    }
   ],
   "capstone": {
     "title": "Four-week sales forecast for a small retail chain",
@@ -60,95 +116,229 @@
     ],
     "finalDeliverable": "A repository or notebook that regenerates the data, runs the backtest and writes the final forecast with intervals to a CSV, plus the handover as Markdown."
   },
+  "project": {
+    "title": "ShopCast: a four-week sales forecast for a three-shop chain",
+    "summary": "You build one forecasting system, ShopCast, across the whole course. It starts with four years of daily sales for three shops and a scoreboard of simple baselines, then adds statistical and machine learning models, a fair backtest, honest 80% ranges, forecasts that add up across the chain and a monitor that says when to retrain.",
+    "whatYouBuild": [
+      "make_sales.py, explore.py and baselines.py: clean daily data and the scores every model must beat",
+      "decompose.py and stationarity.py: the trend, weekly and yearly patterns of each shop, in numbers",
+      "ets.py and sarimax.py: two statistical forecasts, with the promotion effect in percent",
+      "features.py and gbm.py: one leak-free gradient boosting model for all three shops",
+      "backtest.py and intervals.py: eight rolling folds that pick the winner, and 80% ranges that hold",
+      "hierarchy.py and monitor.py: shop forecasts that add up to the chain total, and an alert rule"
+    ],
+    "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nuv init shopcast && cd shopcast\nuv add numpy pandas statsmodels scikit-learn matplotlib\n```\n\nEverything runs on a laptop CPU in seconds to a few minutes, and the data comes from `make_sales.py`, so there is nothing to download. Every milestone below adds files to this same `shopcast` folder, so commit after each one.",
+    "finalResult": "A ShopCast repository that produces 28-day daily forecasts for each shop and the chain total, with 80% ranges, a backtest that shows why this method was chosen, and a monitoring rule with a short handover note. The capstone runs it end to end and writes the handover."
+  },
   "modules": [
     {
       "slug": "foundations",
       "title": "Time series data and honest baselines",
       "summary": "Load and repair a daily sales dataset with pandas, then set simple baselines and choose accuracy metrics that every later model must beat.",
-      "objectives": ["Build a complete daily index and fill short gaps", "Resample and compute rolling features without using the future", "Compute MAE, RMSE, MAPE and MASE for baseline forecasts"],
+      "objectives": [
+        "Build a complete daily index and fill short gaps",
+        "Resample and compute rolling features without using the future",
+        "Compute MAE, RMSE, MAPE and MASE for baseline forecasts"
+      ],
       "estimatedMinutes": 210,
-      "lessons": ["time-series-data-with-pandas", "baselines-and-forecast-metrics"],
+      "lessons": [
+        "time-series-data-with-pandas",
+        "baselines-and-forecast-metrics"
+      ],
       "milestone": {
         "title": "M1 · Data and baselines",
         "goal": "Have clean data and a scoreboard of baseline forecasts.",
-        "deliverable": "A notebook that generates the data, reports and fills the gap, plots weekly and monthly totals and prints a table of four baselines with MAE, RMSE, MAPE and MASE on a 28-day holdout.",
-        "acceptanceCriteria": ["The daily index is complete for every shop and the number of filled days is reported", "Rolling features use only past values, checked by comparing one row by hand", "The baseline table includes MASE computed with a seasonal naive scale from the training data only"],
-        "estimatedMinutes": 90
+        "deliverable": "make_sales.py, explore.py, baselines.py, totals.png with weekly and monthly totals, and a baseline table with MAE, RMSE, MAPE and MASE on a 28-day holdout.",
+        "acceptanceCriteria": [
+          "The daily index is complete for every shop and the number of filled days is reported",
+          "Rolling features use only past values, checked by comparing one row by hand",
+          "The baseline table includes MASE computed with a seasonal naive scale from the training data only"
+        ],
+        "estimatedMinutes": 90,
+        "tasks": [
+          "Write make_sales.py and run explore.py: count the missing days, fill the short gap and print the calendar checks.",
+          "Check one roll_28 value by hand: it must be the mean of the 28 days before that date, not including it.",
+          "Plot weekly and monthly totals with plot_totals.py.",
+          "Complete the four metrics in baselines.py, with the MASE scale taken from the training data only, and save the table."
+        ],
+        "starterCode": "Start from this outline of `baselines.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"baselines.py\"\nimport numpy as np\nimport pandas as pd\nfrom make_sales import make_sales\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\ny = wide[\"A\"][:\"2025-11-30\"]   # December holidays get their own treatment later\nh = 28\ntrain, test = y.iloc[:-h], y.iloc[-h:]\n\ndef mae(a, f):\n    # TODO: implement mae as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef rmse(a, f):\n    # TODO: implement rmse as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef mape(a, f):\n    # TODO: implement mape as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef mase(a, f, train, m=7):\n    # TODO: implement mase as in the lesson\n    raise NotImplementedError(\"TODO\")\n\n# TODO: complete this part as shown in the lesson\nrows = []\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`explore.py` prints `rows per shop: {'A': 1461, 'B': 1454, 'C': 1461}` and `missing days: {'A': 0, 'B': 7, 'C': 0}`, then the first monthly totals, a Saturday share of 0.187 for shop A and year-on-year growth of about 12% (12.3, 12.5 and 9.4). `baselines.py` prints five rows; with the course data, the mean forecast has MASE 0.91, seasonal naive 1.05 and naive 1.24. A MASE below 1 means a method beats the seasonal naive error on the training data.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"make_sales.py\"\n\"\"\"Simulate four years of daily sales for three shops.\"\"\"\nimport numpy as np\nimport pandas as pd\n\n\ndef make_sales(start=\"2022-01-01\", end=\"2025-12-31\", seed=7):\n    rng = np.random.default_rng(seed)\n    dates = pd.date_range(start, end, freq=\"D\")\n    t = np.arange(len(dates))\n    doy = dates.day_of_year.to_numpy()\n    dow = dates.day_of_week.to_numpy()          # Monday = 0\n    weekly = np.array([0.90, 0.85, 0.88, 0.95, 1.10, 1.30, 1.02])[dow]\n    yearly = 1 + 0.15 * np.sin(2 * np.pi * (doy - 80) / 365.25)\n    holiday = ((dates.month == 12) & (dates.day >= 20) & (dates.day <= 24)).astype(int)\n    frames = []\n    for shop, base, growth in [(\"A\", 200, 0.00030), (\"B\", 120, 0.00045), (\"C\", 60, 0.00010)]:\n        promo = (rng.random(len(dates)) < 0.08).astype(int)\n        level = base * np.exp(growth * t)\n        mean = level * weekly * yearly * (1 + 0.25 * promo) * (1 + 0.6 * holiday)\n        sales = rng.poisson(mean * rng.gamma(40, 1 / 40, len(dates)))\n        frames.append(pd.DataFrame({\"date\": dates, \"shop\": shop, \"sales\": sales,\n                                    \"promo\": promo, \"holiday\": holiday}))\n    df = pd.concat(frames, ignore_index=True)\n    # a realistic data problem: a week of missing records for shop B\n    gap = (df.shop == \"B\") & df.date.between(\"2024-03-04\", \"2024-03-10\")\n    return df[~gap].reset_index(drop=True)\n\n\nif __name__ == \"__main__\":\n    df = make_sales()\n    print(df.head())\n    print(df.groupby(\"shop\").sales.describe().round(1))\n```\n\n```python title=\"explore.py\"\nimport pandas as pd\nfrom make_sales import make_sales\n\ndf = make_sales()\nwide = df.pivot(index=\"date\", columns=\"shop\", values=\"sales\")\nprint(\"rows per shop:\", df.groupby(\"shop\").size().to_dict())\n\nwide = wide.asfreq(\"D\")                      # make the calendar explicit\nprint(\"missing days:\", wide.isna().sum().to_dict())\nwide[\"B\"] = wide[\"B\"].interpolate(limit=10)  # fill the short gap\n\nweekly = wide.resample(\"W-SUN\").sum()\nmonthly = wide.resample(\"MS\").sum()\nprint(monthly.head(3))\nprint(\"Saturday share of week, shop A:\",\n      round(wide[\"A\"].groupby(wide.index.day_of_week).mean().iloc[5] /\n            wide[\"A\"].groupby(wide.index.day_of_week).mean().sum(), 3))\n\na = wide[\"A\"]\nfeatures = pd.DataFrame({\n    \"sales\": a,\n    \"lag_7\": a.shift(7),\n    \"roll_28\": a.shift(1).rolling(28).mean(),   # only past values\n})\nprint(features.dropna().head(3))\nprint(\"year-on-year growth, shop A:\",\n      (a.resample(\"YE\").sum().pct_change() * 100).round(1).dropna().to_dict())\n```\n\n```python title=\"baselines.py\"\nimport numpy as np\nimport pandas as pd\nfrom make_sales import make_sales\n\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\ny = wide[\"A\"][:\"2025-11-30\"]   # December holidays get their own treatment later\nh = 28\ntrain, test = y.iloc[:-h], y.iloc[-h:]\n\n\ndef mae(a, f):\n    return np.mean(np.abs(a - f))\n\n\ndef rmse(a, f):\n    return np.sqrt(np.mean((a - f) ** 2))\n\n\ndef mape(a, f):\n    return 100 * np.mean(np.abs((a - f) / a))\n\n\ndef mase(a, f, train, m=7):\n    scale = np.mean(np.abs(train.values[m:] - train.values[:-m]))\n    return mae(a, f) / scale\n\n\nforecasts = {\n    \"mean\": np.repeat(train.mean(), h),\n    \"naive\": np.repeat(train.iloc[-1], h),\n    \"seasonal naive\": np.tile(train.iloc[-7:].values, h // 7),\n    \"weekday mean (8 weeks)\": np.tile(train.iloc[-56:].values.reshape(8, 7).mean(axis=0), h // 7),\n    \"drift\": train.iloc[-1] + (train.iloc[-1] - train.iloc[0]) / (len(train) - 1) * np.arange(1, h + 1),\n}\nrows = []\nfor name, f in forecasts.items():\n    rows.append({\"method\": name, \"MAE\": mae(test.values, f), \"RMSE\": rmse(test.values, f),\n                 \"MAPE %\": mape(test.values, f), \"MASE\": mase(test.values, f, train)})\nprint(pd.DataFrame(rows).round(2).to_string(index=False))\n```\n\n```python title=\"plot_totals.py\"\nimport matplotlib.pyplot as plt\nfrom make_sales import make_sales\n\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\nwide = wide.interpolate(limit=10)\nfig, ax = plt.subplots(2, 1, figsize=(10, 6), sharex=True)\nwide.resample(\"W-SUN\").sum().plot(ax=ax[0], title=\"Weekly sales per shop\")\nwide.resample(\"MS\").sum().plot(ax=ax[1], title=\"Monthly sales per shop\")\nfig.tight_layout()\nfig.savefig(\"totals.png\", dpi=120)\nprint(\"saved totals.png\")\n```"
       }
     },
     {
       "slug": "structure",
       "title": "Trend, seasonality and autocorrelation",
       "summary": "Decompose sales into trend, weekly and yearly patterns, and use stationarity tests and autocorrelation plots to understand what a model must capture.",
-      "objectives": ["Decompose a series with STL and MSTL and measure the strength of each component", "Test stationarity with ADF and KPSS and choose differencing", "Read ACF and PACF values to suggest model orders"],
+      "objectives": [
+        "Decompose a series with STL and MSTL and measure the strength of each component",
+        "Test stationarity with ADF and KPSS and choose differencing",
+        "Read ACF and PACF values to suggest model orders"
+      ],
       "estimatedMinutes": 200,
-      "lessons": ["decomposition-with-stl-and-mstl", "stationarity-and-autocorrelation"],
+      "lessons": [
+        "decomposition-with-stl-and-mstl",
+        "stationarity-and-autocorrelation"
+      ],
       "milestone": {
         "title": "M2 · Understand the series",
         "goal": "Explain the structure of each shop's sales in numbers.",
-        "deliverable": "A short write-up with decomposition plots for each shop, the strength of trend, weekly and yearly seasonality, the result of ADF and KPSS tests before and after differencing, and the suggested model orders.",
-        "acceptanceCriteria": ["MSTL is used with both weekly and yearly periods and the strengths are reported", "Both ADF and KPSS are run, and the write-up explains why they can disagree", "The suggested seasonal and non-seasonal orders are justified from ACF and PACF values"],
-        "estimatedMinutes": 80
+        "deliverable": "MSTL plots for each shop, a short write-up with trend, weekly and yearly strength, the ADF and KPSS results before and after differencing, and suggested model orders.",
+        "acceptanceCriteria": [
+          "MSTL is used with both weekly and yearly periods and the strengths are reported",
+          "Both ADF and KPSS are run, and the write-up explains why they can disagree",
+          "The suggested seasonal and non-seasonal orders are justified from ACF and PACF values"
+        ],
+        "estimatedMinutes": 80,
+        "tasks": [
+          "Complete strength() and run decompose.py on shop A, then on B and C.",
+          "Save one MSTL plot per shop with mstl_plots.py.",
+          "Run stationarity.py and explain in two sentences why ADF and KPSS can disagree.",
+          "Read the ACF and PACF of the weekly difference and suggest seasonal and non-seasonal orders for module 3."
+        ],
+        "starterCode": "Start from this outline of `decompose.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"decompose.py\"\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.seasonal import STL, MSTL\nfrom make_sales import make_sales\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\ny = np.log(wide[\"A\"])            # multiplicative seasonality becomes additive\nstl = STL(y, period=7, robust=True).fit()\nmstl = MSTL(y, periods=(7, 365)).fit()\n\ndef strength(remainder, component):\n    \"\"\"Hyndman's strength measure: 0 = none, 1 = very strong.\"\"\"\n    raise NotImplementedError(\"TODO\")\n\n# TODO: complete this part as shown in the lesson\nweekly_pattern = np.exp(mstl.seasonal[\"seasonal_7\"].groupby(y.index.day_of_week).mean())\n# TODO: complete this part as shown in the lesson\ntrend = np.exp(mstl.trend)\n# TODO: complete this part as shown in the lesson\nbig = mstl.resid[np.abs(mstl.resid) > 3 * mstl.resid.std()]\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "For shop A, `decompose.py` prints STL weekly strength 0.52 and trend strength 0.57, MSTL weekly strength 0.66 and yearly strength 0.71, weekly multipliers close to `[0.9, 0.84, 0.89, 0.96, 1.11, 1.32, 1.06]` and trend growth of 11.5% a year. `stationarity.py` shows log sales failing KPSS (p=0.010) and the weekly difference passing both tests (ADF p=0.000, KPSS p=0.100), with a large spike of -0.47 at lag 7 in both ACF and PACF, which points to a seasonal MA or AR term.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"decompose.py\"\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.seasonal import STL, MSTL\nfrom make_sales import make_sales\n\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\ny = np.log(wide[\"A\"])            # multiplicative seasonality becomes additive\n\nstl = STL(y, period=7, robust=True).fit()\nmstl = MSTL(y, periods=(7, 365)).fit()\n\n\ndef strength(remainder, component):\n    \"\"\"Hyndman's strength measure: 0 = none, 1 = very strong.\"\"\"\n    return max(0.0, 1 - np.var(remainder) / np.var(remainder + component))\n\n\nprint(\"STL weekly strength:\", round(strength(stl.resid, stl.seasonal), 2))\nprint(\"STL trend strength: \", round(strength(stl.resid, stl.trend), 2))\nprint(\"MSTL components:\", list(mstl.seasonal.columns))\nprint(\"MSTL weekly strength:\", round(strength(mstl.resid, mstl.seasonal[\"seasonal_7\"]), 2))\nprint(\"MSTL yearly strength:\", round(strength(mstl.resid, mstl.seasonal[\"seasonal_365\"]), 2))\n\nweekly_pattern = np.exp(mstl.seasonal[\"seasonal_7\"].groupby(y.index.day_of_week).mean())\nprint(\"weekly multipliers Mon..Sun:\", weekly_pattern.round(2).tolist())\n\ntrend = np.exp(mstl.trend)\nprint(\"trend growth per year: %.1f%%\" % (100 * (trend.iloc[-1] / trend.iloc[-366] - 1)))\nbig = mstl.resid[np.abs(mstl.resid) > 3 * mstl.resid.std()]\nprint(\"large residuals:\", len(big), \"first few:\", [d.date().isoformat() for d in big.index[:4]])\n```\n\n```python title=\"stationarity.py\"\nimport warnings\nimport numpy as np\nfrom statsmodels.tsa.stattools import adfuller, kpss, acf, pacf\nfrom make_sales import make_sales\n\nwarnings.filterwarnings(\"ignore\", message=\"The test statistic is outside\")\n# statsmodels 0.15 warns that these tests will return result objects in a later release\nwarnings.filterwarnings(\"ignore\", category=FutureWarning)\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\ny = np.log(wide[\"A\"])\n\nfor name, series in {\"log sales\": y,\n                     \"weekly difference\": y.diff(7),\n                     \"weekly + first difference\": y.diff(7).diff()}.items():\n    s = series.dropna()\n    adf_p = adfuller(s, autolag=\"AIC\")[1]\n    kpss_p = kpss(s, regression=\"c\", nlags=\"auto\")[1]\n    print(f\"{name:26s} ADF p={adf_p:.3f}  KPSS p={kpss_p:.3f}\")\n\nd7 = y.diff(7).dropna()\nprint(\"ACF of weekly difference, lags 1-8: \", acf(d7, nlags=8)[1:].round(2).tolist())\nprint(\"PACF of weekly difference, lags 1-8:\", pacf(d7, nlags=8)[1:].round(2).tolist())\nprint(\"ACF of log sales at lags 7, 14, 364:\",\n      [round(float(v), 2) for v in acf(y, nlags=364)[[7, 14, 364]]])\n```\n\n```python title=\"mstl_plots.py\"\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom statsmodels.tsa.seasonal import MSTL\nfrom make_sales import make_sales\n\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\nwide = wide.interpolate(limit=10)                # MSTL cannot handle the missing week\nfor shop in wide.columns:\n    res = MSTL(np.log(wide[shop]), periods=(7, 365)).fit()\n    fig = res.plot()\n    fig.set_size_inches(10, 8)\n    fig.suptitle(f\"Shop {shop}: log sales, trend, weekly and yearly patterns\")\n    fig.savefig(f\"mstl_{shop}.png\", dpi=110)\n    plt.close(fig)\n    print(\"saved\", f\"mstl_{shop}.png\")\n```"
       }
     },
     {
       "slug": "statistical-models",
       "title": "Exponential smoothing and SARIMAX",
       "summary": "Fit and compare ETS and SARIMAX models, add promotions, holidays and Fourier terms as regressors, and check residuals.",
-      "objectives": ["Fit Holt-Winters and state-space ETS models and compare them by AIC", "Fit SARIMAX with external regressors and Fourier terms for yearly seasonality", "Check residuals with the Ljung-Box test"],
+      "objectives": [
+        "Fit Holt-Winters and state-space ETS models and compare them by AIC",
+        "Fit SARIMAX with external regressors and Fourier terms for yearly seasonality",
+        "Check residuals with the Ljung-Box test"
+      ],
       "estimatedMinutes": 240,
-      "lessons": ["exponential-smoothing", "arima-and-sarimax"],
+      "lessons": [
+        "exponential-smoothing",
+        "arima-and-sarimax"
+      ],
       "milestone": {
         "title": "M3 · Statistical candidates",
         "goal": "Produce two well-specified statistical forecasts for shop A.",
         "deliverable": "Code that fits an ETS model and a SARIMAX model with promotion, holiday and Fourier regressors, reports AIC, the promotion effect, residual checks and MASE on the 28-day holdout.",
-        "acceptanceCriteria": ["At least four ETS variants are compared on AIC with the chosen one named", "The SARIMAX promotion coefficient is converted into a percentage effect on sales", "A Ljung-Box test on the chosen model's residuals is reported and interpreted"],
-        "estimatedMinutes": 100
+        "acceptanceCriteria": [
+          "At least four ETS variants are compared on AIC with the chosen one named",
+          "The SARIMAX promotion coefficient is converted into a percentage effect on sales",
+          "A Ljung-Box test on the chosen model's residuals is reported and interpreted"
+        ],
+        "estimatedMinutes": 100,
+        "tasks": [
+          "Run ets.py: fit Holt-Winters and ETS(M,Ad,M), then compare four ETS variants on AIC and name the one you choose.",
+          "Add fourier() to features.py (the rest of that file comes in milestone 4).",
+          "Complete sarimax.py: search six orders with promotion, holiday and Fourier regressors and keep the lowest AIC.",
+          "Turn the promotion coefficient into a percentage, read the Ljung-Box p-value, and add both models' MASE to your table."
+        ],
+        "starterCode": "Start from this outline of `sarimax.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"sarimax.py\"\nimport warnings\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\nfrom make_sales import make_sales\nfrom features import fourier\n# TODO: complete this part as shown in the lesson\ndf = make_sales()\na = df[df.shop == \"A\"].set_index(\"date\").asfreq(\"D\")[:\"2025-11-30\"]\nh = 28\nX = pd.concat([a[[\"promo\", \"holiday\"]], fourier(a.index)], axis=1)\ny = np.log(a[\"sales\"])\ny_tr, y_te, X_tr, X_te = y.iloc[:-h], y.iloc[-h:], X.iloc[:-h], X.iloc[-h:]\nscale = np.mean(np.abs(np.exp(y_tr).values[7:] - np.exp(y_tr).values[:-7]))\nresults = []\n# TODO: complete this part as shown in the lesson\nbest = results[0][3]\n# TODO: complete this part as shown in the lesson\nfc = best.get_forecast(h, exog=X_te)\nmean = np.exp(fc.predicted_mean)              # median on the original scale\nci = np.exp(fc.conf_int(alpha=0.2))\nactual = np.exp(y_te)\n# TODO: complete this part as shown in the lesson\nlb = best.test_serial_correlation(\"ljungbox\", lags=[14])[0, 1, 0]\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`ets.py` prints ETS(M,Ad,M) with AIC 14986, MASE 1.08 and 80% coverage 0.71, then four variants where ETS(M,N,M) has the lowest AIC (14982). `sarimax.py` lists SARIMAX(1, 1, 1)x(1, 0, 1, 7) first with AIC -892.6, a promotion coefficient of 0.239 (about +27% sales, close to the 25% built into the data), MASE 0.76, coverage 0.71 and a Ljung-Box p of 0.560, so no autocorrelation is left in the residuals.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"ets.py\"\nimport numpy as np\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\nfrom statsmodels.tsa.exponential_smoothing.ets import ETSModel\nfrom make_sales import make_sales\n\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\ny = wide[\"A\"][:\"2025-11-30\"].astype(float)\nh = 28\ntrain, test = y.iloc[:-h], y.iloc[-h:]\nscale = np.mean(np.abs(train.values[7:] - train.values[:-7]))   # MASE denominator\n\n# Holt-Winters: additive damped trend, multiplicative weekly seasonality\nhw = ExponentialSmoothing(train, trend=\"add\", damped_trend=True,\n                          seasonal=\"mul\", seasonal_periods=7).fit()\nprint(\"Holt-Winters alpha=%.3f beta=%.3f gamma=%.3f phi=%.3f\" % (\n    hw.params[\"smoothing_level\"], hw.params[\"smoothing_trend\"],\n    hw.params[\"smoothing_seasonal\"], hw.params[\"damping_trend\"]))\nf_hw = hw.forecast(h)\nprint(\"Holt-Winters MASE:\", round(np.mean(np.abs(test - f_hw)) / scale, 2))\n\n# The state-space ETS model gives likelihood-based intervals\nets = ETSModel(train, error=\"mul\", trend=\"add\", damped_trend=True,\n               seasonal=\"mul\", seasonal_periods=7).fit(disp=False)\npred = ets.get_prediction(start=test.index[0], end=test.index[-1])\nframe = pred.summary_frame(alpha=0.2)       # 80% interval\nf_ets = frame[\"mean\"]\ninside = ((test >= frame[\"pi_lower\"]) & (test <= frame[\"pi_upper\"])).mean()\nprint(\"ETS(M,Ad,M) AIC=%.0f MASE=%.2f 80%% interval coverage=%.2f\" % (\n    ets.aic, np.mean(np.abs(test - f_ets)) / scale, inside))\n\n# Choosing between candidate ETS models by AIC on the training data\nfor err, trend, seas in [(\"add\", None, \"add\"), (\"mul\", None, \"mul\"),\n                         (\"mul\", \"add\", \"mul\"), (\"add\", \"add\", \"add\")]:\n    m = ETSModel(train, error=err, trend=trend, seasonal=seas, seasonal_periods=7,\n                 damped_trend=trend is not None).fit(disp=False)\n    f = m.forecast(h)\n    print(f\"ETS({err[0].upper()},{'Ad' if trend else 'N'},{seas[0].upper()})\"\n          f\"  AIC={m.aic:9.0f}  MASE={np.mean(np.abs(test - f)) / scale:.2f}\")\n```\n\n```python title=\"sarimax.py\"\nimport warnings\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\nfrom make_sales import make_sales\nfrom features import fourier\n\nwarnings.filterwarnings(\"ignore\")              # convergence chatter during the search\ndf = make_sales()\na = df[df.shop == \"A\"].set_index(\"date\").asfreq(\"D\")[:\"2025-11-30\"]\nh = 28\n\n\nX = pd.concat([a[[\"promo\", \"holiday\"]], fourier(a.index)], axis=1)\ny = np.log(a[\"sales\"])\ny_tr, y_te, X_tr, X_te = y.iloc[:-h], y.iloc[-h:], X.iloc[:-h], X.iloc[-h:]\nscale = np.mean(np.abs(np.exp(y_tr).values[7:] - np.exp(y_tr).values[:-7]))\n\nresults = []\nfor order in [(1, 1, 1), (2, 1, 1), (1, 1, 2)]:\n    for sorder in [(1, 0, 1, 7), (0, 1, 1, 7)]:\n        m = SARIMAX(y_tr, exog=X_tr, order=order, seasonal_order=sorder,\n                    trend=\"n\").fit(disp=False)\n        results.append((m.aic, order, sorder, m))\nresults.sort(key=lambda r: r[0])\nfor aic, order, sorder, _ in results[:3]:\n    print(f\"SARIMAX{order}x{sorder}  AIC={aic:.1f}\")\n\nbest = results[0][3]\nprint(\"promo coefficient: %.3f (about %+.0f%% sales)\" % (\n    best.params[\"promo\"], 100 * (np.exp(best.params[\"promo\"]) - 1)))\nfc = best.get_forecast(h, exog=X_te)\nmean = np.exp(fc.predicted_mean)              # median on the original scale\nci = np.exp(fc.conf_int(alpha=0.2))\nactual = np.exp(y_te)\nprint(\"MASE: %.2f\" % (np.mean(np.abs(actual - mean)) / scale))\nprint(\"80%% interval coverage: %.2f\" % ((actual >= ci.iloc[:, 0]) & (actual <= ci.iloc[:, 1])).mean())\nlb = best.test_serial_correlation(\"ljungbox\", lags=[14])[0, 1, 0]\nprint(\"Ljung-Box p (lag 14) on residuals: %.3f\" % lb)\n```\n\n`sarimax.py` imports `fourier` from `features.py`. Start that file with just this function; you add the rest in milestone 4.\n\n```python title=\"features.py\"\nimport numpy as np\nimport pandas as pd\n\n\ndef fourier(index, period=365.25, k=3):\n    \"\"\"Sine and cosine terms for a long seasonal cycle (yearly by default).\"\"\"\n    t = (index - pd.Timestamp(\"2022-01-01\")).days.to_numpy()\n    cols = {}\n    for i in range(1, k + 1):\n        cols[f\"sin{i}\"] = np.sin(2 * np.pi * i * t / period)\n        cols[f\"cos{i}\"] = np.cos(2 * np.pi * i * t / period)\n    return pd.DataFrame(cols, index=index)\n```"
       }
     },
     {
       "slug": "machine-learning",
       "title": "Machine learning forecasters",
       "summary": "Turn forecasting into supervised learning with lag, rolling and calendar features, and train one gradient boosting model across all shops.",
-      "objectives": ["Build lag and rolling features that respect the forecast horizon", "Train a global HistGradientBoostingRegressor across several series", "Explain which features drive the forecast with permutation importance"],
+      "objectives": [
+        "Build lag and rolling features that respect the forecast horizon",
+        "Train a global HistGradientBoostingRegressor across several series",
+        "Explain which features drive the forecast with permutation importance"
+      ],
       "estimatedMinutes": 240,
-      "lessons": ["feature-engineering-without-leakage", "global-gradient-boosting-models"],
+      "lessons": [
+        "feature-engineering-without-leakage",
+        "global-gradient-boosting-models"
+      ],
       "milestone": {
         "title": "M4 · Machine learning candidate",
         "goal": "Train a global model that forecasts every shop 28 days ahead.",
         "deliverable": "A feature function, a trained global model and a table of MASE per shop on the holdout, plus the top features by permutation importance.",
-        "acceptanceCriteria": ["Every lag is at least the forecast horizon, or a recursive strategy is used and explained", "A test shows that changing future sales does not change any feature at the forecast origin", "MASE is reported for each shop with the scale computed from that shop's training data"],
-        "estimatedMinutes": 100
+        "acceptanceCriteria": [
+          "Every lag is at least the forecast horizon, or a recursive strategy is used and explained",
+          "A test shows that changing future sales does not change any feature at the forecast origin",
+          "MASE is reported for each shop with the scale computed from that shop's training data"
+        ],
+        "estimatedMinutes": 100,
+        "tasks": [
+          "Complete make_features(): a full daily calendar per shop, lags of 28, 35 and 364 days, rolling means of the 28-day lag and calendar fields.",
+          "Run leak_test.py: multiply every sale after the forecast origin by 10 and confirm no feature in the next 28 days changes.",
+          "Train one gradient boosting model for all shops with gbm.py and report MASE per shop.",
+          "List the top features by permutation importance and say whether they make sense."
+        ],
+        "starterCode": "Start from this outline of `features.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"features.py\"\n\"\"\"Leak-free features for a 28-day-ahead global forecasting model.\"\"\"\nimport numpy as np\nimport pandas as pd\n\ndef fourier(index, period=365.25, k=3):\n    \"\"\"Sine and cosine terms for a long seasonal cycle (yearly by default).\"\"\"\n    raise NotImplementedError(\"TODO\")\n\nH = 28   # every lag is at least the horizon, so no feature needs a future value\n\ndef make_features(df):\n    # TODO: implement make_features as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nFEATURES = [\"shop_code\", \"dow\", \"doy\", \"month\", \"promo\", \"holiday\",\n            \"lag_28\", \"lag_35\", \"lag_364\", \"roll7_lag28\", \"roll28_lag28\"]\n\nif __name__ == \"__main__\":\n    from make_sales import make_sales\n    f = make_features(make_sales())\n    print(f.loc[f.shop == \"A\", [\"date\", \"sales\"] + FEATURES[1:]].dropna().head(3).T)\n    print(\"rows:\", len(f), \"rows with every feature:\", len(f.dropna(subset=FEATURES)))\n```",
+        "expectedOutput": "`features.py` prints three rows of features for shop A and `rows: 4383 rows with every feature: 3270`. `leak_test.py` prints `84 forecast rows; features unchanged after editing future sales: True` (28 days for each of 3 shops). `gbm.py` prints MASE 0.90 for shop A, 0.91 for B and 0.81 for C, and top features led by shop_code, roll7_lag28 and dow.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"features.py\"\n\"\"\"Leak-free features for a 28-day-ahead global forecasting model.\"\"\"\nimport numpy as np\nimport pandas as pd\n\n\ndef fourier(index, period=365.25, k=3):\n    \"\"\"Sine and cosine terms for a long seasonal cycle (yearly by default).\"\"\"\n    t = (index - pd.Timestamp(\"2022-01-01\")).days.to_numpy()\n    cols = {}\n    for i in range(1, k + 1):\n        cols[f\"sin{i}\"] = np.sin(2 * np.pi * i * t / period)\n        cols[f\"cos{i}\"] = np.cos(2 * np.pi * i * t / period)\n    return pd.DataFrame(cols, index=index)\n\n\nH = 28   # every lag is at least the horizon, so no feature needs a future value\n\n\ndef make_features(df):\n    df = df.sort_values([\"shop\", \"date\"]).copy()\n    full = []\n    for shop, g in df.groupby(\"shop\"):\n        g = g.set_index(\"date\").asfreq(\"D\")\n        g[\"shop\"] = shop\n        g[[\"promo\", \"holiday\"]] = g[[\"promo\", \"holiday\"]].fillna(0)\n        full.append(g)\n    df = pd.concat(full).reset_index()\n    df[\"y\"] = np.log1p(df[\"sales\"])\n    by = df.groupby(\"shop\")[\"y\"]\n    for lag in [H, H + 7, 364]:\n        df[f\"lag_{lag}\"] = by.shift(lag)\n    past = df.groupby(\"shop\")[\"y\"].shift(H)\n    df[\"roll7_lag28\"] = past.groupby(df[\"shop\"]).transform(lambda s: s.rolling(7, min_periods=5).mean())\n    df[\"roll28_lag28\"] = past.groupby(df[\"shop\"]).transform(lambda s: s.rolling(28, min_periods=20).mean())\n    df[\"dow\"] = df[\"date\"].dt.day_of_week\n    df[\"doy\"] = df[\"date\"].dt.day_of_year\n    df[\"month\"] = df[\"date\"].dt.month\n    df[\"shop_code\"] = df[\"shop\"].map({\"A\": 0, \"B\": 1, \"C\": 2})\n    return df\n\n\nFEATURES = [\"shop_code\", \"dow\", \"doy\", \"month\", \"promo\", \"holiday\",\n            \"lag_28\", \"lag_35\", \"lag_364\", \"roll7_lag28\", \"roll28_lag28\"]\n\nif __name__ == \"__main__\":\n    from make_sales import make_sales\n    f = make_features(make_sales())\n    print(f.loc[f.shop == \"A\", [\"date\", \"sales\"] + FEATURES[1:]].dropna().head(3).T)\n    print(\"rows:\", len(f), \"rows with every feature:\", len(f.dropna(subset=FEATURES)))\n```\n\n```python title=\"gbm.py\"\nimport numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import HistGradientBoostingRegressor\nfrom features import make_features, FEATURES\nfrom make_sales import make_sales\n\ndata = make_features(make_sales())\ndata = data[data.date <= \"2025-11-30\"].dropna(subset=[\"lag_364\"])\ncutoff = pd.Timestamp(\"2025-11-02\")            # last training day\ntrain = data[(data.date <= cutoff) & data.y.notna()]\ntest = data[data.date > cutoff]\n\nmodel = HistGradientBoostingRegressor(\n    loss=\"squared_error\", learning_rate=0.05, max_iter=500, max_leaf_nodes=31,\n    categorical_features=[0], random_state=0)   # column 0 = shop_code\nmodel.fit(train[FEATURES], train[\"y\"])\ntest = test.assign(pred=np.expm1(model.predict(test[FEATURES])))\n\nrows = []\nfor shop, g in test.groupby(\"shop\"):\n    hist = data[(data.shop == shop) & (data.date <= cutoff)][\"sales\"].dropna().to_numpy()\n    scale = np.mean(np.abs(hist[7:] - hist[:-7]))\n    rows.append({\"shop\": shop, \"MASE\": np.mean(np.abs(g.sales - g.pred)) / scale})\nprint(pd.DataFrame(rows).round(2).to_string(index=False))\n\nfrom sklearn.inspection import permutation_importance\nr = permutation_importance(model, test[FEATURES], test[\"y\"], n_repeats=5, random_state=0)\nimp = pd.Series(r.importances_mean, index=FEATURES).sort_values(ascending=False)\nprint(\"top features:\", imp.head(4).round(3).to_dict())\n```\n\n```python title=\"leak_test.py\"\n\"\"\"Changing sales after the forecast origin must not change any feature in the forecast window.\"\"\"\nimport numpy as np\nimport pandas as pd\nfrom features import make_features, FEATURES, H\nfrom make_sales import make_sales\n\nraw = make_sales()\norigin = pd.Timestamp(\"2025-11-02\")                 # last day we know the sales\nbefore = make_features(raw)\ntampered = raw.copy()\ntampered.loc[tampered.date > origin, \"sales\"] *= 10  # change the future\nafter = make_features(tampered)\n\nwindow = (before.date > origin) & (before.date <= origin + pd.Timedelta(days=H))\nsame = np.allclose(before.loc[window, FEATURES].to_numpy(float),\n                   after.loc[window, FEATURES].to_numpy(float), equal_nan=True)\nprint(f\"{window.sum()} forecast rows; features unchanged after editing future sales: {same}\")\nassert same, \"a feature uses data from after the forecast origin\"\n```"
       }
     },
     {
       "slug": "evaluation",
       "title": "Backtesting and uncertainty",
       "summary": "Compare every model over rolling origins instead of one lucky window, then build prediction intervals and check that they cover what they claim.",
-      "objectives": ["Run a rolling-origin backtest with TimeSeriesSplit", "Summarise backtests by mean, spread and wins per model", "Build model-based, quantile and conformal intervals and measure their coverage"],
+      "objectives": [
+        "Run a rolling-origin backtest with TimeSeriesSplit",
+        "Summarise backtests by mean, spread and wins per model",
+        "Build model-based, quantile and conformal intervals and measure their coverage"
+      ],
       "estimatedMinutes": 240,
-      "lessons": ["backtesting-with-rolling-origins", "prediction-intervals-that-hold"],
+      "lessons": [
+        "backtesting-with-rolling-origins",
+        "prediction-intervals-that-hold"
+      ],
       "milestone": {
         "title": "M5 · Pick a model and quantify uncertainty",
         "goal": "Choose a forecasting method on evidence and attach honest intervals.",
         "deliverable": "A backtest table over eight folds for at least five methods, a chosen method with reasons, and a coverage and width table for at least two kinds of 80% interval.",
-        "acceptanceCriteria": ["The backtest refits each model at every origin using only data up to that origin", "The choice of model cites mean MASE, its spread across folds and the number of folds won", "Interval coverage is measured on folds the intervals were not calibrated on"],
-        "estimatedMinutes": 100
+        "acceptanceCriteria": [
+          "The backtest refits each model at every origin using only data up to that origin",
+          "The choice of model cites mean MASE, its spread across folds and the number of folds won",
+          "Interval coverage is measured on folds the intervals were not calibrated on"
+        ],
+        "estimatedMinutes": 100,
+        "tasks": [
+          "Complete backtest.py: eight 28-day folds, refitting every model at each origin with only data up to it.",
+          "Choose a method using its mean MASE, its spread across folds and how many folds it won, and write down why.",
+          "Run intervals.py to compare SARIMAX, quantile and conformal 80% intervals on folds they were not calibrated on.",
+          "Add a coverage and width table to your results and pick the interval method you trust."
+        ],
+        "starterCode": "Start from this outline of `backtest.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"backtest.py\"\nimport warnings\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import TimeSeriesSplit\nfrom sklearn.ensemble import HistGradientBoostingRegressor\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\nfrom statsmodels.tsa.exponential_smoothing.ets import ETSModel\nfrom make_sales import make_sales\nfrom features import make_features, FEATURES, fourier\n# TODO: complete this part as shown in the lesson\nH = 28\nraw = make_sales()\ndata = make_features(raw)\ndata = data[data.date <= \"2025-11-30\"]\na = data[data.shop == \"A\"].set_index(\"date\")\nX = pd.concat([a[[\"promo\", \"holiday\"]], fourier(a.index)], axis=1)\nsplitter = TimeSeriesSplit(n_splits=8, test_size=H)\nrows = []\n# TODO: complete this part as shown in the lesson\nres = pd.DataFrame(rows)\ntable = res.pivot(index=\"start\", columns=\"method\", values=\"MASE\").round(2)\n# TODO: complete this part as shown in the lesson\nsummary = res.groupby(\"method\").MASE.agg([\"mean\", \"std\"]).sort_values(\"mean\").round(2)\nsummary[\"wins\"] = res.loc[res.groupby(\"fold\").MASE.idxmin(), \"method\"].value_counts()\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`backtest.py` prints a table with one row per fold (starting 2025-04-21) and five methods, then a summary. With the course data, SARIMAX + Fourier has mean MASE 0.76 with a spread of 0.08 and wins 6 of 8 folds; gradient boosting averages 0.83, ETS 0.84, seasonal naive 1.11 and the mean 1.46. `intervals.py` prints coverage and mean width for each kind of interval; good 80% intervals cover close to 0.80 of the days, and between two that do, the narrower one is more useful.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"backtest.py\"\nimport warnings\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import TimeSeriesSplit\nfrom sklearn.ensemble import HistGradientBoostingRegressor\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\nfrom statsmodels.tsa.exponential_smoothing.ets import ETSModel\nfrom make_sales import make_sales\nfrom features import make_features, FEATURES, fourier\n\nwarnings.filterwarnings(\"ignore\")\nH = 28\nraw = make_sales()\ndata = make_features(raw)\ndata = data[data.date <= \"2025-11-30\"]\na = data[data.shop == \"A\"].set_index(\"date\")\nX = pd.concat([a[[\"promo\", \"holiday\"]], fourier(a.index)], axis=1)\n\nsplitter = TimeSeriesSplit(n_splits=8, test_size=H)\nrows = []\nfor fold, (tr, te) in enumerate(splitter.split(a)):\n    train, test = a.iloc[tr], a.iloc[te]\n    actual = test[\"sales\"].to_numpy()\n    scale = np.mean(np.abs(train.sales.values[7:] - train.sales.values[:-7]))\n    f = {}\n    f[\"mean\"] = np.repeat(train.sales.mean(), H)\n    f[\"seasonal naive\"] = np.tile(train.sales.values[-7:], H // 7)\n    f[\"ETS(M,Ad,M)\"] = ETSModel(train.sales, error=\"mul\", trend=\"add\", damped_trend=True,\n                                seasonal=\"mul\", seasonal_periods=7).fit(disp=False).forecast(H).to_numpy()\n    sm = SARIMAX(np.log(train.sales), exog=X.iloc[tr], order=(1, 1, 1),\n                 seasonal_order=(1, 0, 1, 7)).fit(disp=False)\n    f[\"SARIMAX + Fourier\"] = np.exp(sm.forecast(H, exog=X.iloc[te])).to_numpy()\n    cutoff = train.index[-1]\n    gtrain = data[(data.date <= cutoff) & data.lag_364.notna() & data.y.notna()]\n    gbm = HistGradientBoostingRegressor(learning_rate=0.05, max_iter=500,\n                                        categorical_features=[0], random_state=0)\n    gbm.fit(gtrain[FEATURES], gtrain.y)\n    f[\"gradient boosting\"] = np.expm1(gbm.predict(test[FEATURES]))\n    for name, fc in f.items():\n        rows.append({\"fold\": fold, \"start\": test.index[0].date(), \"method\": name,\n                     \"MASE\": np.mean(np.abs(actual - fc)) / scale})\n\nres = pd.DataFrame(rows)\ntable = res.pivot(index=\"start\", columns=\"method\", values=\"MASE\").round(2)\nprint(table.to_string())\nsummary = res.groupby(\"method\").MASE.agg([\"mean\", \"std\"]).sort_values(\"mean\").round(2)\nsummary[\"wins\"] = res.loc[res.groupby(\"fold\").MASE.idxmin(), \"method\"].value_counts()\nprint(summary.fillna(0).to_string())\n```\n\n```python title=\"intervals.py\"\nimport warnings\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import TimeSeriesSplit\nfrom sklearn.ensemble import HistGradientBoostingRegressor\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\nfrom make_sales import make_sales\nfrom features import make_features, FEATURES, fourier\n\nwarnings.filterwarnings(\"ignore\")\nH, LO, HI = 28, 0.1, 0.9                       # 80% intervals\ndata = make_features(make_sales())\ndata = data[data.date <= \"2025-11-30\"]\na = data[data.shop == \"A\"].set_index(\"date\")\nX = pd.concat([a[[\"promo\", \"holiday\"]], fourier(a.index)], axis=1)\n\n\ndef gbm(loss, quantile=None):\n    kw = dict(learning_rate=0.05, max_iter=500, categorical_features=[0], random_state=0)\n    return HistGradientBoostingRegressor(loss=loss, quantile=quantile, **kw)\n\n\ncover = {\"SARIMAX\": [], \"quantile GBM\": [], \"conformal GBM\": []}\nwidth = {k: [] for k in cover}\ncalib = []                                     # past out-of-sample log errors\nfor fold, (tr, te) in enumerate(TimeSeriesSplit(n_splits=8, test_size=H).split(a)):\n    train, test = a.iloc[tr], a.iloc[te]\n    actual = test.sales.to_numpy()\n    gtrain = data[(data.date <= train.index[-1]) & data.lag_364.notna() & data.y.notna()]\n\n    point = gbm(\"squared_error\").fit(gtrain[FEATURES], gtrain.y).predict(test[FEATURES])\n    if fold >= 2:                              # need earlier folds to calibrate\n        sm = SARIMAX(np.log(train.sales), exog=X.iloc[tr], order=(1, 1, 1),\n                     seasonal_order=(1, 0, 1, 7)).fit(disp=False)\n        ci = np.exp(sm.get_forecast(H, exog=X.iloc[te]).conf_int(alpha=0.2)).to_numpy()\n        lo_q = np.expm1(gbm(\"quantile\", LO).fit(gtrain[FEATURES], gtrain.y).predict(test[FEATURES]))\n        hi_q = np.expm1(gbm(\"quantile\", HI).fit(gtrain[FEATURES], gtrain.y).predict(test[FEATURES]))\n        e = np.concatenate(calib)\n        lo_c, hi_c = np.expm1(point + np.quantile(e, LO)), np.expm1(point + np.quantile(e, HI))\n        for name, (lo, hi) in {\"SARIMAX\": (ci[:, 0], ci[:, 1]),\n                               \"quantile GBM\": (lo_q, hi_q),\n                               \"conformal GBM\": (lo_c, hi_c)}.items():\n            cover[name].append(np.mean((actual >= lo) & (actual <= hi)))\n            width[name].append(np.mean(hi - lo))\n    calib.append(np.log1p(actual) - point)     # store this fold's errors for later folds\n\nprint(pd.DataFrame({\"coverage\": {k: np.mean(v) for k, v in cover.items()},\n                    \"mean width\": {k: np.mean(v) for k, v in width.items()}}).round(2))\n```"
       }
     },
     {
       "slug": "production",
       "title": "Many series and production forecasting",
       "summary": "Make forecasts add up across a hierarchy, then plan retraining, monitoring and the handover that keeps a forecast useful after launch.",
-      "objectives": ["Produce coherent forecasts with bottom-up and top-down reconciliation", "Design a retraining and monitoring routine with alert rules", "Write a forecast handover that others can run"],
+      "objectives": [
+        "Produce coherent forecasts with bottom-up and top-down reconciliation",
+        "Design a retraining and monitoring routine with alert rules",
+        "Write a forecast handover that others can run"
+      ],
       "estimatedMinutes": 200,
-      "lessons": ["hierarchical-forecasting", "forecasting-in-production"],
+      "lessons": [
+        "hierarchical-forecasting",
+        "forecasting-in-production"
+      ],
       "milestone": {
         "title": "M6 · Ready to hand over",
         "goal": "Deliver coherent forecasts and a plan to keep them accurate.",
         "deliverable": "Reconciled shop and total forecasts with their accuracy compared to the unreconciled ones, and a monitoring function with a documented alert rule.",
-        "acceptanceCriteria": ["Shop forecasts add up exactly to the total after reconciliation, checked in code", "The monitoring function flags a simulated 20% bias within a week of it starting", "The handover names the retraining frequency, data checks and who acts on an alert"],
-        "estimatedMinutes": 80
+        "acceptanceCriteria": [
+          "Shop forecasts add up exactly to the total after reconciliation, checked in code",
+          "The monitoring function flags a simulated 20% bias within a week of it starting",
+          "The handover names the retraining frequency, data checks and who acts on an alert"
+        ],
+        "estimatedMinutes": 80,
+        "tasks": [
+          "Complete hierarchy.py: forecast each shop and the total, then reconcile bottom-up and top-down.",
+          "Add the coherence check below and confirm reconciled shops add up exactly to the total.",
+          "Run monitor_test.py: a 28-day bias check reacts too slowly, so compare it with a 7-day check and note the false alarms each raises.",
+          "Write the handover: how often to retrain, which data checks run first and who acts on an alert."
+        ],
+        "starterCode": "Start from this outline of `hierarchy.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"hierarchy.py\"\nimport warnings\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.exponential_smoothing.ets import ETSModel\nfrom make_sales import make_sales\n# TODO: complete this part as shown in the lesson\nH = 28\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\nwide = wide.interpolate(limit=10)[:\"2025-11-30\"]\nwide[\"Total\"] = wide[[\"A\", \"B\", \"C\"]].sum(axis=1)\ntrain, test = wide.iloc[:-H], wide.iloc[-H:]\n\ndef ets_forecast(s):\n    # TODO: implement ets_forecast as in the lesson\n    raise NotImplementedError(\"TODO\")\n\n# TODO: complete this part as shown in the lesson\nshops = [\"A\", \"B\", \"C\"]\nshare = train[shops].iloc[-56:].sum() / train[\"Total\"].iloc[-56:].sum()\n# TODO: complete this part as shown in the lesson\nrows = {}\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`hierarchy.py` prints `base forecasts add up? False | gap on day 1: -20.3`, then MASE per series: top-down scores 0.90 on shop A against 1.08 for the unreconciled forecasts. The coherence check prints False for the base forecasts and True for bottom-up and top-down. `monitor_test.py` prints that the 28-day check first alerts on day 73, 14 days after the bias started, and the 7-day check on day 64, 5 days after, with no false alarms before day 60 for this seed.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"hierarchy.py\"\nimport warnings\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.exponential_smoothing.ets import ETSModel\nfrom make_sales import make_sales\n\nwarnings.filterwarnings(\"ignore\")\nH = 28\nwide = make_sales().pivot(index=\"date\", columns=\"shop\", values=\"sales\").asfreq(\"D\")\nwide = wide.interpolate(limit=10)[:\"2025-11-30\"]\nwide[\"Total\"] = wide[[\"A\", \"B\", \"C\"]].sum(axis=1)\ntrain, test = wide.iloc[:-H], wide.iloc[-H:]\n\n\ndef ets_forecast(s):\n    return ETSModel(s, error=\"mul\", trend=\"add\", damped_trend=True, seasonal=\"mul\",\n                    seasonal_periods=7).fit(disp=False).forecast(H)\n\n\nbase = pd.DataFrame({c: ets_forecast(train[c]) for c in wide.columns})\nshops = [\"A\", \"B\", \"C\"]\nshare = train[shops].iloc[-56:].sum() / train[\"Total\"].iloc[-56:].sum()\n\nmethods = {\n    \"base (incoherent)\": base,\n    \"bottom-up\": base[shops].assign(Total=base[shops].sum(axis=1)),\n    \"top-down\": pd.DataFrame({s: base[\"Total\"] * share[s] for s in shops}).assign(Total=base[\"Total\"]),\n}\nprint(\"base forecasts add up?\", np.allclose(base[shops].sum(axis=1), base[\"Total\"]),\n      \"| gap on day 1: %.1f\" % (base[\"Total\"].iloc[0] - base[shops].iloc[0].sum()))\nrows = {}\nfor name, f in methods.items():\n    rows[name] = {c: np.mean(np.abs(test[c] - f[c])) /\n                  np.mean(np.abs(train[c].values[7:] - train[c].values[:-7])) for c in wide.columns}\nprint(pd.DataFrame(rows).T.round(2))\n```\n\n```python title=\"monitor.py\"\n\"\"\"Track live forecast accuracy and decide when to alert or retrain.\"\"\"\nimport numpy as np\nimport pandas as pd\n\n\ndef rolling_mase(log, scale, window=28):\n    \"\"\"log: DataFrame with date, actual, forecast for one series, one row per day.\"\"\"\n    err = (log[\"actual\"] - log[\"forecast\"]).abs()\n    return err.rolling(window, min_periods=window).mean() / scale\n\n\ndef check(log, scale, baseline_mase, tolerance=1.25):\n    live = rolling_mase(log, scale).iloc[-1]\n    bias = (log[\"forecast\"] - log[\"actual\"]).tail(28).mean() / log[\"actual\"].tail(28).mean()\n    status = \"ok\"\n    if live > tolerance * baseline_mase or abs(bias) > 0.10:\n        status = \"alert: investigate and retrain\"\n    return {\"live_mase\": round(float(live), 2), \"bias\": round(float(bias), 3), \"status\": status}\n\n\nif __name__ == \"__main__\":\n    rng = np.random.default_rng(1)\n    dates = pd.date_range(\"2026-01-01\", periods=90, freq=\"D\")\n    actual = 300 * (1 + 0.15 * np.sin(np.arange(90) / 7)) * rng.gamma(40, 1 / 40, 90)\n    forecast = 300 * (1 + 0.15 * np.sin(np.arange(90) / 7))\n    forecast[60:] *= 1.2       # day 60: the forecast starts running 20% high\n    log = pd.DataFrame({\"date\": dates, \"actual\": actual, \"forecast\": forecast})\n    print(\"day 59:\", check(log.iloc[:60], scale=60, baseline_mase=0.8))\n    print(\"day 89:\", check(log, scale=60, baseline_mase=0.8))\n```\n\nAdd these lines to the end of `hierarchy.py` to check that each set of forecasts adds up:\n\n```python title=\"hierarchy.py (end)\"\nfor name, f in methods.items():\n    print(f\"{name:18s} shops add up to the total: {np.allclose(f[shops].sum(axis=1), f['Total'])}\")\n```\n\n```python title=\"monitor_test.py\"\nimport numpy as np\nimport pandas as pd\nfrom monitor import check, rolling_mase\n\n\ndef check_fast(log, scale, baseline_mase, tolerance=1.25, bias_days=7, bias_limit=0.12):\n    \"\"\"Like check(), but the bias uses only the last bias_days days, so it reacts within a week.\"\"\"\n    live = rolling_mase(log, scale).iloc[-1]\n    recent = log.tail(bias_days)\n    bias = (recent[\"forecast\"] - recent[\"actual\"]).mean() / recent[\"actual\"].mean()\n    alert = live > tolerance * baseline_mase or abs(bias) > bias_limit\n    return {\"live_mase\": round(float(live), 2), \"bias\": round(float(bias), 3),\n            \"status\": \"alert: investigate and retrain\" if alert else \"ok\"}\n\n\nrng = np.random.default_rng(1)\ndates = pd.date_range(\"2026-01-01\", periods=90, freq=\"D\")\nactual = 300 * (1 + 0.15 * np.sin(np.arange(90) / 7)) * rng.gamma(40, 1 / 40, 90)\nforecast = 300 * (1 + 0.15 * np.sin(np.arange(90) / 7))\nforecast[60:] *= 1.2                       # day 60: the forecast starts running 20% high\nlog = pd.DataFrame({\"date\": dates, \"actual\": actual, \"forecast\": forecast})\n\nfor name, fn in [(\"28-day bias\", check), (\"7-day bias\", check_fast)]:\n    days = [d for d in range(28, 90) if fn(log.iloc[:d + 1], scale=60, baseline_mase=0.8)[\"status\"] != \"ok\"]\n    false = [d for d in days if d < 60]\n    first = next((d for d in days if d >= 60), None)\n    print(f\"{name}: false alerts before day 60: {len(false)}; first alert on day {first}\"\n          + (f\" ({first - 60 + 1} days after the bias started)\" if first is not None else \"\"))\n```"
       }
     }
   ]

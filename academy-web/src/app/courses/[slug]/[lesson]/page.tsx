@@ -4,6 +4,7 @@ import {courseLessonOrder, getCourse, getCourses, getLesson} from '@/lib/content
 import {Markdown} from '@/components/Markdown'
 import {Quiz} from '@/components/Quiz'
 import {Exercises} from '@/components/Exercises'
+import {LessonVideos} from '@/components/LessonVideos'
 import {ResourceList} from '@/components/ResourceList'
 import {LessonProgress} from '@/components/LessonProgress'
 import {ReadingProgress} from '@/components/ReadingProgress'
@@ -40,6 +41,9 @@ export default async function LessonPage({params}: Params) {
   const next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null
   const moduleTitle = order[idx]?.moduleTitle
   const isHandsOn = d.type === 'handsOn'
+  // If this lesson closes a module, point to that module's project milestone.
+  const modIdx = course.modules.findIndex((m) => m.lessons[m.lessons.length - 1] === lesson)
+  const closing = modIdx >= 0 ? course.modules[modIdx].milestone : undefined
 
   return (
     <>
@@ -102,6 +106,8 @@ export default async function LessonPage({params}: Params) {
           </div>
         )}
 
+        <LessonVideos videos={d.videos} />
+
         <LessonDiagram slug={lesson} />
 
         <div className="mt-2">
@@ -110,6 +116,22 @@ export default async function LessonPage({params}: Params) {
 
         {d.exercises.length > 0 && <Exercises items={d.exercises} />}
         {d.quiz.length > 0 && <Quiz questions={d.quiz} />}
+
+        {closing && course.project && (
+          <div className="mt-10 rounded-2xl border border-teal-200/70 bg-teal-50/60 p-5 dark:border-teal-900/50 dark:bg-teal-950/15">
+            <p className="text-[11px] font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
+              Project milestone {modIdx + 1}: {course.project.title}
+            </p>
+            <p className="mt-1 font-medium text-stone-800 dark:text-stone-100">{closing.title}</p>
+            <p className="mt-1 font-serif text-[0.98rem] leading-7 text-stone-600 dark:text-stone-400">{closing.goal}</p>
+            <Link
+              href={'/courses/' + slug + '/#milestone-' + (modIdx + 1)}
+              className="mt-3 inline-flex text-sm font-medium text-teal-700 hover:text-teal-600 dark:text-teal-400"
+            >
+              Open the tasks, starter code and checkpoint solution →
+            </Link>
+          </div>
+        )}
 
         <div className="mt-10 flex items-center justify-between border-t border-stone-200/70 pt-6 dark:border-stone-800">
           <LessonProgress lessonId={slug + '/' + lesson} />

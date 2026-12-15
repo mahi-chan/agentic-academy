@@ -49,6 +49,10 @@ quiz:
       - "Whether the GPU is overheating"
     answer: 1
     explanation: "DPO can widen the margin by pushing both probabilities down. Always confirm with task metrics that good behaviour was not lost."
+videos:
+  - youtubeId: "hvGa5Mba4c8"
+    title: "Direct Preference Optimization (DPO) explained: Bradley-Terry model, log probabilities, math"
+    channel: "Umar Jamil"
 ---
 
 You have a supervised adapter and a file of preference pairs. Direct Preference

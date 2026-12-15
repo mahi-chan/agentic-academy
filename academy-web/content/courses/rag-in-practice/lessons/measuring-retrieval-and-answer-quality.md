@@ -61,6 +61,10 @@ quiz:
       - "Because structured outputs can be wrong JSON"
     answer: 1
     explanation: "A judge is a model with its own biases. Grading 20 to 30 answers yourself and checking agreement tells you whether its scores mean what you think."
+videos:
+  - youtubeId: "AMCmhRoKnSk"
+    title: "How to align your LLM judge for better evaluations"
+    channel: "CoreWeave"
 ---
 
 With an evaluation set in place, you need numbers that tell you what changed. RAG has

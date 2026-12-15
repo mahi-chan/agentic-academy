@@ -51,6 +51,10 @@ quiz:
       - "Delete the reference answers"
     answer: 1
     explanation: "Chunk ids depend on chunking settings. Re-label the relevant ids (or label by document and section) whenever chunking changes, or retrieval metrics silently become wrong."
+videos:
+  - youtubeId: "GL0XhAj5LPE"
+    title: "LLM Evals: Common Mistakes"
+    channel: "Hamel Husain"
 ---
 
 You cannot improve what you do not measure, and in RAG almost every change, a new chunk

@@ -6,6 +6,10 @@ objectives:
   - "Explain why one agent gets overloaded"
   - "Describe agents as graph nodes with shared state"
   - "Sketch a planner-coder-reviewer team"
+videos:
+  - youtubeId: "sal78ACtGTc"
+    title: "What's next for AI agentic workflows ft. Andrew Ng of AI Fund"
+    channel: "Sequoia Capital"
 ---
 
 Up to now Repo Copilot has been a single agent with a growing pile of tools and instructions. That works until the instructions start to conflict — plan carefully, but also write code fast, but also review your own work critically. Asking one prompt to do all three at once makes it mediocre at each. The fix is specialisation.

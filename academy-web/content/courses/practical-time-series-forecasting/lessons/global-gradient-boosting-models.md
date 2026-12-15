@@ -54,6 +54,13 @@ quiz:
       - "shop_code should be removed"
     answer: 1
     explanation: "Permutation importance measures the drop in score when one feature is shuffled, and correlated features share credit in ways that can mislead."
+videos:
+  - youtubeId: "OtD8wVaFm6E"
+    title: "XGBoost Part 1 (of 4): Regression"
+    channel: "StatQuest with Josh Starmer"
+  - youtubeId: "3CC4N4z3GJc"
+    title: "Gradient Boost Part 1 (of 4): Regression Main Ideas"
+    channel: "StatQuest with Josh Starmer"
 ---
 
 Gradient boosted trees are the workhorse of tabular machine learning, and since the M5

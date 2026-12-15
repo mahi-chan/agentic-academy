@@ -6,6 +6,10 @@ objectives:
   - "Define the agent-computer interface (ACI)"
   - "Explain why tool quality dominates model quality"
   - "Apply the design checklist to your own tools"
+videos:
+  - youtubeId: "kx6314HoVPI"
+    title: "How Coding Agents Work: SWE-agent & Claude Code | Stanford CS329Z Lecture 15 with John Yang"
+    channel: "Stanford Online"
 ---
 
 The set of tools you expose to a model is its agent-computer interface, or ACI. It is the surface through which the agent perceives and changes the world, and it is the highest-leverage part of the whole system. Good tools make a mediocre model useful; bad tools make a great model useless.

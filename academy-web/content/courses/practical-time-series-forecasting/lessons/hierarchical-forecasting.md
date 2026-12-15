@@ -56,6 +56,10 @@ quiz:
       - "When there is only one series"
     answer: 0
     explanation: "Aggregates are smoother and easier to forecast. Splitting a good total by stable shares can beat noisy bottom-level forecasts."
+videos:
+  - youtubeId: "lotzOJuwxYs"
+    title: "Hierarchical Forecasting in Python | Nixtla"
+    channel: "AI Council"
 ---
 
 Businesses rarely need one forecast. They need sales per product, per shop, per region

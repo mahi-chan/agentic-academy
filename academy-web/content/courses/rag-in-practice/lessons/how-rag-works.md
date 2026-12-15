@@ -39,6 +39,13 @@ quiz:
       - "Because RAG models are smaller"
     answer: 1
     explanation: "Knowledge lives in the documents and the index. When a policy changes you re-ingest that document, and the next answer uses the new text."
+videos:
+  - youtubeId: "T-D1OfcDW1M"
+    title: "What is Retrieval-Augmented Generation (RAG)?"
+    channel: "IBM Technology"
+  - youtubeId: "00Q0G84kq3M"
+    title: "RAG vs. Fine Tuning"
+    channel: "IBM Technology"
 ---
 
 A language model only knows what was in its training data, and that data stops at a

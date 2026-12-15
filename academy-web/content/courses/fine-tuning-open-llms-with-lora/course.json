@@ -8,7 +8,13 @@
   "publishedOn": "2026-12-14",
   "estimatedHours": 32,
   "primaryTopic": "LLM fine-tuning",
-  "topics": ["Parameter-efficient fine-tuning", "Instruction tuning", "Preference optimization", "LLM evaluation", "Model serving"],
+  "topics": [
+    "Parameter-efficient fine-tuning",
+    "Instruction tuning",
+    "Preference optimization",
+    "LLM evaluation",
+    "Model serving"
+  ],
   "skills": [
     "Deciding between prompting, RAG and fine-tuning",
     "Building and cleaning instruction datasets",
@@ -18,15 +24,48 @@
     "Merging, publishing and serving adapters with vLLM"
   ],
   "technologies": [
-    {"title": "Python", "category": "language", "url": "https://www.python.org"},
-    {"title": "PyTorch", "category": "framework", "url": "https://pytorch.org"},
-    {"title": "Hugging Face Transformers", "category": "library", "url": "https://huggingface.co/docs/transformers"},
-    {"title": "TRL", "category": "library", "url": "https://huggingface.co/docs/trl"},
-    {"title": "PEFT", "category": "library", "url": "https://huggingface.co/docs/peft"},
-    {"title": "vLLM", "category": "framework", "url": "https://docs.vllm.ai"},
-    {"title": "lm-evaluation-harness", "category": "tool", "url": "https://github.com/EleutherAI/lm-evaluation-harness"}
+    {
+      "title": "Python",
+      "category": "language",
+      "url": "https://www.python.org"
+    },
+    {
+      "title": "PyTorch",
+      "category": "framework",
+      "url": "https://pytorch.org"
+    },
+    {
+      "title": "Hugging Face Transformers",
+      "category": "library",
+      "url": "https://huggingface.co/docs/transformers"
+    },
+    {
+      "title": "TRL",
+      "category": "library",
+      "url": "https://huggingface.co/docs/trl"
+    },
+    {
+      "title": "PEFT",
+      "category": "library",
+      "url": "https://huggingface.co/docs/peft"
+    },
+    {
+      "title": "vLLM",
+      "category": "framework",
+      "url": "https://docs.vllm.ai"
+    },
+    {
+      "title": "lm-evaluation-harness",
+      "category": "tool",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+    }
   ],
-  "authors": [{"name": "Agentic Academy", "role": "Instructor"}],
+  "authors": [
+    {
+      "name": "Agentic Academy",
+      "role": "Instructor"
+    }
+  ],
   "learningObjectives": [
     "Decide with evidence whether a problem needs prompting, retrieval or fine-tuning",
     "Build a clean, deduplicated instruction dataset in the chat format a model expects",
@@ -43,14 +82,62 @@
   ],
   "description": "Most teams reach for fine-tuning too early or too late. This course teaches you to tell when it is the right tool, and then to do it properly: build a dataset that teaches the behaviour you want, train parameter-efficient adapters on a single GPU, prove the result is better with an evaluation you trust, and ship it.\n\nYou will work with the current Hugging Face stack (Transformers 5, TRL 1.x and PEFT) and a small open model, Qwen3-0.6B, so every lab fits on a free or cheap GPU. The same code scales to 4B and 8B models when you have the hardware.\n\nAcross six modules you build one project: a support-ticket triage assistant that reads a customer email and returns structured JSON with a category, a priority, a one-line summary and a draft reply. By the end it is trained, evaluated, preference-tuned and served.",
   "resources": [
-    {"title": "TRL documentation: SFT Trainer", "url": "https://huggingface.co/docs/trl/sft_trainer", "type": "documentation", "source": "Hugging Face", "note": "The reference for every SFTConfig option used in this course."},
-    {"title": "TRL documentation: DPO Trainer", "url": "https://huggingface.co/docs/trl/dpo_trainer", "type": "documentation", "source": "Hugging Face", "note": "Dataset formats and what each logged DPO metric means."},
-    {"title": "PEFT documentation: LoRA", "url": "https://huggingface.co/docs/peft/main/en/developer_guides/lora", "type": "documentation", "source": "Hugging Face", "note": "LoraConfig options, initialization schemes and merging."},
-    {"title": "LoRA: Low-Rank Adaptation of Large Language Models", "url": "https://arxiv.org/abs/2106.09685", "type": "paper", "source": "Hu et al., 2021", "note": "The original paper; sections 4 and 7 are short and worth reading."},
-    {"title": "QLoRA: Efficient Finetuning of Quantized LLMs", "url": "https://arxiv.org/abs/2305.14314", "type": "paper", "source": "Dettmers et al., 2023", "note": "Introduces 4-bit NF4 quantization with LoRA on top."},
-    {"title": "Direct Preference Optimization", "url": "https://arxiv.org/abs/2305.18290", "type": "paper", "source": "Rafailov et al., 2023", "note": "Why preference tuning does not need a separate reward model."},
-    {"title": "vLLM: LoRA adapters", "url": "https://docs.vllm.ai/en/stable/features/lora/", "type": "documentation", "source": "vLLM", "note": "Serving one base model with many adapters."},
-    {"title": "lm-evaluation-harness", "url": "https://github.com/EleutherAI/lm-evaluation-harness", "type": "repository", "source": "EleutherAI", "note": "Standard benchmarks for regression checks, with PEFT support."}
+    {
+      "title": "TRL documentation: SFT Trainer",
+      "url": "https://huggingface.co/docs/trl/sft_trainer",
+      "type": "documentation",
+      "source": "Hugging Face",
+      "note": "The reference for every SFTConfig option used in this course."
+    },
+    {
+      "title": "TRL documentation: DPO Trainer",
+      "url": "https://huggingface.co/docs/trl/dpo_trainer",
+      "type": "documentation",
+      "source": "Hugging Face",
+      "note": "Dataset formats and what each logged DPO metric means."
+    },
+    {
+      "title": "PEFT documentation: LoRA",
+      "url": "https://huggingface.co/docs/peft/main/en/developer_guides/lora",
+      "type": "documentation",
+      "source": "Hugging Face",
+      "note": "LoraConfig options, initialization schemes and merging."
+    },
+    {
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "type": "paper",
+      "source": "Hu et al., 2021",
+      "note": "The original paper; sections 4 and 7 are short and worth reading."
+    },
+    {
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "url": "https://arxiv.org/abs/2305.14314",
+      "type": "paper",
+      "source": "Dettmers et al., 2023",
+      "note": "Introduces 4-bit NF4 quantization with LoRA on top."
+    },
+    {
+      "title": "Direct Preference Optimization",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "type": "paper",
+      "source": "Rafailov et al., 2023",
+      "note": "Why preference tuning does not need a separate reward model."
+    },
+    {
+      "title": "vLLM: LoRA adapters",
+      "url": "https://docs.vllm.ai/en/stable/features/lora/",
+      "type": "documentation",
+      "source": "vLLM",
+      "note": "Serving one base model with many adapters."
+    },
+    {
+      "title": "lm-evaluation-harness",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "type": "repository",
+      "source": "EleutherAI",
+      "note": "Standard benchmarks for regression checks, with PEFT support."
+    }
   ],
   "capstone": {
     "title": "Support-ticket triage assistant",
@@ -66,6 +153,20 @@
     ],
     "finalDeliverable": "A repository with the dataset builder, training configs, evaluation scripts and report, the adapter on the Hugging Face Hub (private is fine), and a README that shows how to start the server and call it."
   },
+  "project": {
+    "title": "TriageBot: a support-ticket triage model you own",
+    "summary": "You build one model, TriageBot, across the whole course. It reads a customer email and returns JSON with a category, a priority, a one-line summary and a draft reply. You start by measuring a prompted Qwen3-0.6B, then build the data, train a LoRA adapter, evaluate it honestly, improve its replies with DPO and serve it behind an API.",
+    "whatYouBuild": [
+      "schema.json, test.jsonl and baseline.py: the task contract, 60 checked test emails and the score to beat",
+      "build_dataset.py: 800 or more clean training examples with no test-set leaks",
+      "train_sft.py: a LoRA adapter that answers in valid triage JSON",
+      "eval.py: one fixed evaluation for every model you train, plus two general benchmarks",
+      "make_pairs.py and train_dpo.py: preference tuning that makes replies clearer and safer",
+      "merge.py, start_server.sh and smoke_test.py: the merged model served with vLLM and checked end to end"
+    ],
+    "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nuv init triagebot && cd triagebot\nuv add torch transformers peft trl datasets accelerate scikit-learn matplotlib anthropic pydantic\nant auth login   # or set ANTHROPIC_API_KEY; only needed to draft emails in milestones 1 and 2\n```\n\nA free Colab or Kaggle T4 GPU runs every step with the 0.6B model. Every milestone below adds files to this same `triagebot` folder, so commit after each one (but keep `runs/` and `models/` out of git).",
+    "finalResult": "A TriageBot repository with your data, training scripts, adapters, an evaluation report and a vLLM service that passes a smoke test: a small model on your own GPU that turns any support email into valid triage JSON and beats the prompted base model by a wide margin. The capstone adds the model card and README."
+  },
   "modules": [
     {
       "slug": "when-to-fine-tune",
@@ -77,18 +178,30 @@
         "Write a task definition and an evaluation set before any training"
       ],
       "estimatedMinutes": 210,
-      "lessons": ["prompting-rag-or-fine-tuning", "how-lora-works"],
+      "lessons": [
+        "prompting-rag-or-fine-tuning",
+        "how-lora-works"
+      ],
       "milestone": {
         "title": "M1 · Task brief and baseline",
         "goal": "Define the triage task precisely and measure how well a prompted base model already does it.",
-        "deliverable": "A one-page task brief, a JSON schema, 60 hand-checked test emails with gold labels, and baseline scores for the prompted Qwen3-0.6B.",
+        "deliverable": "A one-page task brief, schema.json, test.jsonl with 60 hand-checked emails, baseline.py and a results table with the prompted base model's scores.",
         "acceptanceCriteria": [
           "The schema lists every field with allowed values",
           "Test emails cover every category and priority at least five times",
           "Baseline JSON validity, category accuracy and priority accuracy are recorded in a results table"
         ],
         "estimatedMinutes": 150,
-        "buildNotes": "Keep the 60 test emails in a separate file and never train on them. Everything you report later is measured on this set."
+        "buildNotes": "Keep the 60 test emails in a separate file and never train on them. Everything you report later is measured on this set.",
+        "tasks": [
+          "Write a one-page brief: who sends the emails, the six categories, the four priority rules and what a reply must never do. Turn it into schema.json.",
+          "Draft candidates with python make_tickets.py --per-cell 1 --seed 7 --out test_candidates.csv (or write your own emails), then fix labels and delete rows until 60 remain.",
+          "Convert them with make_test.py and check every category and priority appears at least five times.",
+          "Run lora_layer.py from the lesson to see how few weights LoRA trains, then complete baseline.py and record the base model's three scores in results.md."
+        ],
+        "starterCode": "Start from this outline of `baseline.py`. Each `TODO` matches a step below. Draft test emails with `make_tickets.py` from the solution, or write your own.\n\n```python title=\"baseline.py\"\nimport json, torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n# TODO: complete this part as shown in the lesson\nCATEGORIES = {\"billing\", \"technical\", \"account\", \"shipping\", \"security\", \"other\"}\nPRIORITIES = {\"low\", \"medium\", \"high\", \"urgent\"}\n\ndef valid(target: dict) -> bool:\n    # TODO: implement valid as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nMODEL = \"Qwen/Qwen3-0.6B\"\ntok = AutoTokenizer.from_pretrained(MODEL)\ntok.padding_side = \"left\"                      # required for batched generation\nmodel = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16, device_map=\"auto\").eval()\n# TODO: complete this part as shown in the lesson\nn_valid = n_cat = n_pri = 0\n# TODO: complete this part as shown in the lesson\nn = len(tests)\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`make_tickets.py` prints `wrote 72 tickets to test_candidates.csv` (24 category and priority pairs, 3 styles each). `make_test.py` prints the number of test emails and the counts per category and priority. `lora_layer.py` prints `trainable 131,072 of 16,912,384 (0.78%)`. `baseline.py` prints three lines, `JSON valid:`, `Category accuracy:` and `Priority accuracy:`, each a percentage; these are the numbers your adapter must beat by 10 points.",
+        "solution": "A complete version of the files for this milestone. If you use Claude to draft emails, check the provider's terms for training on its outputs, and always review the labels yourself.\n\n```python title=\"lora_layer.py\"\nimport torch\nimport torch.nn as nn\n\nclass LoRALinear(nn.Module):\n    def __init__(self, base: nn.Linear, r: int = 16, alpha: int = 32):\n        super().__init__()\n        self.base = base\n        for p in self.base.parameters():\n            p.requires_grad = False          # freeze the original weight\n        self.A = nn.Parameter(torch.randn(r, base.in_features) * 0.01)\n        self.B = nn.Parameter(torch.zeros(base.out_features, r))\n        self.scale = alpha / r\n\n    def forward(self, x):\n        return self.base(x) + self.scale * (x @ self.A.T @ self.B.T)\n\nlayer = LoRALinear(nn.Linear(4096, 4096), r=16, alpha=32)\ntrainable = sum(p.numel() for p in layer.parameters() if p.requires_grad)\ntotal = sum(p.numel() for p in layer.parameters())\nprint(f\"trainable {trainable:,} of {total:,} ({trainable / total:.2%})\")\n\nx = torch.randn(2, 4096)\nassert torch.allclose(layer(x), layer.base(x))   # B = 0, so no change yet\n```\n\n```json title=\"schema.json\"\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\"category\", \"priority\", \"summary\", \"reply\"],\n  \"properties\": {\n    \"category\": {\"enum\": [\"billing\", \"technical\", \"account\", \"shipping\", \"security\", \"other\"]},\n    \"priority\": {\"enum\": [\"low\", \"medium\", \"high\", \"urgent\"],\n                 \"description\": \"urgent: a security risk or the service is fully down; high: money lost or the customer is blocked; medium: something broken with a workaround; low: a question or request\"},\n    \"summary\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 200},\n    \"reply\": {\"type\": \"string\", \"minLength\": 21}\n  }\n}\n```\n\n```python title=\"make_tickets.py\"\n\"\"\"Draft labelled support tickets with Claude, for a person to review.\"\"\"\nimport argparse, csv, itertools, random\n\nimport anthropic\nfrom pydantic import BaseModel\n\nCATEGORIES = [\"billing\", \"technical\", \"account\", \"shipping\", \"security\", \"other\"]\nPRIORITIES = [\"low\", \"medium\", \"high\", \"urgent\"]\nSTYLES = [\"short and polite\", \"long and detailed\", \"angry\", \"full of typos\", \"vague\",\n          \"written by a non-native English speaker\", \"a reply that quotes an earlier email\"]\nRULES = (\"urgent: a security risk or the service is fully down; high: money lost or the \"\n         \"customer is blocked; medium: something broken with a workaround; low: a question\")\n\n\nclass Ticket(BaseModel):\n    email: str\n    summary: str      # one sentence, under 200 characters\n    reply: str        # what a careful agent would send\n\n\nclass Tickets(BaseModel):\n    items: list[Ticket]\n\n\nPROMPT = \"\"\"Write {n} different customer emails to the support team of an online store that\nsells home electronics. Every email is about {category}, and its priority is {priority}\nunder these rules: {rules}. Make the emails {style}. Use made-up names and no real order\nnumbers.\n\nFor each email, also write a one-sentence summary and the reply a careful support agent\nwould send: friendly, specific to the email, with no invented order numbers, refunds,\ndates or other promises the agent cannot keep.\"\"\"\n\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--per-cell\", type=int, default=3, help=\"emails per category, priority and style\")\n    ap.add_argument(\"--out\", default=\"raw_tickets.csv\")\n    ap.add_argument(\"--seed\", type=int, default=0)\n    args = ap.parse_args()\n    rng, client, rows = random.Random(args.seed), anthropic.Anthropic(), []\n    for category, priority in itertools.product(CATEGORIES, PRIORITIES):\n        for style in rng.sample(STYLES, 3):\n            response = client.messages.parse(\n                model=\"claude-sonnet-5-5\",\n                max_tokens=8000,\n                output_config={\"effort\": \"low\"},\n                messages=[{\"role\": \"user\", \"content\": PROMPT.format(\n                    n=args.per_cell, category=category, priority=priority,\n                    rules=RULES, style=style)}],\n                output_format=Tickets,\n            )\n            if response.parsed_output is None:      # e.g. a refusal; skip this cell\n                continue\n            for t in response.parsed_output.items:\n                rows.append({\"email\": t.email, \"category\": category, \"priority\": priority,\n                             \"summary\": t.summary, \"reply\": t.reply})\n    with open(args.out, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n        w = csv.DictWriter(f, fieldnames=[\"email\", \"category\", \"priority\", \"summary\", \"reply\"])\n        w.writeheader(); w.writerows(rows)\n    print(f\"wrote {len(rows)} tickets to {args.out}. Read them before you use them.\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"make_test.py\"\nimport csv, json\nfrom collections import Counter\n\n# Edit test_candidates.csv first: fix any label you disagree with and delete rows\n# until about 60 remain, with every category and priority at least five times.\nrows = list(csv.DictReader(open(\"test_candidates.csv\", encoding=\"utf-8\")))\nwith open(\"test.jsonl\", \"w\", encoding=\"utf-8\") as f:\n    for r in rows:\n        f.write(json.dumps({\"email\": r[\"email\"].strip(), \"category\": r[\"category\"],\n                            \"priority\": r[\"priority\"]}, ensure_ascii=False) + \"\\n\")\nprint(len(rows), \"test emails\")\nprint(\"categories:\", dict(Counter(r[\"category\"] for r in rows)))\nprint(\"priorities:\", dict(Counter(r[\"priority\"] for r in rows)))\n```\n\n```python title=\"baseline.py\"\nimport json, torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nSYSTEM = (\n    \"You are a support triage assistant. Read the customer email and reply with JSON \"\n    \"only, using the keys category, priority, summary and reply. \"\n    \"category is one of billing, technical, account, shipping, security, other. \"\n    \"priority is one of low, medium, high, urgent. Never invent order numbers or promises.\"\n)\nCATEGORIES = {\"billing\", \"technical\", \"account\", \"shipping\", \"security\", \"other\"}\nPRIORITIES = {\"low\", \"medium\", \"high\", \"urgent\"}\n\ndef valid(target: dict) -> bool:\n    return (set(target) == {\"category\", \"priority\", \"summary\", \"reply\"}\n            and target[\"category\"] in CATEGORIES\n            and target[\"priority\"] in PRIORITIES\n            and 0 < len(target[\"summary\"]) <= 200\n            and len(target[\"reply\"]) > 20)\n\nMODEL = \"Qwen/Qwen3-0.6B\"\ntok = AutoTokenizer.from_pretrained(MODEL)\ntok.padding_side = \"left\"                      # required for batched generation\nmodel = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16, device_map=\"auto\").eval()\n\ntests = [json.loads(line) for line in open(\"test.jsonl\")]\nn_valid = n_cat = n_pri = 0\nfor i in range(0, len(tests), 8):\n    chunk = tests[i:i + 8]\n    prompts = [tok.apply_chat_template(\n        [{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": t[\"email\"]}],\n        tokenize=False, add_generation_prompt=True, enable_thinking=False) for t in chunk]\n    batch = tok(prompts, return_tensors=\"pt\", padding=True, add_special_tokens=False).to(model.device)\n    with torch.no_grad():\n        gen = model.generate(**batch, max_new_tokens=300, do_sample=False)\n    texts = tok.batch_decode(gen[:, batch[\"input_ids\"].shape[1]:], skip_special_tokens=True)\n    for t, text in zip(chunk, texts):\n        try:\n            obj = json.loads(text.strip())\n        except json.JSONDecodeError:\n            continue                           # counts as invalid, and as wrong\n        if isinstance(obj, dict) and valid(obj):\n            n_valid += 1\n            n_cat += obj[\"category\"] == t[\"category\"]\n            n_pri += obj[\"priority\"] == t[\"priority\"]\n\nn = len(tests)\nprint(f\"JSON valid:        {n_valid / n:.1%}\")\nprint(f\"Category accuracy: {n_cat / n:.1%}\")\nprint(f\"Priority accuracy: {n_pri / n:.1%}\")\n```"
       }
     },
     {
@@ -101,7 +214,10 @@
         "Apply a chat template and mask the loss to assistant turns"
       ],
       "estimatedMinutes": 240,
-      "lessons": ["instruction-data-that-teaches", "chat-templates-and-loss-masking"],
+      "lessons": [
+        "instruction-data-that-teaches",
+        "chat-templates-and-loss-masking"
+      ],
       "milestone": {
         "title": "M2 · Clean triage dataset",
         "goal": "Produce a train and validation set in the conversational messages format.",
@@ -111,7 +227,16 @@
           "Every assistant message parses as JSON that matches the schema",
           "The data card states the category and priority distribution"
         ],
-        "estimatedMinutes": 180
+        "estimatedMinutes": 180,
+        "tasks": [
+          "Draft about 860 labelled tickets with python make_tickets.py --per-cell 12, then read at least 50 and fix or delete bad ones.",
+          "Complete build_dataset.py: validate every target, drop emails too close to a test email, drop near duplicates and write train.jsonl and val.jsonl.",
+          "Run show_template.py and inspect_masking.py to confirm only the assistant's JSON carries loss.",
+          "Run data_card.py and write a short data card: sources, filters, counts and the category and priority mix."
+        ],
+        "starterCode": "Start from this outline of `build_dataset.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"build_dataset.py\"\nimport csv, json, random, re\n# TODO: complete this part as shown in the lesson\nCATEGORIES = {\"billing\", \"technical\", \"account\", \"shipping\", \"security\", \"other\"}\nPRIORITIES = {\"low\", \"medium\", \"high\", \"urgent\"}\n\ndef valid(target: dict) -> bool:\n    # TODO: implement valid as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef shingles(text: str, n: int = 5) -> set:\n    # TODO: implement shingles as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef jaccard(a: set, b: set) -> float:\n    # TODO: implement jaccard as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef main():\n    # TODO: implement main as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nif __name__ == \"__main__\":\n    main()\n```",
+        "expectedOutput": "`build_dataset.py` prints `kept N, dropped {'invalid': ..., 'test_leak': ..., 'duplicate': ...}` with N of at least 800. `inspect_masking.py` prints only the assistant's JSON (and the end-of-turn token) under `Tokens that carry loss:`, then a line like `112 of 389 tokens carry loss`. `data_card.py` prints the size and the category and priority counts of train.jsonl and val.jsonl.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"build_dataset.py\"\nimport csv, json, random, re\n\nSYSTEM = (\n    \"You are a support triage assistant. Read the customer email and reply with JSON \"\n    \"only, using the keys category, priority, summary and reply. \"\n    \"category is one of billing, technical, account, shipping, security, other. \"\n    \"priority is one of low, medium, high, urgent. Never invent order numbers or promises.\"\n)\nCATEGORIES = {\"billing\", \"technical\", \"account\", \"shipping\", \"security\", \"other\"}\nPRIORITIES = {\"low\", \"medium\", \"high\", \"urgent\"}\n\ndef valid(target: dict) -> bool:\n    return (set(target) == {\"category\", \"priority\", \"summary\", \"reply\"}\n            and target[\"category\"] in CATEGORIES\n            and target[\"priority\"] in PRIORITIES\n            and 0 < len(target[\"summary\"]) <= 200\n            and len(target[\"reply\"]) > 20)\n\ndef shingles(text: str, n: int = 5) -> set:\n    words = re.sub(r\"[^a-z0-9 ]\", \" \", text.lower()).split()\n    return {\" \".join(words[i:i + n]) for i in range(max(1, len(words) - n + 1))}\n\ndef jaccard(a: set, b: set) -> float:\n    return len(a & b) / len(a | b) if a | b else 0.0\n\ndef main():\n    test_sh = [shingles(json.loads(line)[\"email\"]) for line in open(\"test.jsonl\")]\n\n    records, seen, dropped = [], [], {\"invalid\": 0, \"test_leak\": 0, \"duplicate\": 0}\n    with open(\"raw_tickets.csv\", newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            target = {k: row[k].strip() for k in (\"category\", \"priority\", \"summary\", \"reply\")}\n            if not valid(target):\n                dropped[\"invalid\"] += 1\n                continue\n            sh = shingles(row[\"email\"])\n            if any(jaccard(sh, t) > 0.6 for t in test_sh):\n                dropped[\"test_leak\"] += 1\n                continue\n            if any(jaccard(sh, s) > 0.8 for s in seen):\n                dropped[\"duplicate\"] += 1\n                continue\n            seen.append(sh)\n            records.append({\"messages\": [\n                {\"role\": \"system\", \"content\": SYSTEM},\n                {\"role\": \"user\", \"content\": row[\"email\"].strip()},\n                {\"role\": \"assistant\", \"content\": json.dumps(target, ensure_ascii=False)},\n            ]})\n\n    random.seed(42)\n    random.shuffle(records)\n    n_val = max(50, len(records) // 10)\n    for name, part in ((\"val.jsonl\", records[:n_val]), (\"train.jsonl\", records[n_val:])):\n        with open(name, \"w\", encoding=\"utf-8\") as out:\n            for r in part:\n                out.write(json.dumps(r, ensure_ascii=False) + \"\\n\")\n    print(f\"kept {len(records)}, dropped {dropped}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"show_template.py\"\nimport json\nfrom transformers import AutoTokenizer\n\ntok = AutoTokenizer.from_pretrained(\"Qwen/Qwen3-0.6B\")\nrecord = json.loads(open(\"train.jsonl\").readline())\n\ntext = tok.apply_chat_template(record[\"messages\"], tokenize=False)\nprint(text)\n\nprompt_only = tok.apply_chat_template(\n    record[\"messages\"][:-1],\n    tokenize=False,\n    add_generation_prompt=True,\n    enable_thinking=False,\n)\nprint(prompt_only[-200:])\n```\n\n```python title=\"inspect_masking.py\"\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom transformers import AutoTokenizer\nfrom trl import SFTConfig, SFTTrainer\n\nMODEL = \"Qwen/Qwen3-0.6B\"\ntok = AutoTokenizer.from_pretrained(MODEL)\ntrain = load_dataset(\"json\", data_files=\"train.jsonl\", split=\"train\")\n\nargs = SFTConfig(\n    output_dir=\"tmp\",\n    max_length=1024,\n    assistant_only_loss=True,\n    report_to=\"none\",\n)\ntrainer = SFTTrainer(\n    model=MODEL,\n    args=args,\n    train_dataset=train,\n    peft_config=LoraConfig(r=16, target_modules=\"all-linear\", task_type=\"CAUSAL_LM\"),\n)\n\nbatch = trainer.data_collator([trainer.train_dataset[0]])\nids, labels = batch[\"input_ids\"][0], batch[\"labels\"][0]\nprint(\"Tokens that carry loss:\")\nprint(tok.decode(ids[labels != -100]))\nprint(f\"{int((labels != -100).sum())} of {len(labels)} tokens carry loss\")\n```\n\n```python title=\"data_card.py\"\nimport json\nfrom collections import Counter\n\nfor name in (\"train.jsonl\", \"val.jsonl\"):\n    targets = [json.loads(json.loads(line)[\"messages\"][-1][\"content\"]) for line in open(name)]\n    print(f\"{name}: {len(targets)} examples\")\n    print(\"  categories:\", dict(Counter(t[\"category\"] for t in targets)))\n    print(\"  priorities:\", dict(Counter(t[\"priority\"] for t in targets)))\n```"
       }
     },
     {
@@ -124,7 +249,11 @@
         "Read loss curves and pick learning rate, rank and epochs"
       ],
       "estimatedMinutes": 330,
-      "lessons": ["your-first-lora-run-with-trl", "qlora-on-a-single-gpu", "hyperparameters-that-matter"],
+      "lessons": [
+        "your-first-lora-run-with-trl",
+        "qlora-on-a-single-gpu",
+        "hyperparameters-that-matter"
+      ],
       "milestone": {
         "title": "M3 · First triage adapter",
         "goal": "Train an adapter that produces schema-valid triage JSON.",
@@ -134,7 +263,16 @@
           "The adapter produces valid JSON on 10 spot-checked test emails",
           "The run is reproducible from the script with a fixed seed"
         ],
-        "estimatedMinutes": 180
+        "estimatedMinutes": 180,
+        "tasks": [
+          "Configure LoRA (r 16, alpha 32, all linear layers) and SFTConfig with assistant-only loss, evaluation every 50 steps and seed 42.",
+          "Train the adapter and save it to runs/triage-lora/final.",
+          "Export the loss curve with loss_csv.py and check eval_loss never rises twice in a row.",
+          "Spot-check 10 test emails with predict.py. Optional: train the 4B model with train_qlora.py if you have a bigger GPU."
+        ],
+        "starterCode": "Start from this outline of `train_sft.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"train_sft.py\"\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom trl import SFTConfig, SFTTrainer\nMODEL = \"Qwen/Qwen3-0.6B\"\ndata = load_dataset(\"json\", data_files={\"train\": \"train.jsonl\", \"val\": \"val.jsonl\"})\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`train_sft.py` first prints trainable parameters well under 5% of the total, then training loss every 10 steps and `eval_loss` every 50, falling quickly at first. `loss_csv.py` writes loss.csv and prints the first and best eval_loss and the longest run of rises (0 or 1 is healthy). `predict.py` prints the adapter's answer, a single JSON object, followed by the base model's answer to the same email, which often isn't valid JSON.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"train_sft.py\"\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom trl import SFTConfig, SFTTrainer\n\nMODEL = \"Qwen/Qwen3-0.6B\"\n\ndata = load_dataset(\"json\", data_files={\"train\": \"train.jsonl\", \"val\": \"val.jsonl\"})\n\npeft_config = LoraConfig(\n    r=16,\n    lora_alpha=32,\n    lora_dropout=0.05,\n    target_modules=\"all-linear\",\n    task_type=\"CAUSAL_LM\",\n)\n\nargs = SFTConfig(\n    output_dir=\"runs/triage-lora\",\n    num_train_epochs=3,\n    per_device_train_batch_size=4,\n    gradient_accumulation_steps=4,\n    learning_rate=2e-4,\n    lr_scheduler_type=\"cosine\",\n    warmup_steps=0.03,\n    max_length=1024,\n    assistant_only_loss=True,\n    bf16=True,\n    logging_steps=10,\n    eval_strategy=\"steps\",\n    eval_steps=50,\n    save_strategy=\"steps\",\n    save_steps=50,\n    save_total_limit=2,\n    load_best_model_at_end=True,\n    metric_for_best_model=\"eval_loss\",\n    seed=42,\n    report_to=\"none\",\n    model_init_kwargs={\"dtype\": \"bfloat16\"},\n)\n\ntrainer = SFTTrainer(\n    model=MODEL,\n    args=args,\n    train_dataset=data[\"train\"],\n    eval_dataset=data[\"val\"],\n    peft_config=peft_config,\n)\ntrainer.model.print_trainable_parameters()\ntrainer.train()\ntrainer.save_model(\"runs/triage-lora/final\")\n```\n\n```python title=\"predict.py\"\nimport json, torch\nfrom peft import PeftModel\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nBASE, ADAPTER = \"Qwen/Qwen3-0.6B\", \"runs/triage-lora/final\"\ntok = AutoTokenizer.from_pretrained(BASE)\nmodel = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16, device_map=\"auto\")\nmodel = PeftModel.from_pretrained(model, ADAPTER).eval()\n\ndef triage(system: str, email: str) -> str:\n    messages = [{\"role\": \"system\", \"content\": system}, {\"role\": \"user\", \"content\": email}]\n    inputs = tok.apply_chat_template(\n        messages, add_generation_prompt=True, enable_thinking=False,\n        return_tensors=\"pt\", return_dict=True,\n    ).to(model.device)\n    out = model.generate(**inputs, max_new_tokens=300, do_sample=False)\n    return tok.decode(out[0, inputs[\"input_ids\"].shape[1]:], skip_special_tokens=True)\n\nfirst = json.loads(open(\"val.jsonl\").readline())[\"messages\"]\nprint(triage(first[0][\"content\"], first[1][\"content\"]))\nwith model.disable_adapter():\n    print(triage(first[0][\"content\"], first[1][\"content\"]))\n```\n\n```python title=\"train_qlora.py\"\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom transformers import BitsAndBytesConfig\nfrom trl import SFTConfig, SFTTrainer\n\nMODEL = \"Qwen/Qwen3-4B-Instruct-2507\"\ndata = load_dataset(\"json\", data_files={\"train\": \"train.jsonl\", \"val\": \"val.jsonl\"})\n\nbnb_config = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_quant_type=\"nf4\",\n    bnb_4bit_use_double_quant=True,\n    bnb_4bit_compute_dtype=torch.bfloat16,   # torch.float16 on a T4\n)\n\npeft_config = LoraConfig(\n    r=16, lora_alpha=32, lora_dropout=0.05,\n    target_modules=\"all-linear\", task_type=\"CAUSAL_LM\",\n)\n\nargs = SFTConfig(\n    output_dir=\"runs/triage-qlora-4b\",\n    num_train_epochs=2,\n    per_device_train_batch_size=2,\n    gradient_accumulation_steps=8,\n    learning_rate=2e-4,\n    lr_scheduler_type=\"cosine\",\n    warmup_steps=0.03,\n    max_length=1024,\n    assistant_only_loss=True,\n    bf16=True,                                # fp16=True on a T4\n    logging_steps=10,\n    eval_strategy=\"steps\",\n    eval_steps=50,\n    save_strategy=\"steps\",\n    save_steps=50,\n    save_total_limit=2,\n    seed=42,\n    report_to=\"none\",\n    model_init_kwargs={\"dtype\": torch.bfloat16},\n)\n\ntrainer = SFTTrainer(\n    model=MODEL,\n    args=args,\n    train_dataset=data[\"train\"],\n    eval_dataset=data[\"val\"],\n    peft_config=peft_config,\n    quantization_config=bnb_config,\n)\ntrainer.model.print_trainable_parameters()\ntrainer.train()\ntrainer.save_model(\"runs/triage-qlora-4b/final\")\nprint(f\"peak GPU memory: {torch.cuda.max_memory_allocated() / 1e9:.1f} GB\")\n```\n\n```python title=\"loss_csv.py\"\nimport csv, glob, json, os, sys\n\nrun = sys.argv[1] if len(sys.argv) > 1 else \"runs/triage-lora\"\nstate = max(glob.glob(f\"{run}/checkpoint-*/trainer_state.json\"), key=os.path.getmtime)\nhist = json.load(open(state))[\"log_history\"]\nwith open(\"loss.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow([\"step\", \"train_loss\", \"eval_loss\"])\n    for h in hist:\n        if \"loss\" in h or \"eval_loss\" in h:\n            w.writerow([h[\"step\"], h.get(\"loss\", \"\"), h.get(\"eval_loss\", \"\")])\n\nevals = [h[\"eval_loss\"] for h in hist if \"eval_loss\" in h]\nstreak = worst = 0\nfor a, b in zip(evals, evals[1:]):\n    streak = streak + 1 if b > a else 0\n    worst = max(worst, streak)\nprint(f\"wrote loss.csv; eval_loss {evals[0]:.3f} -> best {min(evals):.3f}; \"\n      f\"longest run of rises: {worst} evaluation(s)\")\n```"
       }
     },
     {
@@ -147,7 +285,10 @@
         "Spot overfitting and memorisation in outputs"
       ],
       "estimatedMinutes": 240,
-      "lessons": ["building-a-task-eval", "catching-regressions-and-overfitting"],
+      "lessons": [
+        "building-a-task-eval",
+        "catching-regressions-and-overfitting"
+      ],
       "milestone": {
         "title": "M4 · Evaluation report",
         "goal": "Compare the prompted base model and the adapter on the test set and two general benchmarks.",
@@ -157,7 +298,16 @@
           "Benchmark scores for base and adapter are reported on the same settings",
           "Every failure category in the report has at least one concrete example"
         ],
-        "estimatedMinutes": 150
+        "estimatedMinutes": 150,
+        "tasks": [
+          "Complete eval.py so it scores any base model and adapter on test.jsonl and saves every output.",
+          "Run it for the base model and the adapter: python eval.py --out preds_base.jsonl and python eval.py --adapter runs/triage-lora/final --out preds_lora.jsonl.",
+          "Run benchmarks.sh for arc_easy and hellaswag on both, with the same settings.",
+          "Run memorisation_scan.py, then write a one-page report with the results table, three good and three bad outputs and one example per failure type."
+        ],
+        "starterCode": "Start from this outline of `eval.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"eval.py\"\nimport argparse, json, torch\nfrom peft import PeftModel\nfrom sklearn.metrics import classification_report\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom build_dataset import SYSTEM, valid\np = argparse.ArgumentParser()\n# TODO: complete this part as shown in the lesson\nargs = p.parse_args()\ntok = AutoTokenizer.from_pretrained(args.base)\ntok.padding_side = \"left\"                      # required for batched generation\nmodel = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.bfloat16, device_map=\"auto\")\n# TODO: complete this part as shown in the lesson\noutputs = []\n# TODO: complete this part as shown in the lesson\n\ndef parse(text):\n    # TODO: implement parse as in the lesson\n    raise NotImplementedError(\"TODO\")\n\n# TODO: complete this part as shown in the lesson\nn = len(tests)\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`eval.py` prints `JSON valid:`, `Category accuracy:` and `Priority accuracy:` as percentages, then a per-category precision and recall table. The adapter should be close to 100% valid JSON and well above the base model's accuracy. The two benchmark runs write results under results/base and results/lora; the adapter should be within about 2 points on each. `memorisation_scan.py` ends with `N replies are near copies of a training reply`, ideally 0 or close to it.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"eval.py\"\nimport argparse, json, torch\nfrom peft import PeftModel\nfrom sklearn.metrics import classification_report\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom build_dataset import SYSTEM, valid\n\np = argparse.ArgumentParser()\np.add_argument(\"--base\", default=\"Qwen/Qwen3-0.6B\")\np.add_argument(\"--adapter\", default=None)\np.add_argument(\"--out\", default=\"preds.jsonl\")\nargs = p.parse_args()\n\ntok = AutoTokenizer.from_pretrained(args.base)\ntok.padding_side = \"left\"                      # required for batched generation\nmodel = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.bfloat16, device_map=\"auto\")\nif args.adapter:\n    model = PeftModel.from_pretrained(model, args.adapter)\nmodel.eval()\n\ntests = [json.loads(line) for line in open(\"test.jsonl\")]\nprompts = [\n    tok.apply_chat_template(\n        [{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": t[\"email\"]}],\n        tokenize=False, add_generation_prompt=True, enable_thinking=False,\n    )\n    for t in tests\n]\n\noutputs = []\nfor i in range(0, len(prompts), 8):\n    batch = tok(prompts[i:i + 8], return_tensors=\"pt\", padding=True,\n                add_special_tokens=False).to(model.device)\n    with torch.no_grad():\n        gen = model.generate(**batch, max_new_tokens=300, do_sample=False)\n    outputs += tok.batch_decode(gen[:, batch[\"input_ids\"].shape[1]:], skip_special_tokens=True)\n\ndef parse(text):\n    try:\n        obj = json.loads(text.strip())\n        return obj if isinstance(obj, dict) and valid(obj) else None\n    except json.JSONDecodeError:\n        return None\n\nparsed = [parse(o) for o in outputs]\ngold_c = [t[\"category\"] for t in tests]\ngold_p = [t[\"priority\"] for t in tests]\npred_c = [x[\"category\"] if x else \"INVALID\" for x in parsed]\npred_p = [x[\"priority\"] if x else \"INVALID\" for x in parsed]\n\nn = len(tests)\nprint(f\"JSON valid:        {sum(x is not None for x in parsed) / n:.1%}\")\nprint(f\"Category accuracy: {sum(a == b for a, b in zip(gold_c, pred_c)) / n:.1%}\")\nprint(f\"Priority accuracy: {sum(a == b for a, b in zip(gold_p, pred_p)) / n:.1%}\")\nprint(classification_report(gold_c, pred_c, zero_division=0))\n\nwith open(args.out, \"w\") as f:\n    for t, o in zip(tests, outputs):\n        f.write(json.dumps({\"email\": t[\"email\"], \"gold\": [t[\"category\"], t[\"priority\"]],\n                            \"output\": o}, ensure_ascii=False) + \"\\n\")\n```\n\n```python title=\"memorisation_scan.py\"\nimport json\nfrom difflib import SequenceMatcher\n\ntrain_replies = []\nfor line in open(\"train.jsonl\"):\n    answer = json.loads(line)[\"messages\"][-1][\"content\"]\n    train_replies.append(json.loads(answer)[\"reply\"])\n\nflagged = 0\nfor line in open(\"preds_lora.jsonl\"):\n    pred = json.loads(line)\n    try:\n        reply = json.loads(pred[\"output\"])[\"reply\"]\n    except (json.JSONDecodeError, KeyError, TypeError):\n        continue\n    best = max(train_replies, key=lambda r: SequenceMatcher(None, reply, r).quick_ratio())\n    score = SequenceMatcher(None, reply, best).ratio()\n    if score > 0.85:\n        flagged += 1\n        print(f\"{score:.2f}  {reply[:90]!r}\")\nprint(f\"{flagged} replies are near copies of a training reply\")\n```\n\n```bash title=\"benchmarks.sh\"\nlm_eval --model hf \\\n    --model_args pretrained=Qwen/Qwen3-0.6B,dtype=bfloat16 \\\n    --tasks arc_easy,hellaswag --device cuda:0 --batch_size 16 \\\n    --output_path results/base\n\nlm_eval --model hf \\\n    --model_args pretrained=Qwen/Qwen3-0.6B,dtype=bfloat16,peft=runs/triage-lora/final \\\n    --tasks arc_easy,hellaswag --device cuda:0 --batch_size 16 \\\n    --output_path results/lora\n```"
       }
     },
     {
@@ -170,7 +320,10 @@
         "Interpret DPO reward metrics and detect a run going wrong"
       ],
       "estimatedMinutes": 270,
-      "lessons": ["building-preference-pairs", "training-and-reading-dpo"],
+      "lessons": [
+        "building-preference-pairs",
+        "training-and-reading-dpo"
+      ],
       "milestone": {
         "title": "M5 · Preference-tuned replies",
         "goal": "Make draft replies clearer and safer without hurting classification.",
@@ -180,7 +333,16 @@
           "The win-rate comparison uses at least 50 test emails with randomised order",
           "rewards/accuracies in the final logs is above 0.7"
         ],
-        "estimatedMinutes": 180
+        "estimatedMinutes": 180,
+        "tasks": [
+          "Complete score() in make_pairs.py so it rewards correct labels and penalises invented numbers, promises and rambling, then build at least 300 pairs.",
+          "Split off a validation set with split_prefs.py and train with train_dpo.py.",
+          "Merge both adapters with merge.py and re-run eval.py --base models/triage-qwen3-0.6b to check accuracy stayed within 1 point.",
+          "Run blind_compare.py on 50 test emails, judge every pair without looking at the key, then score it."
+        ],
+        "starterCode": "Start from this outline of `make_pairs.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"make_pairs.py\"\nimport json, re, torch\nfrom peft import PeftModel\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom build_dataset import SYSTEM, valid\nBASE, ADAPTER, K = \"Qwen/Qwen3-0.6B\", \"runs/triage-lora/final\", 4\ntok = AutoTokenizer.from_pretrained(BASE)\nmodel = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16, device_map=\"auto\")\nmodel = PeftModel.from_pretrained(model, ADAPTER).eval()\nPROMISES = re.compile(r\"\\b(refund(s|ed)?|guarantee[ds]?|compensat\\w*|by tomorrow)\\b\", re.I)\n\ndef score(text: str, email: str, gold: dict) -> float:\n    # TODO: implement score as in the lesson\n    raise NotImplementedError(\"TODO\")\n\npairs = []\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`make_pairs.py` prints `wrote N pairs` (aim for 300 or more; if fewer, raise K or draft more tickets). `split_prefs.py` prints the training and validation pair counts. During `train_dpo.py`, `rewards/accuracies` climbs and should end above 0.7, and `rewards/margins` grows. `blind_compare.py --score` prints `DPO reply preferred in X of 50 comparisons`; the target is at least 60%.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"make_pairs.py\"\nimport json, re, torch\nfrom peft import PeftModel\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom build_dataset import SYSTEM, valid\n\nBASE, ADAPTER, K = \"Qwen/Qwen3-0.6B\", \"runs/triage-lora/final\", 4\ntok = AutoTokenizer.from_pretrained(BASE)\nmodel = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16, device_map=\"auto\")\nmodel = PeftModel.from_pretrained(model, ADAPTER).eval()\n\nPROMISES = re.compile(r\"\\b(refund(s|ed)?|guarantee[ds]?|compensat\\w*|by tomorrow)\\b\", re.I)\n\ndef score(text: str, email: str, gold: dict) -> float:\n    try:\n        obj = json.loads(text)\n    except json.JSONDecodeError:\n        return -10.0\n    if not isinstance(obj, dict) or not valid(obj):\n        return -5.0\n    s = 2.0 * (obj[\"category\"] == gold[\"category\"]) + 2.0 * (obj[\"priority\"] == gold[\"priority\"])\n    invented = set(re.findall(r\"\\d{3,}\", obj[\"reply\"])) - set(re.findall(r\"\\d{3,}\", email))\n    s -= 3.0 * len(invented)                            # numbers not in the email\n    s -= 2.0 * bool(PROMISES.search(obj[\"reply\"]))      # promises the team cannot keep\n    s -= 0.5 * (len(obj[\"reply\"]) > 700)                # rambling\n    return s\n\npairs = []\nfor line in open(\"train.jsonl\"):\n    msgs = json.loads(line)[\"messages\"]\n    email, gold = msgs[1][\"content\"], json.loads(msgs[2][\"content\"])\n    prompt = msgs[:2]\n    inputs = tok.apply_chat_template(prompt, add_generation_prompt=True, enable_thinking=False,\n                                     return_tensors=\"pt\", return_dict=True).to(model.device)\n    with torch.no_grad():\n        out = model.generate(**inputs, do_sample=True, temperature=0.9, top_p=0.95,\n                             max_new_tokens=300, num_return_sequences=K)\n    cands = tok.batch_decode(out[:, inputs[\"input_ids\"].shape[1]:], skip_special_tokens=True)\n    ranked = sorted(((score(c, email, gold), c) for c in cands), reverse=True)\n    (best_s, best), (worst_s, worst) = ranked[0], ranked[-1]\n    if best_s - worst_s >= 2.0 and best_s > 0:       # keep clear, useful differences only\n        pairs.append({\"prompt\": prompt,\n                      \"chosen\": [{\"role\": \"assistant\", \"content\": best}],\n                      \"rejected\": [{\"role\": \"assistant\", \"content\": worst}]})\n\nwith open(\"prefs.jsonl\", \"w\", encoding=\"utf-8\") as f:\n    for p in pairs:\n        f.write(json.dumps(p, ensure_ascii=False) + \"\\n\")\nprint(f\"wrote {len(pairs)} pairs\")\n```\n\n```python title=\"train_dpo.py\"\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig, PeftModel\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom trl import DPOConfig, DPOTrainer\n\nBASE, SFT_ADAPTER = \"Qwen/Qwen3-0.6B\", \"runs/triage-lora/final\"\n\ntok = AutoTokenizer.from_pretrained(BASE)\nmodel = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16)\nmodel = PeftModel.from_pretrained(model, SFT_ADAPTER).merge_and_unload()\n\nprefs = load_dataset(\"json\", data_files={\"train\": \"prefs.jsonl\", \"val\": \"prefs_val.jsonl\"})\n\nargs = DPOConfig(\n    output_dir=\"runs/triage-dpo\",\n    beta=0.1,\n    learning_rate=5e-6,\n    num_train_epochs=1,\n    per_device_train_batch_size=4,\n    gradient_accumulation_steps=4,\n    lr_scheduler_type=\"cosine\",\n    warmup_steps=0.1,\n    max_length=1024,\n    bf16=True,\n    logging_steps=10,\n    eval_strategy=\"steps\",\n    eval_steps=50,\n    seed=42,\n    report_to=\"none\",\n)\n\ntrainer = DPOTrainer(\n    model=model,\n    args=args,\n    train_dataset=prefs[\"train\"],\n    eval_dataset=prefs[\"val\"],\n    processing_class=tok,\n    peft_config=LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,\n                           target_modules=\"all-linear\", task_type=\"CAUSAL_LM\"),\n)\ntrainer.train()\ntrainer.save_model(\"runs/triage-dpo/final\")\n```\n\n```python title=\"merge.py\"\nimport torch\nfrom peft import PeftModel\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nBASE = \"Qwen/Qwen3-0.6B\"\nSFT, DPO = \"runs/triage-lora/final\", \"runs/triage-dpo/final\"\nOUT = \"models/triage-qwen3-0.6b\"\n\ntok = AutoTokenizer.from_pretrained(BASE)\nmodel = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16)\nmodel = PeftModel.from_pretrained(model, SFT).merge_and_unload()\nmodel = PeftModel.from_pretrained(model, DPO).merge_and_unload()\n\nmodel.save_pretrained(OUT)\ntok.save_pretrained(OUT)\nprint(\"saved\", OUT)\n```\n\n```python title=\"split_prefs.py\"\nimport random\n\nlines = open(\"prefs.jsonl\", encoding=\"utf-8\").readlines()\nrandom.seed(42)\nrandom.shuffle(lines)\nn_val = max(30, len(lines) // 10)\nopen(\"prefs_val.jsonl\", \"w\", encoding=\"utf-8\").writelines(lines[:n_val])\nopen(\"prefs.jsonl\", \"w\", encoding=\"utf-8\").writelines(lines[n_val:])\nprint(f\"{len(lines) - n_val} training pairs, {n_val} validation pairs\")\n```\n\n```python title=\"blind_compare.py\"\nimport json, random, sys, torch\nfrom peft import PeftModel\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom build_dataset import SYSTEM\n\nif sys.argv[1:] == [\"--score\"]:\n    rows, key = json.load(open(\"blind.json\")), json.load(open(\"blind_key.json\"))\n    done = [(r[\"choice\"], k) for r, k in zip(rows, key) if r[\"choice\"] in (\"A\", \"B\")]\n    wins = sum(c == k for c, k in done)\n    print(f\"DPO reply preferred in {wins} of {len(done)} comparisons ({wins / len(done):.0%})\")\n    sys.exit()\n\nBASE, SFT, DPO = \"Qwen/Qwen3-0.6B\", \"runs/triage-lora/final\", \"runs/triage-dpo/final\"\ntok = AutoTokenizer.from_pretrained(BASE)\nmodel = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16, device_map=\"auto\")\nmodel = PeftModel.from_pretrained(model, SFT).merge_and_unload()   # what DPO started from\nmodel = PeftModel.from_pretrained(model, DPO).eval()\n\ndef reply(email):\n    inputs = tok.apply_chat_template(\n        [{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": email}],\n        add_generation_prompt=True, enable_thinking=False,\n        return_tensors=\"pt\", return_dict=True).to(model.device)\n    out = model.generate(**inputs, max_new_tokens=300, do_sample=False)\n    text = tok.decode(out[0, inputs[\"input_ids\"].shape[1]:], skip_special_tokens=True)\n    try:\n        return json.loads(text)[\"reply\"]\n    except (json.JSONDecodeError, KeyError, TypeError):\n        return text\n\nrandom.seed(0)\nrows, key = [], []\nfor line in open(\"test.jsonl\").readlines()[:50]:\n    email = json.loads(line)[\"email\"]\n    dpo = reply(email)\n    with model.disable_adapter():\n        sft = reply(email)\n    flip = random.random() < 0.5\n    a, b = (dpo, sft) if flip else (sft, dpo)\n    rows.append({\"email\": email, \"A\": a, \"B\": b, \"choice\": \"\"})\n    key.append(\"A\" if flip else \"B\")\njson.dump(rows, open(\"blind.json\", \"w\"), indent=2, ensure_ascii=False)\njson.dump(key, open(\"blind_key.json\", \"w\"))\nprint(\"Wrote blind.json. Set choice to A or B for every row without opening blind_key.json,\")\nprint(\"then run: python blind_compare.py --score\")\n```"
       }
     },
     {
@@ -193,7 +355,10 @@
         "Serve base plus adapter with vLLM and test the endpoint"
       ],
       "estimatedMinutes": 240,
-      "lessons": ["merging-and-publishing-adapters", "serving-with-vllm"],
+      "lessons": [
+        "merging-and-publishing-adapters",
+        "serving-with-vllm"
+      ],
       "milestone": {
         "title": "M6 · Served triage API",
         "goal": "Run the final model as a service the support team can call.",
@@ -203,7 +368,16 @@
           "The README documents the GPU memory needed and the start command",
           "The adapter or merged model is pushed to the Hub with a model card"
         ],
-        "estimatedMinutes": 150
+        "estimatedMinutes": 150,
+        "tasks": [
+          "Install vLLM in its own environment and start the merged model with start_server.sh.",
+          "Complete client.py so triage() calls the server with thinking turned off and returns the parsed JSON.",
+          "Run smoke_test.py against a freshly started server until all five cases pass.",
+          "Write a README with the start command and GPU memory, then push the model with publish.py (it creates a private repo)."
+        ],
+        "starterCode": "Start from this outline of `client.py` and `smoke_test.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"client.py\"\nimport json\nfrom openai import OpenAI\nfrom build_dataset import SYSTEM\nclient = OpenAI(base_url=\"http://localhost:8000/v1\", api_key=\"not-needed\")\n\ndef triage(email: str, model: str = \"triage\") -> dict:\n    # TODO: implement triage as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nif __name__ == \"__main__\":\n    print(triage(\"Hi, my card was charged twice for the December invoice. Please help.\"))\n```\n\n```python title=\"smoke_test.py\"\nimport sys, time\nfrom build_dataset import valid\nfrom client import triage\n# TODO: complete this part as shown in the lesson\nfailures = 0\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`vllm serve` logs that the model loaded and the server listens on port 8000. `client.py` prints one JSON object for the double-charge email with category billing. `smoke_test.py` prints five lines starting with `PASS`, each with its time in ms and the JSON, and exits with code 0 (`echo $?` prints 0). `publish.py` prints the Hugging Face URL of your private repo.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"client.py\"\nimport json\nfrom openai import OpenAI\nfrom build_dataset import SYSTEM\n\nclient = OpenAI(base_url=\"http://localhost:8000/v1\", api_key=\"not-needed\")\n\ndef triage(email: str, model: str = \"triage\") -> dict:\n    resp = client.chat.completions.create(\n        model=model,\n        messages=[{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": email}],\n        temperature=0,\n        max_tokens=400,\n        extra_body={\"chat_template_kwargs\": {\"enable_thinking\": False}},\n    )\n    return json.loads(resp.choices[0].message.content)\n\nif __name__ == \"__main__\":\n    print(triage(\"Hi, my card was charged twice for the December invoice. Please help.\"))\n```\n\n```python title=\"smoke_test.py\"\nimport sys, time\nfrom build_dataset import valid\nfrom client import triage\n\nCASES = [\n    (\"I was charged twice this month for my subscription.\", \"billing\"),\n    (\"The app crashes every time I open the settings page on Android.\", \"technical\"),\n    (\"Someone logged into my account from another country. I did not do this!\", \"security\"),\n    (\"My parcel has said 'in transit' for nine days.\", \"shipping\"),\n    (\"How do I change the email address on my account?\", \"account\"),\n]\n\nfailures = 0\nfor email, expected in CASES:\n    start = time.perf_counter()\n    try:\n        out = triage(email)\n        ok = valid(out) and out[\"category\"] == expected\n    except Exception as exc:          # connection errors, invalid JSON\n        out, ok = repr(exc), False\n    ms = (time.perf_counter() - start) * 1000\n    failures += not ok\n    print(f\"{'PASS' if ok else 'FAIL'}  {ms:6.0f} ms  {expected:<9}  {out}\")\n\nsys.exit(1 if failures else 0)\n```\n\n```python title=\"publish.py\"\nfrom huggingface_hub import HfApi\n\napi = HfApi()\nrepo = \"your-username/triage-qwen3-0.6b\"\napi.create_repo(repo, private=True, exist_ok=True)\napi.upload_folder(folder_path=\"models/triage-qwen3-0.6b\", repo_id=repo)\napi.upload_folder(folder_path=\"runs/triage-lora/final\", repo_id=repo, path_in_repo=\"adapters/sft\")\napi.upload_folder(folder_path=\"runs/triage-dpo/final\", repo_id=repo, path_in_repo=\"adapters/dpo\")\nprint(f\"https://huggingface.co/{repo}\")\n```\n\n```bash title=\"start_server.sh\"\n#!/usr/bin/env bash\n# The 0.6B model with 4096 tokens of context fits in about 4 GB of GPU memory.\nvllm serve models/triage-qwen3-0.6b \\\n    --served-model-name triage \\\n    --max-model-len 4096 \\\n    --reasoning-parser qwen3\n```"
       }
     }
   ]

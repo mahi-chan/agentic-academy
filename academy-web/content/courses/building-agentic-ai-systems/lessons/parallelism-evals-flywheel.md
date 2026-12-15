@@ -6,6 +6,10 @@ objectives:
   - "Distinguish tracing from evaluation"
   - "Describe the data flywheel"
   - "See where parallelism helps"
+videos:
+  - youtubeId: "GL0XhAj5LPE"
+    title: "LLM Evals: Common Mistakes"
+    channel: "Hamel Husain"
 ---
 
 A multi-agent system has a lot of moving parts, and you cannot improve what you cannot see. Two practices make an agent trustworthy: tracing, which records what happened, and evaluation, which scores whether it was any good.

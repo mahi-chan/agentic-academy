@@ -62,6 +62,13 @@ quiz:
       - "The segment should be excluded"
     answer: 1
     explanation: "With 15 looks, one raw p near 0.05 is expected by chance. Treat it as a hypothesis, not a finding."
+videos:
+  - youtubeId: "K8LQSvtjcEo"
+    title: "False Discovery Rates, FDR, clearly explained"
+    channel: "StatQuest with Josh Starmer"
+  - youtubeId: "HDCOUXE3HMM"
+    title: "p-hacking: What it is and how to avoid it!"
+    channel: "StatQuest with Josh Starmer"
 ---
 
 After the main result, the questions start. Did it work on mobile? In Bangladesh? For

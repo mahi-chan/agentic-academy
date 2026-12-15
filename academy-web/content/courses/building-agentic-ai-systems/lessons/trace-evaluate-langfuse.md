@@ -6,6 +6,10 @@ objectives:
   - "Add tracing with one callback"
   - "Inspect a trace"
   - "Build a task-success eval set"
+videos:
+  - youtubeId: "h5hqelg0_wc"
+    title: "RAG Observability and Evaluations with Langfuse"
+    channel: "Langfuse"
 ---
 
 Langfuse gives you tracing and evaluation with very little code. Because LangGraph is built on LangChain, you can attach a single callback handler and every prompt, tool call, and agent step is recorded automatically.

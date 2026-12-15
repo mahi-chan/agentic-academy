@@ -59,6 +59,10 @@ quiz:
       - "Compute the loss"
     answer: 1
     explanation: "The RPN scores anchors as object or background and refines them into proposals. The second stage classifies each proposal and refines its box."
+videos:
+  - youtubeId: "TB-fdISzpHQ"
+    title: "Lecture 15: Object Detection"
+    channel: "Michigan Online"
 ---
 
 Classification answers "what is in this image". Detection answers "what is where": a

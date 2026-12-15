@@ -6,6 +6,10 @@ objectives:
   - "Write a tool schema"
   - "Pass tools to the model and read a tool call"
   - "Validate arguments before running them"
+videos:
+  - youtubeId: "cVEJaWgiudU"
+    title: "Anthropic function calling for structured LLM outputs"
+    channel: "LangChain"
 ---
 
 Let's give Repo Copilot a vocabulary of actions. Each action is described by a schema: a name, a plain-English description the model reads, and a JSON Schema for its inputs.
