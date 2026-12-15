@@ -53,6 +53,10 @@ quiz:
       - "As an ignore label excluded from the loss and the metric"
     answer: 2
     explanation: "Boundary pixels are ambiguous. Mapping them to an ignore index (for example 255) stops the model being penalised for reasonable answers there."
+videos:
+  - youtubeId: "nDPWywWRIRo"
+    title: "Lecture 11 | Detection and Segmentation"
+    channel: "Stanford University School of Engineering"
 ---
 
 Detection draws a box around each object. Segmentation goes further and labels

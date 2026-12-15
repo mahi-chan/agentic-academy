@@ -49,6 +49,10 @@ quiz:
       - "MASE is broken"
     answer: 1
     explanation: "Over eight folds the mean is worst. Its November win was luck in timing."
+videos:
+  - youtubeId: "1rZpbvSI26c"
+    title: "Cross-Validation for Time Series Forecasting | Python Tutorial"
+    channel: "Egor Howell"
 ---
 
 In module 1 the overall mean won the holdout, which made no sense. This lesson fixes the

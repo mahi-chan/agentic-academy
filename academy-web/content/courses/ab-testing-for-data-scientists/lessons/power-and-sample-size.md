@@ -63,6 +63,13 @@ quiz:
       - "The false positive rate rises"
     answer: 1
     explanation: "Power is specific to an effect size. For smaller true effects the same sample has much lower power."
+videos:
+  - youtubeId: "Rsc5znwR5FA"
+    title: "Statistical Power, Clearly Explained!!!"
+    channel: "StatQuest with Josh Starmer"
+  - youtubeId: "VX_M3tIyiYk"
+    title: "Power Analysis, Clearly Explained!!!"
+    channel: "StatQuest with Josh Starmer"
 ---
 
 The most common way an experiment fails is not a statistical error at the end. It is a

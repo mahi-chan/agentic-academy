@@ -62,6 +62,13 @@ quiz:
       - "Whether max_tokens is high enough"
     answer: 0
     explanation: "A reranker can only reorder what it is given. If the right chunk is not in the candidate list, increase the candidate count or fix first-stage retrieval."
+videos:
+  - youtubeId: "aVgZE746OXw"
+    title: "How Retrieval and Reranking works in RAG | Bi Encoder vs Cross Encoder"
+    channel: "Techventures"
+  - youtubeId: "tA85v3aGBIU"
+    title: "RAG Reranking Explained: Bi-Encoder vs Cross-Encoder (with benchmarking code)"
+    channel: "Abid Saudagar"
 ---
 
 Hybrid search finds a good set of candidates, but its order is rough: RRF only knows

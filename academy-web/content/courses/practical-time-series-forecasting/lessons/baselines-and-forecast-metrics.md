@@ -45,6 +45,10 @@ quiz:
       - "It beat the baseline on 80% of days"
     answer: 1
     explanation: "Below 1 means it beat the benchmark's typical one-step error on the training data."
+videos:
+  - youtubeId: "uMeaVdqKn-I"
+    title: "Intro To Times Series by Jorn Mossel - PyData NYC"
+    channel: "PyData"
 ---
 
 A forecast is only impressive if it beats something simple. Before any model, you need a

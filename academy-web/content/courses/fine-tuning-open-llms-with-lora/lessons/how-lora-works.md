@@ -43,6 +43,13 @@ quiz:
       - "It is faster than the base model"
     answer: 0
     explanation: "Merging computes W + (alpha/r)·BA once, so the merged model has the same shape and cost as the original."
+videos:
+  - youtubeId: "t509sv5MT0w"
+    title: "LoRA explained (and a bit about precision and quantization)"
+    channel: "DeepFindr"
+  - youtubeId: "PXWYUTMt-AU"
+    title: "LoRA: Low-Rank Adaptation of Large Language Models - Explained visually + PyTorch code from scratch"
+    channel: "Umar Jamil"
 ---
 
 Full fine-tuning updates every weight of a model. For a 4-billion parameter model in

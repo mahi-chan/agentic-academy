@@ -6,6 +6,10 @@ objectives:
   - "Expose the agent over HTTP"
   - "Scope each request to a tenant"
   - "Ship the finished capstone"
+videos:
+  - youtubeId: "0sOvCWFmrtA"
+    title: "Python API Development - Comprehensive Course for Beginners"
+    channel: "freeCodeCamp.org"
 ---
 
 Final milestone. We put a small FastAPI layer in front of the graph so Repo Copilot can be called over HTTP by anyone you authorise.

@@ -46,6 +46,13 @@ quiz:
       - "No model is needed"
     answer: 1
     explanation: "A negative spike at the seasonal lag after seasonal differencing is the classic signature of a seasonal MA(1) component."
+videos:
+  - youtubeId: "oY-j2Wof51c"
+    title: "Time Series Talk : Stationarity"
+    channel: "ritvikmath"
+  - youtubeId: "DeORzP0go5I"
+    title: "Time Series Talk : Autocorrelation and Partial Autocorrelation"
+    channel: "ritvikmath"
 ---
 
 Classical models such as ARIMA assume the series is **stationary**: its mean, variance

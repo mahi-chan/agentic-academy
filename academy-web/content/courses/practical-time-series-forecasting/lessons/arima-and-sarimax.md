@@ -53,6 +53,10 @@ quiz:
       - "The model is overfitted"
     answer: 1
     explanation: "Ljung-Box tests whether residual autocorrelations are jointly zero. A large p-value means no evidence against that."
+videos:
+  - youtubeId: "3UmyHed0iYE"
+    title: "Time Series Talk : ARIMA Model"
+    channel: "ritvikmath"
 ---
 
 ARIMA models describe a series through its own past values (autoregressive terms), past

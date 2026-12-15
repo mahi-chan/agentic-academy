@@ -63,6 +63,10 @@ quiz:
       - "Sessions during the experiment"
     answer: 2
     explanation: "A covariate measured during the experiment can be affected by the treatment, and adjusting for it can remove or distort the real effect."
+videos:
+  - youtubeId: "KlPYmPwVpyU"
+    title: "What Exactly is CUPED?"
+    channel: "Eppo by Datadog"
 ---
 
 Traffic is expensive. If you can make each user's data less noisy, you can detect

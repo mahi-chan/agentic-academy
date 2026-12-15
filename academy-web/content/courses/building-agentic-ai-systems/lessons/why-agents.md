@@ -6,6 +6,13 @@ objectives:
   - "Explain what LLMs are genuinely good and bad at"
   - "Describe an agent as a goal, tools and a loop"
   - "Know when NOT to reach for an agent"
+videos:
+  - youtubeId: "F8NKVhkZZWI"
+    title: "What are AI Agents?"
+    channel: "IBM Technology"
+  - youtubeId: "D7_ipDqhtwk"
+    title: "How We Build Effective Agents: Barry Zhang, Anthropic"
+    channel: "AI Engineer"
 ---
 
 Before you build an agent, you need a clear-eyed picture of what a large language model actually is — and what it is not. Getting this right saves you from the two most common failures: trusting the model where you shouldn't, and bolting on machinery you don't need.

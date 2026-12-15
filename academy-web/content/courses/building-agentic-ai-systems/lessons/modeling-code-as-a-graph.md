@@ -6,6 +6,10 @@ objectives:
   - "Contrast semantic retrieval with graph queries"
   - "Describe a symbol and call graph"
   - "Know when structure beats similarity"
+videos:
+  - youtubeId: "yI0f-tK7BDw"
+    title: "GraphRAG: Beyond Search"
+    channel: "Microsoft Research"
 ---
 
 Retrieval finds code that looks similar to a query. That is powerful, but it cannot answer a question like "what breaks if I change this function?" — that is a question about relationships, not similarity. For structure, you need a graph.

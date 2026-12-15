@@ -46,6 +46,10 @@ quiz:
       - "The model refuses some requests"
     answer: 1
     explanation: "Consistent behaviour and format are what fine-tuning teaches well, especially when prompting is close but not reliable enough."
+videos:
+  - youtubeId: "zjkBMFhNj_g"
+    title: "[1hr Talk] Intro to Large Language Models"
+    channel: "Andrej Karpathy"
 ---
 
 Fine-tuning is the most expensive of the three ways to change what a language model

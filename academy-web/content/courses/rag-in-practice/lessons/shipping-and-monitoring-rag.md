@@ -57,6 +57,10 @@ exercises:
       latency and tokens kept for 30 days without personal data; weekly
       review of 'not found' rate, thumbs-down rate and cost per answer; a
       fallback message pointing to the right team.
+videos:
+  - youtubeId: "h5hqelg0_wc"
+    title: "RAG Observability and Evaluations with Langfuse"
+    channel: "Langfuse"
 ---
 
 A notebook that answers eight questions is not a product. Shipping RAG means the index

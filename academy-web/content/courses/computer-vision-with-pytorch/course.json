@@ -8,7 +8,13 @@
   "publishedOn": "2026-12-14",
   "estimatedHours": 34,
   "primaryTopic": "Computer vision",
-  "topics": ["Convolutional neural networks", "Transfer learning", "Object detection", "Image segmentation", "Model deployment"],
+  "topics": [
+    "Convolutional neural networks",
+    "Transfer learning",
+    "Object detection",
+    "Image segmentation",
+    "Model deployment"
+  ],
   "skills": [
     "Loading and augmenting image data with torchvision transforms v2",
     "Training and fine-tuning image classifiers",
@@ -18,13 +24,38 @@
     "Exporting to ONNX and serving with ONNX Runtime"
   ],
   "technologies": [
-    {"title": "Python", "category": "language", "url": "https://www.python.org"},
-    {"title": "PyTorch", "category": "framework", "url": "https://pytorch.org"},
-    {"title": "torchvision", "category": "library", "url": "https://docs.pytorch.org/vision/stable/index.html"},
-    {"title": "TorchMetrics", "category": "library", "url": "https://lightning.ai/docs/torchmetrics/stable/"},
-    {"title": "ONNX Runtime", "category": "framework", "url": "https://onnxruntime.ai"}
+    {
+      "title": "Python",
+      "category": "language",
+      "url": "https://www.python.org"
+    },
+    {
+      "title": "PyTorch",
+      "category": "framework",
+      "url": "https://pytorch.org"
+    },
+    {
+      "title": "torchvision",
+      "category": "library",
+      "url": "https://docs.pytorch.org/vision/stable/index.html"
+    },
+    {
+      "title": "TorchMetrics",
+      "category": "library",
+      "url": "https://lightning.ai/docs/torchmetrics/stable/"
+    },
+    {
+      "title": "ONNX Runtime",
+      "category": "framework",
+      "url": "https://onnxruntime.ai"
+    }
   ],
-  "authors": [{"name": "Agentic Academy", "role": "Instructor"}],
+  "authors": [
+    {
+      "name": "Agentic Academy",
+      "role": "Instructor"
+    }
+  ],
   "learningObjectives": [
     "Represent images as tensors and build correct data pipelines with torchvision transforms v2",
     "Explain how convolutions, pooling and residual connections let a network learn visual features",
@@ -41,13 +72,55 @@
   ],
   "description": "Computer vision is where deep learning first proved itself, and it is still one of the most useful skills in applied AI: quality inspection, medical imaging, retail, agriculture, document processing and research such as camouflaged object detection all rest on the same building blocks.\n\nThis course teaches those blocks with current PyTorch (2.15) and torchvision (0.29). You start from pixels and tensors, build and train a convolutional network, then move quickly to how practitioners actually work: fine-tuning pretrained models. From there you go beyond classification to object detection with Faster R-CNN and segmentation with modern encoder-decoder models, and finish by debugging, exporting to ONNX and serving.\n\nYour running project is a pet photo analyser built on the Oxford-IIIT Pet dataset: it recognises one of 37 breeds and separates the animal from the background. A detection module on the Penn-Fudan pedestrian dataset adds bounding boxes to your toolkit.",
   "resources": [
-    {"title": "torchvision: Transforming images, videos, boxes and more", "url": "https://docs.pytorch.org/vision/stable/transforms.html", "type": "documentation", "source": "PyTorch", "note": "The v2 transforms API used throughout the course."},
-    {"title": "TorchVision Object Detection Finetuning Tutorial", "url": "https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html", "type": "documentation", "source": "PyTorch", "note": "The official Penn-Fudan fine-tuning walkthrough; module 4 builds on it."},
-    {"title": "CS231n: Convolutional Neural Networks", "url": "https://cs231n.github.io/convolutional-networks/", "type": "course", "source": "Stanford", "note": "The clearest written explanation of how convolution layers work."},
-    {"title": "Deep Residual Learning for Image Recognition", "url": "https://arxiv.org/abs/1512.03385", "type": "paper", "source": "He et al., 2015", "note": "The ResNet paper; the backbone you fine-tune most often."},
-    {"title": "Faster R-CNN", "url": "https://arxiv.org/abs/1506.01497", "type": "paper", "source": "Ren et al., 2015", "note": "Region proposal networks, the core of the detector in module 4."},
-    {"title": "U-Net: Convolutional Networks for Biomedical Image Segmentation", "url": "https://arxiv.org/abs/1505.04597", "type": "paper", "source": "Ronneberger et al., 2015", "note": "The encoder-decoder idea behind most segmentation models."},
-    {"title": "torch.onnx documentation", "url": "https://docs.pytorch.org/docs/2.15/onnx.html", "type": "documentation", "source": "PyTorch", "note": "The exporter used in the last module."}
+    {
+      "title": "torchvision: Transforming images, videos, boxes and more",
+      "url": "https://docs.pytorch.org/vision/stable/transforms.html",
+      "type": "documentation",
+      "source": "PyTorch",
+      "note": "The v2 transforms API used throughout the course."
+    },
+    {
+      "title": "TorchVision Object Detection Finetuning Tutorial",
+      "url": "https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html",
+      "type": "documentation",
+      "source": "PyTorch",
+      "note": "The official Penn-Fudan fine-tuning walkthrough; module 4 builds on it."
+    },
+    {
+      "title": "CS231n: Convolutional Neural Networks",
+      "url": "https://cs231n.github.io/convolutional-networks/",
+      "type": "course",
+      "source": "Stanford",
+      "note": "The clearest written explanation of how convolution layers work."
+    },
+    {
+      "title": "Deep Residual Learning for Image Recognition",
+      "url": "https://arxiv.org/abs/1512.03385",
+      "type": "paper",
+      "source": "He et al., 2015",
+      "note": "The ResNet paper; the backbone you fine-tune most often."
+    },
+    {
+      "title": "Faster R-CNN",
+      "url": "https://arxiv.org/abs/1506.01497",
+      "type": "paper",
+      "source": "Ren et al., 2015",
+      "note": "Region proposal networks, the core of the detector in module 4."
+    },
+    {
+      "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "url": "https://arxiv.org/abs/1505.04597",
+      "type": "paper",
+      "source": "Ronneberger et al., 2015",
+      "note": "The encoder-decoder idea behind most segmentation models."
+    },
+    {
+      "title": "torch.onnx documentation",
+      "url": "https://docs.pytorch.org/docs/2.15/onnx.html",
+      "type": "documentation",
+      "source": "PyTorch",
+      "note": "The exporter used in the last module."
+    }
   ],
   "capstone": {
     "title": "Pet photo analyser",
@@ -63,6 +136,20 @@
     ],
     "finalDeliverable": "A repository with training scripts, saved checkpoints, ONNX files, an inference script or small HTTP service, and a README with metrics, latency measurements and the failure analysis."
   },
+  "project": {
+    "title": "PetLens: a pet photo analyser",
+    "summary": "You build one service, PetLens, across the whole course. It starts as a data pipeline for the Oxford-IIIT Pet photos, gains a breed classifier and a foreground segmenter, picks up a pedestrian detector on the way, and ends as a fast CPU service that names the breed and cuts the animal out of any photo.",
+    "whatYouBuild": [
+      "data.py: train, validation and test loaders for 37 cat and dog breeds, with a picture of one augmented batch",
+      "model.py and train.py: a small CNN trained from scratch as your baseline",
+      "finetune.py: a pretrained ResNet-50 fine-tuned past 85% test accuracy",
+      "pennfudan.py and train_det.py: a Faster R-CNN detector you can reuse for photos with several animals",
+      "seg_data.py and train_seg.py: a segmenter that separates the pet from the background",
+      "export.py, analyser.py and serve_cli.py: both models in ONNX behind one function, with a latency report"
+    ],
+    "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nuv init petlens && cd petlens\nuv add torch torchvision torchmetrics[detection] matplotlib onnx onnxruntime onnxscript pillow\n```\n\nA free Colab or Kaggle GPU is enough for every milestone; the last one runs on a CPU on purpose. The Oxford-IIIT Pet download (about 800 MB) happens the first time you run `data.py`. Every milestone below adds files to this same `petlens` folder, so commit after each one.",
+    "finalResult": "A PetLens repository that takes any pet photo and returns the top three breeds with probabilities and a PNG mask of the animal in well under 300 ms on a CPU, with the training scripts, checkpoints, ONNX files, a results table and a failure gallery that explains where it goes wrong. The capstone polishes it into a small service with a README."
+  },
   "modules": [
     {
       "slug": "image-data",
@@ -74,17 +161,29 @@
         "Inspect batches visually before training"
       ],
       "estimatedMinutes": 210,
-      "lessons": ["images-as-tensors", "datasets-and-transforms-v2"],
+      "lessons": [
+        "images-as-tensors",
+        "datasets-and-transforms-v2"
+      ],
       "milestone": {
         "title": "M1 · Pet data pipeline",
         "goal": "Load Oxford-IIIT Pet with correct train, validation and test splits and transforms.",
-        "deliverable": "data.py exposing train, validation and test data loaders, plus a saved grid image of one augmented batch with labels.",
+        "deliverable": "data.py with train, validation and test loaders, batch_grid.png showing one augmented batch, and the throughput of one epoch.",
         "acceptanceCriteria": [
           "The validation split is carved from trainval with a fixed seed and never overlaps the test split",
           "The batch grid shows correctly oriented, de-normalised images with matching breed names",
           "Iterating one epoch of the train loader runs without errors and reports throughput in images per second"
         ],
-        "estimatedMinutes": 120
+        "estimatedMinutes": 120,
+        "tasks": [
+          "Fill in make_loaders(): two trainval datasets (one with training transforms, one with evaluation transforms) and the official test split.",
+          "Carve 15% of trainval into a validation split with a fixed seed, so it never overlaps the test split.",
+          "Run python data.py and open batch_grid.png: photos should be upright, in natural colours, and match the printed breed names.",
+          "Run throughput.py and write down images per second; if it is low, try a different num_workers."
+        ],
+        "starterCode": "Start from this outline of `data.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"data.py\"\nimport torch\nfrom torch.utils.data import DataLoader, Subset\nfrom torchvision import datasets\nfrom torchvision.transforms import v2\nMEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]\n# TODO: complete this part as shown in the lesson\n\ndef make_loaders(root=\"data\", batch_size=64, val_fraction=0.15, workers=4, seed=42):\n    # TODO: implement make_loaders as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nif __name__ == \"__main__\":\n    from torchvision.utils import save_image\n    train_loader, val_loader, test_loader, classes = make_loaders()\n    x, y = next(iter(train_loader))\n    print(x.shape, y[:8].tolist(), [classes[i] for i in y[:8]])\n    mean = torch.tensor(MEAN).view(1, 3, 1, 1)\n    std = torch.tensor(STD).view(1, 3, 1, 1)\n    save_image((x[:32] * std + mean).clamp(0, 1), \"batch_grid.png\", nrow=8)\n```",
+        "expectedOutput": "`python data.py` prints `torch.Size([64, 3, 224, 224])`, then eight label numbers and the matching breed names, and writes `batch_grid.png` with 32 pet photos in a grid of 8 columns. `python throughput.py` prints `3072 images in ... s = ... images per second` (48 full batches of 64 from the 3,128 training photos). If the photos look blue-tinted or washed out, the de-normalisation or the channel order is wrong.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"data.py\"\nimport torch\nfrom torch.utils.data import DataLoader, Subset\nfrom torchvision import datasets\nfrom torchvision.transforms import v2\n\nMEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]\n\ntrain_tf = v2.Compose([\n    v2.ToImage(),\n    v2.RandomResizedCrop(224, scale=(0.5, 1.0), antialias=True),\n    v2.RandomHorizontalFlip(),\n    v2.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),\n    v2.ToDtype(torch.float32, scale=True),\n    v2.Normalize(MEAN, STD),\n])\neval_tf = v2.Compose([\n    v2.ToImage(),\n    v2.Resize(256, antialias=True),\n    v2.CenterCrop(224),\n    v2.ToDtype(torch.float32, scale=True),\n    v2.Normalize(MEAN, STD),\n])\n\ndef make_loaders(root=\"data\", batch_size=64, val_fraction=0.15, workers=4, seed=42):\n    full_train = datasets.OxfordIIITPet(root, split=\"trainval\", transform=train_tf, download=True)\n    full_eval = datasets.OxfordIIITPet(root, split=\"trainval\", transform=eval_tf)\n    test_set = datasets.OxfordIIITPet(root, split=\"test\", transform=eval_tf, download=True)\n\n    g = torch.Generator().manual_seed(seed)\n    order = torch.randperm(len(full_train), generator=g).tolist()\n    n_val = int(len(order) * val_fraction)\n    train_set = Subset(full_train, order[n_val:])\n    val_set = Subset(full_eval, order[:n_val])\n\n    common = dict(batch_size=batch_size, num_workers=workers, pin_memory=True,\n                  persistent_workers=workers > 0)\n    return (DataLoader(train_set, shuffle=True, drop_last=True, **common),\n            DataLoader(val_set, shuffle=False, **common),\n            DataLoader(test_set, shuffle=False, **common),\n            full_train.classes)\n\nif __name__ == \"__main__\":\n    from torchvision.utils import save_image\n    train_loader, val_loader, test_loader, classes = make_loaders()\n    x, y = next(iter(train_loader))\n    print(x.shape, y[:8].tolist(), [classes[i] for i in y[:8]])\n    mean = torch.tensor(MEAN).view(1, 3, 1, 1)\n    std = torch.tensor(STD).view(1, 3, 1, 1)\n    save_image((x[:32] * std + mean).clamp(0, 1), \"batch_grid.png\", nrow=8)\n```\n\n```python title=\"throughput.py\"\nimport time\nfrom data import make_loaders\n\ntrain_loader, _, _, _ = make_loaders()\nt0, n = time.perf_counter(), 0\nfor x, y in train_loader:          # one full epoch, including decoding and augmentation\n    n += y.numel()\ndt = time.perf_counter() - t0\nprint(f\"{n} images in {dt:.1f} s = {n / dt:.0f} images per second\")\n```"
       }
     },
     {
@@ -97,17 +196,29 @@
         "Write a complete training and evaluation loop with mixed precision"
       ],
       "estimatedMinutes": 270,
-      "lessons": ["how-convolutional-networks-see", "training-a-classifier-from-scratch"],
+      "lessons": [
+        "how-convolutional-networks-see",
+        "training-a-classifier-from-scratch"
+      ],
       "milestone": {
         "title": "M2 · Baseline breed classifier",
         "goal": "Train a small CNN from random weights to set a baseline.",
-        "deliverable": "train_scratch.py, the best checkpoint and a plot of training and validation accuracy per epoch.",
+        "deliverable": "model.py, train.py, the best checkpoint scratch_best.pt, scratch_curve.png and a results table with the baseline test accuracy.",
         "acceptanceCriteria": [
           "Validation accuracy is reported per epoch and the best checkpoint is saved",
           "The baseline test accuracy is recorded in a results table",
           "The run is reproducible from the script with a fixed seed"
         ],
-        "estimatedMinutes": 150
+        "estimatedMinutes": 150,
+        "tasks": [
+          "Write SmallResNet in model.py: a stem, a few residual blocks that halve the size and double the channels, global average pooling and a linear head.",
+          "Fill in run_epoch() in train.py so it trains or evaluates and returns loss and accuracy.",
+          "Run python train.py | tee scratch_log.txt and plot it with plot_log.py.",
+          "Measure the test accuracy of scratch_best.pt with test_eval.py and start results.md with that row."
+        ],
+        "starterCode": "Start from this outline of `model.py` and `train.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"model.py\"\nimport torch.nn as nn\n\nclass Block(nn.Module):\n    def __init__(self, c_in, c_out, stride):\n        # TODO: implement __init__ as in the lesson\n        raise NotImplementedError(\"TODO\")\n\n    def forward(self, x):\n        # TODO: implement forward as in the lesson\n        raise NotImplementedError(\"TODO\")\n\nclass SmallResNet(nn.Module):\n    def __init__(self, num_classes=37, widths=(32, 64, 128, 256)):\n        # TODO: implement __init__ as in the lesson\n        raise NotImplementedError(\"TODO\")\n\n    def forward(self, x):\n        # TODO: implement forward as in the lesson\n        raise NotImplementedError(\"TODO\")\n```\n\n```python title=\"train.py\"\nimport torch, torch.nn.functional as F\nfrom data import make_loaders\nfrom model import SmallResNet\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n# TODO: complete this part as shown in the lesson\ntrain_loader, val_loader, _, classes = make_loaders(batch_size=64)\nmodel = SmallResNet(num_classes=len(classes)).to(device).to(memory_format=torch.channels_last)\nepochs = 30\nopt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=0.05)\nsched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=epochs * len(train_loader))\nuse_amp = device == \"cuda\"\n\ndef run_epoch(loader, train):\n    # TODO: implement run_epoch as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nbest = 0.0\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`train.py` prints 30 lines like `07 train 2.901/0.243  val 2.950/0.231`, one per epoch, then `best val acc` and its value, and saves `scratch_best.pt` whenever validation accuracy improves. Expect a modest number: 37 breeds from about 3,100 photos is hard without pretraining, and that gap is the point of the next module. `test_eval.py scratch_best.pt` prints the test accuracy on 3,669 images; put it in your results table.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"model.py\"\nimport torch.nn as nn\n\nclass Block(nn.Module):\n    def __init__(self, c_in, c_out, stride):\n        super().__init__()\n        self.body = nn.Sequential(\n            nn.Conv2d(c_in, c_out, 3, stride, 1, bias=False), nn.BatchNorm2d(c_out), nn.ReLU(inplace=True),\n            nn.Conv2d(c_out, c_out, 3, 1, 1, bias=False), nn.BatchNorm2d(c_out),\n        )\n        self.skip = nn.Identity() if stride == 1 and c_in == c_out else nn.Sequential(\n            nn.Conv2d(c_in, c_out, 1, stride, bias=False), nn.BatchNorm2d(c_out))\n        self.act = nn.ReLU(inplace=True)\n\n    def forward(self, x):\n        return self.act(self.body(x) + self.skip(x))\n\nclass SmallResNet(nn.Module):\n    def __init__(self, num_classes=37, widths=(32, 64, 128, 256)):\n        super().__init__()\n        self.stem = nn.Sequential(nn.Conv2d(3, widths[0], 3, 2, 1, bias=False),\n                                  nn.BatchNorm2d(widths[0]), nn.ReLU(inplace=True))\n        layers, c = [], widths[0]\n        for w in widths:\n            layers += [Block(c, w, stride=2), Block(w, w, stride=1)]\n            c = w\n        self.features = nn.Sequential(*layers)\n        self.head = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten(),\n                                  nn.Dropout(0.2), nn.Linear(c, num_classes))\n\n    def forward(self, x):\n        return self.head(self.features(self.stem(x)))\n```\n\n```python title=\"train.py\"\nimport torch, torch.nn.functional as F\nfrom data import make_loaders\nfrom model import SmallResNet\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\ntorch.manual_seed(0)\ntrain_loader, val_loader, _, classes = make_loaders(batch_size=64)\nmodel = SmallResNet(num_classes=len(classes)).to(device).to(memory_format=torch.channels_last)\n\nepochs = 30\nopt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=0.05)\nsched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=epochs * len(train_loader))\nuse_amp = device == \"cuda\"\n\ndef run_epoch(loader, train):\n    model.train(train)\n    total, correct, loss_sum = 0, 0, 0.0\n    with torch.set_grad_enabled(train):\n        for x, y in loader:\n            x = x.to(device, non_blocking=True).to(memory_format=torch.channels_last)\n            y = y.to(device, non_blocking=True)\n            with torch.autocast(device_type=\"cuda\", dtype=torch.bfloat16, enabled=use_amp):\n                logits = model(x)\n                loss = F.cross_entropy(logits, y, label_smoothing=0.1 if train else 0.0)\n            if train:\n                opt.zero_grad(set_to_none=True)\n                loss.backward()\n                opt.step()\n                sched.step()\n            loss_sum += loss.item() * y.numel()\n            correct += (logits.argmax(1) == y).sum().item()\n            total += y.numel()\n    return loss_sum / total, correct / total\n\nbest = 0.0\nfor epoch in range(epochs):\n    tr_loss, tr_acc = run_epoch(train_loader, train=True)\n    va_loss, va_acc = run_epoch(val_loader, train=False)\n    print(f\"{epoch:02d} train {tr_loss:.3f}/{tr_acc:.3f}  val {va_loss:.3f}/{va_acc:.3f}\")\n    if va_acc > best:\n        best = va_acc\n        torch.save({\"model\": model.state_dict(), \"epoch\": epoch, \"val_acc\": va_acc,\n                    \"classes\": classes}, \"scratch_best.pt\")\nprint(\"best val acc\", best)\n```\n\n```python title=\"plot_log.py\"\nimport re, sys\nimport matplotlib.pyplot as plt\n\n# usage: python train.py | tee scratch_log.txt, then python plot_log.py scratch_log.txt\npat = re.compile(r\"(\\d+) train ([\\d.]+)/([\\d.]+)\\s+val ([\\d.]+)/([\\d.]+)\")\nrows = [m for m in map(pat.match, open(sys.argv[1])) if m]\nepochs = [int(m[1]) for m in rows]\nplt.plot(epochs, [float(m[3]) for m in rows], label=\"train accuracy\")\nplt.plot(epochs, [float(m[5]) for m in rows], label=\"validation accuracy\")\nplt.xlabel(\"epoch\"); plt.ylabel(\"accuracy\"); plt.legend()\nplt.savefig(\"scratch_curve.png\", dpi=120)\nprint(\"saved scratch_curve.png from\", len(rows), \"epochs\")\n```\n\n```python title=\"test_eval.py\"\nimport sys, torch\nfrom torchvision.models import resnet50\nfrom data import make_loaders\nfrom model import SmallResNet\n\n# usage: python test_eval.py scratch_best.pt   (or pets_resnet50.pt)\npath = sys.argv[1]\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nckpt = torch.load(path, map_location=\"cpu\")\nn = len(ckpt[\"classes\"])\nmodel = resnet50(num_classes=n) if ckpt.get(\"arch\") == \"resnet50\" else SmallResNet(num_classes=n)\nmodel.load_state_dict(ckpt[\"model\"])\nmodel.to(device).eval()\n\n_, _, test_loader, _ = make_loaders()\ncorrect = total = 0\nwith torch.inference_mode():\n    for x, y in test_loader:\n        correct += (model(x.to(device)).argmax(1).cpu() == y).sum().item()\n        total += y.numel()\nprint(f\"{path}: test accuracy {correct / total:.3f} on {total} images\")\n```"
       }
     },
     {
@@ -120,17 +231,29 @@
         "Use label smoothing, MixUp and CutMix appropriately"
       ],
       "estimatedMinutes": 270,
-      "lessons": ["fine-tuning-pretrained-backbones", "augmentation-and-regularization"],
+      "lessons": [
+        "fine-tuning-pretrained-backbones",
+        "augmentation-and-regularization"
+      ],
       "milestone": {
         "title": "M3 · Fine-tuned breed classifier",
         "goal": "Reach strong breed accuracy by fine-tuning a pretrained backbone.",
-        "deliverable": "train_finetune.py, the best checkpoint and an updated results table comparing the scratch baseline, linear probing and full fine-tuning.",
+        "deliverable": "finetune.py, the checkpoint pets_resnet50.pt and results.md comparing the scratch baseline, linear probing and full fine-tuning on the same test split.",
         "acceptanceCriteria": [
           "Fine-tuned test accuracy is at least 85%",
           "The table includes at least three configurations evaluated on the same test split",
           "The chosen augmentation pipeline is justified in two or three sentences"
         ],
-        "estimatedMinutes": 180
+        "estimatedMinutes": 180,
+        "tasks": [
+          "Load a pretrained ResNet-50 and replace its last layer with a 37-way head.",
+          "Phase 1: train only the head for 2 epochs. Phase 2: unfreeze everything with smaller learning rates for earlier layers.",
+          "Run once with phase 1 only for 10 epochs (linear probing) and once with both phases, and test each with test_eval.py.",
+          "Try the stronger augmentation from augment.py on one run and justify your final choice in two or three sentences."
+        ],
+        "starterCode": "Start from this outline of `finetune.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"finetune.py\"\nimport torch, torch.nn as nn, torch.nn.functional as F\nfrom torchvision.models import resnet50, ResNet50_Weights\nfrom data import make_loaders\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nweights = ResNet50_Weights.DEFAULT\n# TODO: complete this part as shown in the lesson\ntrain_loader, val_loader, _, classes = make_loaders(batch_size=64)\nmodel = resnet50(weights=weights)\nmodel.fc = nn.Linear(model.fc.in_features, len(classes))  # 2048 -> 37\nmodel = model.to(device).to(memory_format=torch.channels_last)\n\ndef set_backbone_trainable(flag):\n    # TODO: implement set_backbone_trainable as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef evaluate():\n    # TODO: implement evaluate as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef train(epochs, opt, sched):\n    # TODO: implement train as in the lesson\n    raise NotImplementedError(\"TODO\")\n\n# Phase 1: head only\n# TODO: complete this part as shown in the lesson\nopt = torch.optim.AdamW(model.fc.parameters(), lr=1e-3, weight_decay=0.01)\nsched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-3, total_steps=2 * len(train_loader))\n# TODO: complete this part as shown in the lesson\n\n# Phase 2: everything, with smaller learning rates for earlier layers\n# TODO: complete this part as shown in the lesson\nopt = torch.optim.AdamW(groups, weight_decay=0.05)\nsched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[1e-5, 1e-4, 1e-3], total_steps=8 * len(train_loader))\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`finetune.py` first prints the weights' preprocessing (resize 232, crop 224, ImageNet mean and standard deviation), then `0 val acc ...` style lines: 2 for the head-only phase and 8 for full fine-tuning. Validation accuracy should jump in the first phase and climb past 0.85 in the second. `test_eval.py pets_resnet50.pt` should print a test accuracy of at least 0.85, far above the scratch baseline.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"finetune.py\"\nimport torch, torch.nn as nn, torch.nn.functional as F\nfrom torchvision.models import resnet50, ResNet50_Weights\nfrom data import make_loaders\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nweights = ResNet50_Weights.DEFAULT\nprint(weights.transforms())  # resize 232, crop 224, ImageNet mean/std\n\ntrain_loader, val_loader, _, classes = make_loaders(batch_size=64)\nmodel = resnet50(weights=weights)\nmodel.fc = nn.Linear(model.fc.in_features, len(classes))  # 2048 -> 37\nmodel = model.to(device).to(memory_format=torch.channels_last)\n\ndef set_backbone_trainable(flag):\n    for name, p in model.named_parameters():\n        if not name.startswith(\"fc.\"):\n            p.requires_grad = flag\n\ndef evaluate():\n    model.eval(); correct = total = 0\n    with torch.inference_mode():\n        for x, y in val_loader:\n            x, y = x.to(device), y.to(device)\n            with torch.autocast(\"cuda\", dtype=torch.bfloat16, enabled=device == \"cuda\"):\n                correct += (model(x).argmax(1) == y).sum().item()\n            total += y.numel()\n    return correct / total\n\ndef train(epochs, opt, sched):\n    for epoch in range(epochs):\n        model.train()\n        for x, y in train_loader:\n            x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)\n            with torch.autocast(\"cuda\", dtype=torch.bfloat16, enabled=device == \"cuda\"):\n                loss = F.cross_entropy(model(x), y, label_smoothing=0.1)\n            opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()\n        print(epoch, \"val acc\", round(evaluate(), 4))\n\n# Phase 1: head only\nset_backbone_trainable(False)\nopt = torch.optim.AdamW(model.fc.parameters(), lr=1e-3, weight_decay=0.01)\nsched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-3, total_steps=2 * len(train_loader))\ntrain(2, opt, sched)\n\n# Phase 2: everything, with smaller learning rates for earlier layers\nset_backbone_trainable(True)\ngroups = [\n    {\"params\": [p for n, p in model.named_parameters() if n.startswith((\"conv1\", \"bn1\", \"layer1\", \"layer2\"))], \"lr\": 1e-5},\n    {\"params\": [p for n, p in model.named_parameters() if n.startswith((\"layer3\", \"layer4\"))], \"lr\": 1e-4},\n    {\"params\": model.fc.parameters(), \"lr\": 1e-3},\n]\nopt = torch.optim.AdamW(groups, weight_decay=0.05)\nsched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[1e-5, 1e-4, 1e-3], total_steps=8 * len(train_loader))\ntrain(8, opt, sched)\ntorch.save({\"model\": model.state_dict(), \"classes\": classes, \"arch\": \"resnet50\"}, \"pets_resnet50.pt\")\n```\n\n```python title=\"augment.py\"\nimport torch\nfrom torch.utils.data import DataLoader, default_collate\nfrom torchvision.transforms import v2\n\nMEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]\nNUM_CLASSES = 37\n\nstrong_train_tf = v2.Compose([\n    v2.ToImage(),\n    v2.RandomResizedCrop(224, scale=(0.35, 1.0), antialias=True),\n    v2.RandomHorizontalFlip(),\n    v2.TrivialAugmentWide(),                # works on uint8 images, so before ToDtype\n    v2.ToDtype(torch.float32, scale=True),\n    v2.Normalize(MEAN, STD),\n    v2.RandomErasing(p=0.25),               # on normalized tensors\n])\n\nmix = v2.RandomChoice([v2.CutMix(num_classes=NUM_CLASSES),\n                       v2.MixUp(num_classes=NUM_CLASSES, alpha=0.2)])\n\ndef mixing_collate(batch):\n    return mix(*default_collate(batch))\n\ndef make_mixing_loader(train_set, batch_size=64, workers=4):\n    return DataLoader(train_set, batch_size=batch_size, shuffle=True, drop_last=True,\n                      num_workers=workers, pin_memory=True, persistent_workers=workers > 0,\n                      collate_fn=mixing_collate)\n```"
       }
     },
     {
@@ -143,17 +266,29 @@
         "Evaluate detectors with mean average precision"
       ],
       "estimatedMinutes": 300,
-      "lessons": ["how-object-detectors-work", "fine-tuning-faster-rcnn"],
+      "lessons": [
+        "how-object-detectors-work",
+        "fine-tuning-faster-rcnn"
+      ],
       "milestone": {
         "title": "M4 · Pedestrian detector",
         "goal": "Fine-tune Faster R-CNN on Penn-Fudan and report mAP.",
-        "deliverable": "train_detector.py, a checkpoint, mAP and mAP@50 on a held-out split, and an image grid of predictions with scores.",
+        "deliverable": "pennfudan.py, train_det.py, the checkpoint pedestrian_frcnn.pt, mAP and mAP@50 on the 50 held-out images, and det_grid.png.",
         "acceptanceCriteria": [
           "mAP@50 on the held-out images is at least 0.85",
           "Boxes in the prediction grid are drawn at the correct positions on the original images",
           "The score threshold used for the grid is stated and justified"
         ],
-        "estimatedMinutes": 180
+        "estimatedMinutes": 180,
+        "tasks": [
+          "Download PennFudanPed and complete the PennFudan dataset: turn each instance mask into a box and wrap boxes as BoundingBoxes.",
+          "Fine-tune Faster R-CNN with train_det.py, holding out the last 50 shuffled images.",
+          "Draw predictions on 8 held-out images with det_grid.py and check the boxes sit on the people.",
+          "Pick a score threshold and write one sentence on why."
+        ],
+        "starterCode": "Start from this outline of `pennfudan.py` and `train_det.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"pennfudan.py\"\nimport os, torch\nfrom torchvision.io import read_image\nfrom torchvision.ops import masks_to_boxes\nfrom torchvision import tv_tensors\nfrom torchvision.transforms import v2\n\nclass PennFudan(torch.utils.data.Dataset):\n    def __init__(self, root, transforms):\n        # TODO: implement __init__ as in the lesson\n        raise NotImplementedError(\"TODO\")\n\n    def __len__(self):\n        # TODO: implement __len__ as in the lesson\n        raise NotImplementedError(\"TODO\")\n\n    def __getitem__(self, i):\n        # TODO: implement __getitem__ as in the lesson\n        raise NotImplementedError(\"TODO\")\n\ndef get_transforms(train):\n    # TODO: implement get_transforms as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef collate(batch):\n    # TODO: implement collate as in the lesson\n    raise NotImplementedError(\"TODO\")\n```\n\n```python title=\"train_det.py\"\nimport torch\nfrom torchvision.models.detection import fasterrcnn_resnet50_fpn_v2, FasterRCNN_ResNet50_FPN_V2_Weights\nfrom torchvision.models.detection.faster_rcnn import FastRCNNPredictor\nfrom torchmetrics.detection import MeanAveragePrecision\nfrom pennfudan import PennFudan, get_transforms, collate\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n# TODO: complete this part as shown in the lesson\ntrain_full = PennFudan(\"PennFudanPed\", get_transforms(train=True))\neval_full = PennFudan(\"PennFudanPed\", get_transforms(train=False))\norder = torch.randperm(len(train_full)).tolist()\ntrain_set = torch.utils.data.Subset(train_full, order[:-50])\nval_set = torch.utils.data.Subset(eval_full, order[-50:])\ntrain_loader = torch.utils.data.DataLoader(train_set, batch_size=2, shuffle=True, num_workers=4, collate_fn=collate)\nval_loader = torch.utils.data.DataLoader(val_set, batch_size=4, num_workers=4, collate_fn=collate)\nmodel = fasterrcnn_resnet50_fpn_v2(weights=FasterRCNN_ResNet50_FPN_V2_Weights.DEFAULT)\nin_features = model.roi_heads.box_predictor.cls_score.in_features\nmodel.roi_heads.box_predictor = FastRCNNPredictor(in_features, num_classes=2)  # background + person\n# TODO: complete this part as shown in the lesson\nopt = torch.optim.SGD(params, lr=0.005, momentum=0.9, weight_decay=5e-4)\nsched = torch.optim.lr_scheduler.StepLR(opt, step_size=4, gamma=0.1)\n\ndef evaluate():\n    # TODO: implement evaluate as in the lesson\n    raise NotImplementedError(\"TODO\")\n\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`train_det.py` prints the four detector losses every 20 steps, then `epoch N mAP ...  mAP@50 ...` after each of 8 epochs. mAP@50 on the held-out images should reach at least 0.85 within a few epochs. `det_grid.py` saves `det_grid.png`: 8 street photos in two rows, with red boxes and scores on the people.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"pennfudan.py\"\nimport os, torch\nfrom torchvision.io import read_image\nfrom torchvision.ops import masks_to_boxes\nfrom torchvision import tv_tensors\nfrom torchvision.transforms import v2\n\nclass PennFudan(torch.utils.data.Dataset):\n    def __init__(self, root, transforms):\n        self.root, self.transforms = root, transforms\n        self.imgs = sorted(os.listdir(os.path.join(root, \"PNGImages\")))\n        self.masks = sorted(os.listdir(os.path.join(root, \"PedMasks\")))\n\n    def __len__(self):\n        return len(self.imgs)\n\n    def __getitem__(self, i):\n        img = read_image(os.path.join(self.root, \"PNGImages\", self.imgs[i]))[:3]\n        mask = read_image(os.path.join(self.root, \"PedMasks\", self.masks[i]))[0]\n        ids = mask.unique()[1:]                       # drop background 0\n        masks = (mask == ids[:, None, None]).to(torch.uint8)\n        boxes = masks_to_boxes(masks)\n        target = {\n            \"boxes\": tv_tensors.BoundingBoxes(boxes, format=\"XYXY\", canvas_size=img.shape[-2:]),\n            \"labels\": torch.ones(len(ids), dtype=torch.int64),   # 1 = person\n        }\n        img = tv_tensors.Image(img)\n        if self.transforms:\n            img, target = self.transforms(img, target)\n        return img, target\n\ndef get_transforms(train):\n    t = [v2.ToDtype(torch.float32, scale=True)]\n    if train:\n        t += [v2.RandomHorizontalFlip(0.5), v2.RandomPhotometricDistort(p=0.5)]\n    t += [v2.SanitizeBoundingBoxes()]               # drop boxes that became empty\n    return v2.Compose(t)\n\ndef collate(batch):\n    return tuple(zip(*batch))                        # images vary in size\n```\n\n```python title=\"train_det.py\"\nimport torch\nfrom torchvision.models.detection import fasterrcnn_resnet50_fpn_v2, FasterRCNN_ResNet50_FPN_V2_Weights\nfrom torchvision.models.detection.faster_rcnn import FastRCNNPredictor\nfrom torchmetrics.detection import MeanAveragePrecision\nfrom pennfudan import PennFudan, get_transforms, collate\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\ntorch.manual_seed(0)\ntrain_full = PennFudan(\"PennFudanPed\", get_transforms(train=True))\neval_full = PennFudan(\"PennFudanPed\", get_transforms(train=False))\norder = torch.randperm(len(train_full)).tolist()\ntrain_set = torch.utils.data.Subset(train_full, order[:-50])\nval_set = torch.utils.data.Subset(eval_full, order[-50:])\ntrain_loader = torch.utils.data.DataLoader(train_set, batch_size=2, shuffle=True, num_workers=4, collate_fn=collate)\nval_loader = torch.utils.data.DataLoader(val_set, batch_size=4, num_workers=4, collate_fn=collate)\n\nmodel = fasterrcnn_resnet50_fpn_v2(weights=FasterRCNN_ResNet50_FPN_V2_Weights.DEFAULT)\nin_features = model.roi_heads.box_predictor.cls_score.in_features\nmodel.roi_heads.box_predictor = FastRCNNPredictor(in_features, num_classes=2)  # background + person\nmodel.to(device)\n\nparams = [p for p in model.parameters() if p.requires_grad]\nopt = torch.optim.SGD(params, lr=0.005, momentum=0.9, weight_decay=5e-4)\nsched = torch.optim.lr_scheduler.StepLR(opt, step_size=4, gamma=0.1)\n\ndef evaluate():\n    model.eval()\n    metric = MeanAveragePrecision(iou_type=\"bbox\")\n    with torch.inference_mode():\n        for imgs, targets in val_loader:\n            preds = model([im.to(device) for im in imgs])\n            metric.update([{k: v.cpu() for k, v in p.items()} for p in preds],\n                          [{\"boxes\": t[\"boxes\"], \"labels\": t[\"labels\"]} for t in targets])\n    r = metric.compute()\n    return r[\"map\"].item(), r[\"map_50\"].item()\n\nfor epoch in range(8):\n    model.train()\n    for step, (imgs, targets) in enumerate(train_loader):\n        imgs = [im.to(device) for im in imgs]\n        targets = [{k: v.to(device) for k, v in t.items()} for t in targets]\n        losses = model(imgs, targets)        # dict of four losses\n        loss = sum(losses.values())\n        opt.zero_grad(); loss.backward(); opt.step()\n        if step % 20 == 0:\n            print(epoch, step, {k: round(v.item(), 3) for k, v in losses.items()})\n    sched.step()\n    print(\"epoch\", epoch, \"mAP %.3f  mAP@50 %.3f\" % evaluate())\ntorch.save(model.state_dict(), \"pedestrian_frcnn.pt\")\n```\n\n```python title=\"det_grid.py\"\nimport torch\nfrom torchvision.io import write_png\nfrom torchvision.models.detection import fasterrcnn_resnet50_fpn_v2\nfrom torchvision.transforms.v2 import functional as TF\nfrom torchvision.utils import draw_bounding_boxes, make_grid\nfrom pennfudan import PennFudan, get_transforms\n\nTHRESHOLD = 0.7   # state why you chose it: a missed person and a false alarm cost different things\n\nmodel = fasterrcnn_resnet50_fpn_v2(weights=None, weights_backbone=None, num_classes=2)\nmodel.load_state_dict(torch.load(\"pedestrian_frcnn.pt\", map_location=\"cpu\"))\nmodel.eval()\n\nds = PennFudan(\"PennFudanPed\", get_transforms(train=False))\ntorch.manual_seed(0)                         # same order as train_det.py\nheld_out = torch.randperm(len(ds)).tolist()[-50:]\n\ntiles = []\nwith torch.inference_mode():\n    for i in held_out[:8]:\n        img, _ = ds[i]\n        p = model([img])[0]\n        keep = p[\"scores\"] >= THRESHOLD\n        drawn = draw_bounding_boxes((img * 255).to(torch.uint8), p[\"boxes\"][keep],\n                                    labels=[f\"{s:.2f}\" for s in p[\"scores\"][keep]],\n                                    colors=\"red\", width=3)\n        tiles.append(TF.resize(drawn, [360, 480], antialias=True))   # draw first, then resize\nwrite_png(make_grid(tiles, nrow=4), \"det_grid.png\")\nprint(\"saved det_grid.png with\", len(tiles), \"held-out images at threshold\", THRESHOLD)\n```"
       }
     },
     {
@@ -166,17 +301,29 @@
         "Evaluate with IoU and Dice and inspect masks visually"
       ],
       "estimatedMinutes": 270,
-      "lessons": ["semantic-and-instance-segmentation", "training-a-segmentation-model"],
+      "lessons": [
+        "semantic-and-instance-segmentation",
+        "training-a-segmentation-model"
+      ],
       "milestone": {
         "title": "M5 · Pet foreground segmenter",
         "goal": "Train a model that separates the pet from the background.",
-        "deliverable": "train_seg.py, a checkpoint, test IoU and a grid of image, ground-truth mask and predicted mask for 12 test photos.",
+        "deliverable": "seg_data.py, train_seg.py, the checkpoint pet_seg_lraspp.pt, the test foreground IoU and seg_grid.png for 12 test photos.",
         "acceptanceCriteria": [
           "Foreground IoU on the test split is at least 0.80",
           "Images and masks are augmented jointly so they stay aligned (checked visually)",
           "The grid includes at least three failure cases with a note on each"
         ],
-        "estimatedMinutes": 180
+        "estimatedMinutes": 180,
+        "tasks": [
+          "Complete TrimapToTarget so pet becomes 1, background 0 and the border 255 (ignored).",
+          "Build seg_transforms() so images and masks are cropped and flipped together.",
+          "Train LR-ASPP with train_seg.py and keep the best checkpoint by validation IoU.",
+          "Run seg_grid.py for the test IoU and the grid, then note three failure cases."
+        ],
+        "starterCode": "Start from this outline of `seg_data.py` and `train_seg.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"seg_data.py\"\nimport torch\nfrom torchvision import datasets, tv_tensors\nfrom torchvision.transforms import v2\nMEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]\nSIZE = 320\n\nclass TrimapToTarget(v2.Transform):\n    def transform(self, inpt, params):\n        # TODO: implement transform as in the lesson\n        raise NotImplementedError(\"TODO\")\n\ndef seg_transforms(train):\n    # TODO: implement seg_transforms as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef pet_seg(root, split, train):\n    # TODO: implement pet_seg as in the lesson\n    raise NotImplementedError(\"TODO\")\n```\n\n```python title=\"train_seg.py\"\nimport torch, torch.nn.functional as F\nfrom torch.utils.data import DataLoader, Subset\nfrom torchvision.models import MobileNet_V3_Large_Weights\nfrom torchvision.models.segmentation import lraspp_mobilenet_v3_large\nfrom torchmetrics.classification import MulticlassJaccardIndex\nfrom seg_data import pet_seg\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\ng = torch.Generator().manual_seed(42)\ntrain_full, eval_full = pet_seg(\"data\", \"trainval\", True), pet_seg(\"data\", \"trainval\", False)\norder = torch.randperm(len(train_full), generator=g).tolist()\nn_val = int(0.15 * len(order))\ntrain_set, val_set = Subset(train_full, order[n_val:]), Subset(eval_full, order[:n_val])\ntrain_loader = DataLoader(train_set, batch_size=16, shuffle=True, drop_last=True, num_workers=4)\nval_loader = DataLoader(val_set, batch_size=16, num_workers=4)\nmodel = lraspp_mobilenet_v3_large(weights_backbone=MobileNet_V3_Large_Weights.IMAGENET1K_V1,\n                                  num_classes=2).to(device)\nepochs = 20\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)\nsched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-3, total_steps=epochs * len(train_loader))\n\ndef evaluate():\n    # TODO: implement evaluate as in the lesson\n    raise NotImplementedError(\"TODO\")\n\nbest = 0.0\n# TODO: complete this part as shown in the lesson\n```",
+        "expectedOutput": "`train_seg.py` prints `epoch N loss ... foreground IoU ...` for 20 epochs and saves `pet_seg_lraspp.pt` whenever IoU improves. `seg_grid.py` prints `test foreground IoU ... on 3669 images` (aim for at least 0.80) and saves `seg_grid.png`: rows of photo, true mask and predicted mask, where white is the pet. If the masks look shifted from the photos, the joint transforms are not being applied together.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"seg_data.py\"\nimport torch\nfrom torchvision import datasets, tv_tensors\nfrom torchvision.transforms import v2\n\nMEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]\nSIZE = 320\n\nclass TrimapToTarget(v2.Transform):\n    def transform(self, inpt, params):\n        if isinstance(inpt, tv_tensors.Mask):\n            m = inpt.squeeze(0).long()\n            out = torch.full_like(m, 255)          # 3 = border -> ignore\n            out[m == 1] = 1                        # pet\n            out[m == 2] = 0                        # background\n            return tv_tensors.Mask(out)\n        return inpt\n\ndef seg_transforms(train):\n    t = [v2.ToImage()]\n    if train:\n        t += [v2.RandomResizedCrop(SIZE, scale=(0.5, 1.0), antialias=True),\n              v2.RandomHorizontalFlip(),\n              v2.ColorJitter(0.3, 0.3, 0.3)]\n    else:\n        t += [v2.Resize((SIZE, SIZE), antialias=True)]\n    t += [v2.ToDtype(torch.float32, scale=True), v2.Normalize(MEAN, STD), TrimapToTarget()]\n    return v2.Compose(t)\n\ndef pet_seg(root, split, train):\n    ds = datasets.OxfordIIITPet(root, split=split, target_types=\"segmentation\",\n                                transforms=seg_transforms(train), download=True)\n    return datasets.wrap_dataset_for_transforms_v2(ds)\n```\n\n```python title=\"train_seg.py\"\nimport torch, torch.nn.functional as F\nfrom torch.utils.data import DataLoader, Subset\nfrom torchvision.models import MobileNet_V3_Large_Weights\nfrom torchvision.models.segmentation import lraspp_mobilenet_v3_large\nfrom torchmetrics.classification import MulticlassJaccardIndex\nfrom seg_data import pet_seg\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\ng = torch.Generator().manual_seed(42)\ntrain_full, eval_full = pet_seg(\"data\", \"trainval\", True), pet_seg(\"data\", \"trainval\", False)\norder = torch.randperm(len(train_full), generator=g).tolist()\nn_val = int(0.15 * len(order))\ntrain_set, val_set = Subset(train_full, order[n_val:]), Subset(eval_full, order[:n_val])\ntrain_loader = DataLoader(train_set, batch_size=16, shuffle=True, drop_last=True, num_workers=4)\nval_loader = DataLoader(val_set, batch_size=16, num_workers=4)\n\nmodel = lraspp_mobilenet_v3_large(weights_backbone=MobileNet_V3_Large_Weights.IMAGENET1K_V1,\n                                  num_classes=2).to(device)\nepochs = 20\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)\nsched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-3, total_steps=epochs * len(train_loader))\n\ndef evaluate():\n    model.eval()\n    iou = MulticlassJaccardIndex(num_classes=2, ignore_index=255, average=None).to(device)\n    with torch.inference_mode():\n        for x, y in val_loader:\n            x, y = x.to(device), y.to(device)\n            iou.update(model(x)[\"out\"].argmax(1), y)\n    return iou.compute()[1].item()          # foreground IoU\n\nbest = 0.0\nfor epoch in range(epochs):\n    model.train()\n    for x, y in train_loader:\n        x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)\n        logits = model(x)[\"out\"]                       # (B, 2, H, W)\n        loss = F.cross_entropy(logits, y, ignore_index=255)\n        opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()\n    fg_iou = evaluate()\n    print(f\"epoch {epoch} loss {loss.item():.3f} foreground IoU {fg_iou:.3f}\")\n    if fg_iou > best:\n        best = fg_iou\n        torch.save(model.state_dict(), \"pet_seg_lraspp.pt\")\n```\n\n```python title=\"seg_grid.py\"\nimport torch\nfrom torch.utils.data import DataLoader\nfrom torchvision.models.segmentation import lraspp_mobilenet_v3_large\nfrom torchvision.utils import save_image\nfrom torchmetrics.classification import MulticlassJaccardIndex\nfrom seg_data import pet_seg, MEAN, STD\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nmodel = lraspp_mobilenet_v3_large(weights=None, weights_backbone=None, num_classes=2)\nmodel.load_state_dict(torch.load(\"pet_seg_lraspp.pt\", map_location=\"cpu\"))\nmodel.to(device).eval()\ntest = pet_seg(\"data\", \"test\", train=False)\n\niou = MulticlassJaccardIndex(num_classes=2, ignore_index=255, average=None).to(device)\nwith torch.inference_mode():\n    for x, y in DataLoader(test, batch_size=16, num_workers=4):\n        iou.update(model(x.to(device))[\"out\"].argmax(1), y.to(device))\nprint(f\"test foreground IoU {iou.compute()[1].item():.3f} on {len(test)} images\")\n\nmean, std = torch.tensor(MEAN).view(3, 1, 1), torch.tensor(STD).view(3, 1, 1)\ntiles = []\nwith torch.inference_mode():\n    for i in range(0, len(test), len(test) // 12)[:12]:\n        x, y = test[i]\n        pred = model(x[None].to(device))[\"out\"].argmax(1)[0].cpu().float()\n        gt = (y == 1).float()                 # the ignored border shows as black\n        tiles += [(x * std + mean).clamp(0, 1), gt[None].expand(3, -1, -1), pred[None].expand(3, -1, -1)]\nsave_image(torch.stack(tiles), \"seg_grid.png\", nrow=6)   # image, truth, prediction, twice per row\nprint(\"saved seg_grid.png\")\n```"
       }
     },
     {
@@ -189,17 +336,29 @@
         "Measure latency and serve predictions with ONNX Runtime"
       ],
       "estimatedMinutes": 240,
-      "lessons": ["debugging-vision-models", "exporting-and-serving-with-onnx"],
+      "lessons": [
+        "debugging-vision-models",
+        "exporting-and-serving-with-onnx"
+      ],
       "milestone": {
         "title": "M6 · Pet analyser service",
         "goal": "Combine both models into a fast inference service.",
-        "deliverable": "ONNX files, analyse.py (image in, JSON out) and a latency report.",
+        "deliverable": "failure_gallery.png with a diagnosis, the two ONNX files, analyser.py, serve_cli.py (photo in, JSON out) and a latency report.",
         "acceptanceCriteria": [
-          "ONNX outputs match PyTorch to within 1e-3 on 20 test images",
+          "ONNX outputs match PyTorch to within 1e-3 for batch sizes 1 and 5",
           "Median and 95th-percentile CPU latency per photo are reported",
-          "analyse.py returns top-3 breeds with probabilities and writes the mask as a PNG"
+          "serve_cli.py returns the top 3 breeds with probabilities and writes the mask as a PNG"
         ],
-        "estimatedMinutes": 150
+        "estimatedMinutes": 150,
+        "tasks": [
+          "Run failures.py, look at the 20 Grad-CAM overlays and write one line on each kind of mistake.",
+          "Export both models with export.py and check them with verify.py.",
+          "Complete analyser.py so a photo gives the top 3 breeds and a mask, using the same resize and crop as evaluation.",
+          "Run serve_cli.py on three of your own pet photos and latency.py for the latency report."
+        ],
+        "starterCode": "Start from this outline of `analyser.py`. Each `TODO` matches a step in the lesson.\n\n```python title=\"analyser.py\"\nimport numpy as np, onnxruntime as ort\nfrom PIL import Image, ImageOps\nMEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(3, 1, 1)\nSTD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(3, 1, 1)\nopts = ort.SessionOptions(); opts.intra_op_num_threads = 4\nopts = ort.SessionOptions(); opts.intra_op_num_threads = 4\nclf = ort.InferenceSession(\"pet_classifier.onnx\", opts, providers=[\"CPUExecutionProvider\"])\nseg = ort.InferenceSession(\"pet_segmenter.onnx\", opts, providers=[\"CPUExecutionProvider\"])\nclasses = open(\"classes.txt\").read().splitlines()\n\ndef to_input(img):\n    # TODO: implement to_input as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef classify_input(img):\n    # TODO: implement classify_input as in the lesson\n    raise NotImplementedError(\"TODO\")\n\ndef analyse(img, top_k=3):\n    # TODO: implement analyse as in the lesson\n    raise NotImplementedError(\"TODO\")\n```",
+        "expectedOutput": "`failures.py` prints the test accuracy, the number of mistakes and the five most confused breed pairs (often similar-looking breeds), then saves `failure_gallery.png`. `verify.py` prints four lines, one per model and batch size, each with a `max abs diff` below `1e-03`. `serve_cli.py photo.jpg` prints JSON with three breeds and probabilities that add up to at most 1, the mask path and the time in ms, and writes `photo_mask.png`. `latency.py` prints the median and 95th percentile; both should be well under 300 ms on a laptop CPU.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"analyse.py\"\nimport torch\nfrom torchmetrics.classification import MulticlassConfusionMatrix\n\n@torch.inference_mode()\ndef collect(model, loader, device):\n    model.eval(); logits, labels = [], []\n    for x, y in loader:\n        logits.append(model(x.to(device)).float().cpu()); labels.append(y)\n    return torch.cat(logits), torch.cat(labels)\n\ndef top_confusions(logits, labels, classes, k=10):\n    cm = MulticlassConfusionMatrix(num_classes=len(classes))(logits.argmax(1), labels)\n    cm.fill_diagonal_(0)\n    vals, idx = cm.flatten().topk(k)\n    n = len(classes)\n    return [(classes[i // n], classes[i % n], int(v)) for v, i in zip(vals, idx)]\n```\n\n```python title=\"gradcam.py\"\nimport torch, torch.nn.functional as F\n\nclass GradCAM:\n    def __init__(self, model, layer):\n        self.model, self.acts, self.grads = model, None, None\n        layer.register_forward_hook(lambda m, i, o: setattr(self, \"acts\", o))\n        layer.register_full_backward_hook(lambda m, gi, go: setattr(self, \"grads\", go[0]))\n\n    def __call__(self, x, class_idx=None):\n        self.model.eval()\n        logits = self.model(x)\n        class_idx = logits.argmax(1) if class_idx is None else class_idx\n        self.model.zero_grad()\n        logits.gather(1, class_idx.view(-1, 1)).sum().backward()\n        weights = self.grads.mean(dim=(2, 3), keepdim=True)           # (B, C, 1, 1)\n        cam = F.relu((weights * self.acts).sum(1, keepdim=True))      # (B, 1, h, w)\n        cam = F.interpolate(cam, size=x.shape[-2:], mode=\"bilinear\", align_corners=False)\n        cam = cam / cam.amax(dim=(2, 3), keepdim=True).clamp_min(1e-8)\n        return cam.squeeze(1).detach(), class_idx\n\n# usage with the fine-tuned ResNet-50: cam, pred = GradCAM(model, model.layer4)(images)\n```\n\n```python title=\"export.py\"\nimport torch\nfrom torchvision.models import resnet50\nfrom torchvision.models.segmentation import lraspp_mobilenet_v3_large\n\nclass SegOut(torch.nn.Module):\n    \"\"\"Return only the logits tensor, not the dict torchvision models produce.\"\"\"\n    def __init__(self, m):\n        super().__init__(); self.m = m\n    def forward(self, x):\n        return self.m(x)[\"out\"]\n\nckpt = torch.load(\"pets_resnet50.pt\", map_location=\"cpu\")\nclf = resnet50(num_classes=len(ckpt[\"classes\"]))\nclf.load_state_dict(ckpt[\"model\"]); clf.eval()\n\nseg = lraspp_mobilenet_v3_large(weights=None, weights_backbone=None, num_classes=2)\nseg.load_state_dict(torch.load(\"pet_seg_lraspp.pt\", map_location=\"cpu\"))\nseg = SegOut(seg).eval()\n\nbatch = torch.export.Dim(\"batch\", min=1, max=64)\ntorch.onnx.export(clf, (torch.randn(2, 3, 224, 224),), \"pet_classifier.onnx\",\n                  input_names=[\"x\"], output_names=[\"logits\"],\n                  dynamic_shapes={\"x\": {0: batch}})\ntorch.onnx.export(seg, (torch.randn(2, 3, 320, 320),), \"pet_segmenter.onnx\",\n                  input_names=[\"x\"], output_names=[\"logits\"],\n                  dynamic_shapes={\"x\": {0: batch}})\nwith open(\"classes.txt\", \"w\") as f:\n    f.write(\"\\n\".join(ckpt[\"classes\"]))\n```\n\n```python title=\"verify.py\"\nimport numpy as np, onnx, onnxruntime as ort, torch\nfrom export import clf, seg\n\nfor path, model, size in [(\"pet_classifier.onnx\", clf, 224), (\"pet_segmenter.onnx\", seg, 320)]:\n    onnx.checker.check_model(path)                    # structural validity\n    sess = ort.InferenceSession(path, providers=[\"CPUExecutionProvider\"])\n    for bs in (1, 5):                                 # dynamic batch really works\n        x = torch.randn(bs, 3, size, size)\n        with torch.inference_mode():\n            ref = model(x).numpy()\n        out = sess.run(None, {\"x\": x.numpy()})[0]\n        print(path, bs, out.shape, \"max abs diff %.2e\" % np.abs(out - ref).max())\n```\n\n```python title=\"analyser.py\"\nimport numpy as np, onnxruntime as ort\nfrom PIL import Image, ImageOps\n\nMEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(3, 1, 1)\nSTD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(3, 1, 1)\nopts = ort.SessionOptions(); opts.intra_op_num_threads = 4\nclf = ort.InferenceSession(\"pet_classifier.onnx\", opts, providers=[\"CPUExecutionProvider\"])\nseg = ort.InferenceSession(\"pet_segmenter.onnx\", opts, providers=[\"CPUExecutionProvider\"])\nclasses = open(\"classes.txt\").read().splitlines()\n\ndef to_input(img):\n    arr = np.asarray(img, dtype=np.float32).transpose(2, 0, 1) / 255.0\n    return ((arr - MEAN) / STD)[None]\n\ndef classify_input(img):\n    w, h = img.size; s = 256 / min(w, h)\n    img = img.resize((round(w * s), round(h * s)), Image.BILINEAR)\n    w, h = img.size; l, t = (w - 224) // 2, (h - 224) // 2\n    return to_input(img.crop((l, t, l + 224, t + 224)))\n\ndef analyse(img, top_k=3):\n    img = ImageOps.exif_transpose(img).convert(\"RGB\")\n    logits = clf.run(None, {\"x\": classify_input(img)})[0][0]\n    p = np.exp(logits - logits.max()); p /= p.sum()\n    top = p.argsort()[::-1][:top_k]\n    seg_logits = seg.run(None, {\"x\": to_input(img.resize((320, 320), Image.BILINEAR))})[0][0]\n    mask = Image.fromarray((seg_logits.argmax(0) * 255).astype(np.uint8)).resize(img.size, Image.NEAREST)\n    return [(classes[i], float(p[i])) for i in top], mask\n```\n\n```python title=\"failures.py\"\nimport torch\nfrom torchvision.models import resnet50\nfrom torchvision.utils import save_image\nfrom data import make_loaders, MEAN, STD\nfrom analyse import collect, top_confusions\nfrom gradcam import GradCAM\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nckpt = torch.load(\"pets_resnet50.pt\", map_location=\"cpu\")\nclasses = ckpt[\"classes\"]\nmodel = resnet50(num_classes=len(classes))\nmodel.load_state_dict(ckpt[\"model\"]); model.to(device).eval()\n\n_, _, test_loader, _ = make_loaders()\nlogits, labels = collect(model, test_loader, device)\nwrong = (logits.argmax(1) != labels).nonzero().flatten()\nprint(f\"test accuracy {(logits.argmax(1) == labels).float().mean():.3f}, {len(wrong)} mistakes\")\nfor true, pred, n in top_confusions(logits, labels, classes, k=5):\n    print(f\"{n:3d}  {true} taken for {pred}\")\n\npicks = wrong[:20].tolist()\nx = torch.stack([test_loader.dataset[i][0] for i in picks]).to(device)\ncam, pred = GradCAM(model, model.layer4)(x)\nmean = torch.tensor(MEAN, device=device).view(1, 3, 1, 1)\nstd = torch.tensor(STD, device=device).view(1, 3, 1, 1)\nimg = (x * std + mean).clamp(0, 1)\nred = torch.tensor([1.0, 0.0, 0.0], device=device).view(1, 3, 1, 1)\noverlay = (0.6 * img + 0.4 * cam[:, None] * red).clamp(0, 1)\nsave_image(torch.cat([img, overlay]).cpu(), \"failure_gallery.png\", nrow=10)\nfor i, p in zip(picks, pred.tolist()):\n    print(i, \"true:\", classes[labels[i]], \"predicted:\", classes[p])\n```\n\n```python title=\"serve_cli.py\"\nimport json, sys, time\nfrom PIL import Image\nfrom analyser import analyse\n\n# usage: python serve_cli.py some_photo.jpg\npath = sys.argv[1]\nt0 = time.perf_counter()\ntop, mask = analyse(Image.open(path))\nms = (time.perf_counter() - t0) * 1000\nmask_path = path.rsplit(\".\", 1)[0] + \"_mask.png\"\nmask.save(mask_path)\nprint(json.dumps({\"breeds\": [{\"breed\": b, \"probability\": round(p, 3)} for b, p in top],\n                  \"mask\": mask_path, \"ms\": round(ms, 1)}, indent=2))\n```\n\n```python title=\"latency.py\"\nimport glob, time\nimport numpy as np\nfrom PIL import Image\nfrom analyser import analyse\n\npaths = sorted(glob.glob(\"data/oxford-iiit-pet/images/*.jpg\"))[:100]\nimages = [Image.open(p).convert(\"RGB\") for p in paths]   # decode first: time the models, not the disk\nfor img in images[:5]:\n    analyse(img)                                          # warm-up runs\ntimes = []\nfor img in images:\n    t0 = time.perf_counter(); analyse(img); times.append((time.perf_counter() - t0) * 1000)\nprint(f\"{len(times)} photos: median {np.median(times):.0f} ms, p95 {np.percentile(times, 95):.0f} ms\")\n```"
       }
     }
   ]

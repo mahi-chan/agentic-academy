@@ -57,6 +57,10 @@ quiz:
       - "The API requires them"
     answer: 1
     explanation: "An agent decides how many calls to make. Without hard limits, a confused loop can run up cost and time. Return an error result at the search limit so the model can still answer with what it has."
+videos:
+  - youtubeId: "MYPDsV_825U"
+    title: "Agentic RAG Explained"
+    channel: "DataStax Developers"
 ---
 
 The pipeline so far retrieves once, using the user's question as the query, and then

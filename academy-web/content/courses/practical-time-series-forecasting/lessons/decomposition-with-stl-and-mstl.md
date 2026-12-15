@@ -54,6 +54,10 @@ quiz:
       - "It forecasts automatically"
     answer: 1
     explanation: "Daily data often has weekly and yearly cycles. MSTL extracts each one in turn instead of forcing one period."
+videos:
+  - youtubeId: "1NXryMoU7Ho"
+    title: "Robust Anomaly Detection + Seasonal-Trend Decomposition : Time Series Talk"
+    channel: "ritvikmath"
 ---
 
 Before choosing a model, it helps to know what the series is made of. Decomposition

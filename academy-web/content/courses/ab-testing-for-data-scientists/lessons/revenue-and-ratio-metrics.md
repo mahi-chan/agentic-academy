@@ -72,6 +72,10 @@ quiz:
       - "The user, because users were randomised and their sessions are correlated"
     answer: 2
     explanation: "Independence comes from randomisation, which happened at the user level. The delta method computes the ratio's variance from user-level sums."
+videos:
+  - youtubeId: "Xz0x-8-cgaQ"
+    title: "Bootstrapping Main Ideas!!!"
+    channel: "StatQuest with Josh Starmer"
 ---
 
 Conversion is a friendly metric. Revenue and ratio metrics are not: revenue is

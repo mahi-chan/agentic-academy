@@ -64,6 +64,13 @@ quiz:
       - "Sample ratio mismatch"
     answer: 1
     explanation: "Power is the probability of detecting an effect that exists. Missing a real effect is a type II error."
+videos:
+  - youtubeId: "zeJD6dqJ5lo"
+    title: "But what is the Central Limit Theorem?"
+    channel: "3Blue1Brown"
+  - youtubeId: "0oc49DyA3hU"
+    title: "Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!"
+    channel: "StatQuest with Josh Starmer"
 ---
 
 Most confusion about A/B testing comes from statistics learned as formulas. In this

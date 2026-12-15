@@ -6,6 +6,10 @@ objectives:
   - "Make a working Claude API call"
   - "Put file contents into the prompt as context"
   - "See the agent loop in its smallest form"
+videos:
+  - youtubeId: "LP5OCa20Zpg"
+    title: "Tips for building AI agents"
+    channel: "Anthropic"
 ---
 
 Time to make the loop concrete. We'll build the smallest useful version of Repo Copilot: a script that reads one file and answers a question about it. There is exactly one "tool" here (reading the file) and exactly one step, but the shape is the same one every later milestone grows from.

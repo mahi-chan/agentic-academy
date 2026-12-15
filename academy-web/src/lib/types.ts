@@ -15,7 +15,27 @@ export type Milestone = {
   acceptanceCriteria?: string[]
   estimatedMinutes?: number
   buildNotes?: string
+  // Build-along project step: what to do, code to start from, what a working
+  // result looks like, and a checkpoint solution (markdown, shown collapsed).
+  tasks?: string[]
+  starterCode?: string
+  expectedOutput?: string
+  solution?: string
 }
+
+// The one project a learner builds across the whole course. Each module's
+// milestone adds to it and the capstone finishes it.
+export type Project = {
+  title: string
+  summary: string
+  whatYouBuild: string[]
+  setup: string
+  finalResult: string
+}
+
+// A public YouTube tutorial embedded in a lesson. The id must be checked to
+// exist before it is added (see CONTENT_GUIDE.md); never invent one.
+export type Video = {youtubeId: string; title: string; channel: string; minutes?: number; note?: string}
 
 export type Module = {
   slug: string
@@ -56,6 +76,7 @@ export type Course = {
   description: string
   resources?: Resource[]
   capstone: Capstone
+  project?: Project
   modules: Module[]
 }
 
@@ -72,6 +93,7 @@ export type Lesson = {
   resources: Resource[]
   exercises: Exercise[]
   quiz: QuizQuestion[]
+  videos: Video[]
   body: string
 }
 

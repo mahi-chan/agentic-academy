@@ -43,6 +43,10 @@ quiz:
       - "It produces longer outputs"
     answer: 1
     explanation: "With sampling, two runs of the same model give different scores. Greedy decoding makes comparisons fair and repeatable."
+videos:
+  - youtubeId: "GL0XhAj5LPE"
+    title: "LLM Evals: Common Mistakes"
+    channel: "Hamel Husain"
 ---
 
 "It looks better" is not a result. Before you trust an adapter, you need a script that

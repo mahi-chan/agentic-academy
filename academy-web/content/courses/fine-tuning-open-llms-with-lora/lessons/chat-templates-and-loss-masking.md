@@ -41,6 +41,10 @@ quiz:
       - "They make the dataset larger"
     answer: 1
     explanation: "Inference servers apply the model's template. Training with a different layout teaches the model a format it will never see in use."
+videos:
+  - youtubeId: "zduSFxRajkE"
+    title: "Let's build the GPT Tokenizer"
+    channel: "Andrej Karpathy"
 ---
 
 A chat model does not see "messages". It sees one long token sequence with special

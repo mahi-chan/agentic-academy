@@ -50,6 +50,13 @@ quiz:
       - "Networks could not process colour"
     answer: 1
     explanation: "ResNet's skip connections let each block learn a correction to its input, which made networks with 50 to 150 layers trainable."
+videos:
+  - youtubeId: "KuXjwB4LzSA"
+    title: "But what is a convolution?"
+    channel: "3Blue1Brown"
+  - youtubeId: "aircAruvnKk"
+    title: "But what is a neural network? | Deep learning chapter 1"
+    channel: "3Blue1Brown"
 ---
 
 Before you rely on pretrained networks in module 3, it pays to understand what is

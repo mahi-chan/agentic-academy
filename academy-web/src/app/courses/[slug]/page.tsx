@@ -3,6 +3,7 @@ import {notFound} from 'next/navigation'
 import {courseLessonOrder, formatDate, getCourse, getCourses} from '@/lib/content'
 import {Markdown} from '@/components/Markdown'
 import {ModuleAccordion} from '@/components/ModuleAccordion'
+import {ProjectPanel} from '@/components/ProjectPanel'
 import {ResourceList} from '@/components/ResourceList'
 
 type Params = {params: Promise<{slug: string}>}
@@ -100,7 +101,10 @@ export default async function CoursePage({params}: Params) {
         <Checklist title="Before you start" items={course.prerequisites} />
       </div>
 
-      {course.capstone && (
+      {course.project ? (
+        <ProjectPanel project={course.project} modules={course.modules} capstone={course.capstone} />
+      ) : (
+        course.capstone && (
         <div className="mt-6 rounded-2xl border border-teal-200/70 bg-teal-50/60 p-5 dark:border-teal-900/50 dark:bg-teal-950/15">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
             Your capstone
@@ -132,10 +136,10 @@ export default async function CoursePage({params}: Params) {
           )}
           {course.capstone.finalDeliverable && <Markdown>{course.capstone.finalDeliverable}</Markdown>}
         </div>
-      )}
+      ))}
 
       <h2 className="mt-12 text-xl font-medium tracking-tight text-stone-800 dark:text-stone-100">Modules</h2>
-      <p className="mt-1 text-sm text-stone-500">Tap a module to expand its lessons and build milestone.</p>
+      <p className="mt-1 text-sm text-stone-500">Tap a module to expand its lessons and its project milestone.</p>
       <ModuleAccordion modules={modules} courseSlug={course.slug} />
 
       <ResourceList items={course.resources || []} title="Course resources" />

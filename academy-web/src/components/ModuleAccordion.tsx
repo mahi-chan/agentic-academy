@@ -84,7 +84,7 @@ export function ModuleAccordion({modules, courseSlug}: {modules: ModuleView[]; c
                   {m.milestone && (
                     <div className="mt-4 rounded-xl border border-teal-200/60 bg-teal-50/60 p-4 dark:border-teal-900/40 dark:bg-teal-950/15">
                       <p className="text-[11px] font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
-                        Build milestone
+                        Project milestone
                       </p>
                       <p className="mt-1 text-sm font-medium text-stone-800 dark:text-stone-100">{m.milestone.title}</p>
                       <p className="mt-1 font-serif text-[0.95rem] leading-7 text-stone-600 dark:text-stone-400">
@@ -96,6 +96,12 @@ export function ModuleAccordion({modules, courseSlug}: {modules: ModuleView[]; c
                           {m.milestone.deliverable}
                         </p>
                       )}
+                      <Link
+                        href={'/courses/' + courseSlug + '/#milestone-' + (i + 1)}
+                        className="mt-2 inline-flex text-sm font-medium text-teal-700 hover:text-teal-600 dark:text-teal-400"
+                      >
+                        Tasks, starter code and solution →
+                      </Link>
                       {m.milestone.acceptanceCriteria && m.milestone.acceptanceCriteria.length > 0 && (
                         <ul className="mt-2 space-y-1">
                           {m.milestone.acceptanceCriteria.map((a) => (

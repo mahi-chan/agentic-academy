@@ -58,6 +58,10 @@ quiz:
       - "Never"
     answer: 0
     explanation: "A single pre-planned look is the most powerful design at a given sample size. Sequential designs trade some power for the ability to stop early."
+videos:
+  - youtubeId: "IFhbp8VHjUo"
+    title: "Anytime-valid testing and confidence intervals in contingency tables (Rosanne Turner)"
+    channel: "Centrum Wiskunde & Informatica"
 ---
 
 Everyone wants to look at results early. Product managers check dashboards daily, and

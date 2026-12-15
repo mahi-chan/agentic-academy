@@ -65,6 +65,10 @@ quiz:
       - "To warm up the GPU"
     answer: 0
     explanation: "Most deployment bugs are in configuration: the wrong model path, a missing template argument, a rank limit. Only a cold start exercises all of it."
+videos:
+  - youtubeId: "5ZlavKF_98U"
+    title: "Fast LLM Serving with vLLM and PagedAttention"
+    channel: "Anyscale"
 ---
 
 A model on disk helps nobody. The last step is to run it as a service that the support

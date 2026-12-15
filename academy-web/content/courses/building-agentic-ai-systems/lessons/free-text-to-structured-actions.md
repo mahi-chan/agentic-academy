@@ -6,6 +6,10 @@ objectives:
   - "Explain why free-text answers break in production"
   - "Describe the schema bottleneck"
   - "Recognise structured output as the foundation of tool use"
+videos:
+  - youtubeId: "4rFVLMBwjGY"
+    title: "Python + AI: Function calling & structured outputs"
+    channel: "Microsoft Reactor"
 ---
 
 In the last module the model answered in prose. Prose is fine for a human reader and a disaster for a program. If the model sometimes says "I'll read config.py" and sometimes "let me check the config," your code has no reliable way to know what to do next. To let an agent act, you first have to make its decisions machine-readable.
