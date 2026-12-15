@@ -94,6 +94,16 @@ export type ToolPick = {
   usage: string
   pricing?: string
 }
+export type GithubPick = {
+  name: string
+  url: string
+  area: 'AI' | 'Agentic AI' | 'Data science' | 'CSE'
+  description: string
+  whyUseful: string
+  setup: string
+  usage: string
+  tags?: string[]
+}
 export type Workflow = {title: string; summary: string; steps: string; links?: {title: string; url: string}[]}
 
 export type Digest = {
@@ -101,6 +111,7 @@ export type Digest = {
   title: string
   summary: string
   news: NewsItem[]
+  githubPicks?: GithubPick[]
   repoOfTheDay: RepoPick
   tools: ToolPick[]
   workflow?: Workflow

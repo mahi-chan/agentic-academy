@@ -22,6 +22,7 @@ export function DigestCard({digest, featured = false}: {digest: Digest; featured
       </h3>
       <p className="mt-2 font-serif text-[0.98rem] leading-7 text-stone-600 dark:text-stone-400">{digest.summary}</p>
       <p className="mt-4 text-xs text-stone-500">
+        {digest.githubPicks?.length ? `${digest.githubPicks.length} GitHub picks · ` : ''}
         {digest.news.length} updates · Repo of the day: {digest.repoOfTheDay.name} · {digest.tools.length} tools
       </p>
     </Link>
