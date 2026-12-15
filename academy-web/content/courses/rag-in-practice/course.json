@@ -1,0 +1,201 @@
+{
+  "slug": "rag-in-practice",
+  "title": "Retrieval-Augmented Generation in Practice",
+  "tagline": "Build, measure and ship a question-answering assistant that searches your documents and cites its sources.",
+  "level": "intermediate",
+  "track": "ai",
+  "language": "English",
+  "publishedOn": "2026-12-15",
+  "estimatedHours": 28,
+  "primaryTopic": "RAG",
+  "topics": ["Retrieval-augmented generation", "Semantic search", "Hybrid search", "Reranking", "LLM evaluation", "Tool use"],
+  "skills": [
+    "Ingesting and chunking documents for search",
+    "Building hybrid BM25 and embedding retrieval",
+    "Reranking with cross-encoders",
+    "Generating cited answers with Claude",
+    "Evaluating retrieval and answers with metrics and an LLM judge",
+    "Running retrieval as an agent tool"
+  ],
+  "technologies": [
+    {"title": "Python", "category": "language", "url": "https://www.python.org"},
+    {"title": "uv", "category": "tool", "url": "https://docs.astral.sh/uv/"},
+    {"title": "Sentence Transformers", "category": "library", "url": "https://sbert.net"},
+    {"title": "FAISS", "category": "library", "url": "https://github.com/facebookresearch/faiss"},
+    {"title": "bm25s", "category": "library", "url": "https://github.com/xhluca/bm25s"},
+    {"title": "pypdf", "category": "library", "url": "https://pypdf.readthedocs.io"},
+    {"title": "Claude API", "category": "platform", "url": "https://platform.claude.com/docs"}
+  ],
+  "authors": [{"name": "Agentic Academy", "role": "Instructor"}],
+  "learningObjectives": [
+    "Explain how retrieval, augmentation and generation fit together, and when RAG is the right tool",
+    "Load, clean and chunk documents so that search finds whole, meaningful passages",
+    "Combine BM25 and embedding search with reciprocal rank fusion and rerank the results with a cross-encoder",
+    "Generate grounded answers with structured citations using Claude's search result blocks",
+    "Build an evaluation set and measure retrieval with recall, MRR and nDCG and answers with an LLM judge",
+    "Give Claude retrieval as a tool, and plan indexing, access control and monitoring for production"
+  ],
+  "prerequisites": [
+    "Comfortable with Python functions, classes and the command line",
+    "Basic idea of what a language model is; no machine learning training experience needed",
+    "Claude API access through `ant auth login` or an API key, for the generation and evaluation lessons"
+  ],
+  "description": "Most useful AI assistants answer from documents the model has never seen: a company handbook, product manuals, research papers, support tickets. Retrieval-augmented generation (RAG) is how they do it. It searches the documents first, hands the best passages to the model, and asks for an answer that cites them. It is simple to demo and surprisingly hard to make reliable.\n\nThis course builds one system from scratch, DocsQA, a cited question-answering assistant over a sample company handbook, in small Python files you write yourself. You start with a 45-line pipeline, then improve one stage per module: ingestion and chunking, hybrid search with BM25 and embeddings, cross-encoder reranking, grounded answers with Claude's citations, and an evaluation harness that tells you whether each change helped. The last module turns retrieval into a tool that Claude calls on its own and covers what changes in production.\n\nThe code was tested with Python 3.13, sentence-transformers 6.3, faiss-cpu 1.16, bm25s 0.3, pypdf 7.4 and anthropic 2.21. Answers use claude-sonnet-5-5 and grading uses claude-haiku-5-5; both names are set in one place so you can change them.",
+  "resources": [
+    {"title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", "url": "https://arxiv.org/abs/2005.11401", "type": "paper", "source": "Lewis et al., NeurIPS 2020", "note": "The paper that named RAG. The introduction explains the core idea in two pages."},
+    {"title": "Citations", "url": "https://platform.claude.com/docs/en/build-with-claude/citations", "type": "documentation", "source": "Anthropic", "note": "Search result blocks and citation fields, used from module 4 on."},
+    {"title": "Sentence Transformers quickstart", "url": "https://sbert.net/docs/quickstart.html", "type": "documentation", "source": "Sentence Transformers", "note": "Embedding and cross-encoder basics with current APIs."},
+    {"title": "Faiss indexes", "url": "https://www.github.com/facebookresearch/faiss/wiki/Faiss-indexes", "type": "documentation", "source": "FAISS wiki", "note": "Which vector index to use at which scale."},
+    {"title": "bm25s", "url": "https://github.com/xhluca/bm25s", "type": "repository", "source": "Xing Han Lu", "note": "Fast BM25 in Python, with stemming, saving and loading."},
+    {"title": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods", "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf", "type": "paper", "source": "Cormack, Clarke and Buettcher, SIGIR 2009", "note": "The two-page paper behind the fusion method used in module 3."}
+  ],
+  "capstone": {
+    "title": "DocsQA for a real document set",
+    "tagline": "Point the assistant at documents you care about and prove, with numbers, that it answers well and admits what it does not know.",
+    "problemStatement": "A team keeps losing time answering the same questions from a pile of documents: a policy handbook, product manuals, course notes or a set of papers. They want an assistant that answers in plain language, shows exactly where each answer came from, and says so when the documents do not cover a question. Using the DocsQA code from this course, ingest a real set of at least 20 documents (or 50 pages), build hybrid retrieval with reranking, generate cited answers, and show with an evaluation set that each part of the pipeline earns its place.",
+    "overview": "Module 1 gives you the first working pipeline; module 2 makes ingestion and chunking fit your documents; module 3 adds hybrid search; module 4 adds reranking and cited answers; module 5 builds the evaluation set and harness; module 6 adds agentic retrieval for hard questions and a plan for running it.",
+    "successCriteria": [
+      "Ingestion handles every file type in the set, with a short report of pages or files that yielded little or no text",
+      "An evaluation set of at least 30 questions in users' own words, at least 5 of them unanswerable, with relevant chunk ids and reference answers",
+      "A results table comparing BM25, hybrid and hybrid with reranking on recall@4, MRR and nDCG@4",
+      "End-to-end answers graded for correctness and faithfulness by an LLM judge, with the judge checked against your own grades on at least 20 answers",
+      "Every answer shows citations with quoted text, and unanswerable questions get a clear 'could not find' reply",
+      "A one-page operations note covering re-indexing, access control, logging and the numbers you would watch"
+    ],
+    "finalDeliverable": "A repository with the ingestion, retrieval, generation, evaluation and agent code, the evaluation set, a results table, and a README that explains how to rebuild the index and run the evaluation."
+  },
+  "modules": [
+    {
+      "slug": "rag-foundations",
+      "title": "RAG foundations",
+      "summary": "Learn what retrieval-augmented generation is, when to use it, and build a complete minimal pipeline in one file.",
+      "objectives": [
+        "Explain the retrieve, augment and generate stages and their failure modes",
+        "Build a working BM25 plus Claude pipeline and identify its weaknesses"
+      ],
+      "estimatedMinutes": 125,
+      "lessons": ["how-rag-works", "your-first-rag-pipeline"],
+      "milestone": {
+        "title": "M1 · A working baseline",
+        "goal": "Have a minimal RAG pipeline you will improve and compare against for the rest of the course.",
+        "deliverable": "first_rag.py running over the sample handbook, plus a note listing three questions it gets wrong and which stage you think causes each failure.",
+        "acceptanceCriteria": [
+          "first_rag.py answers 'How many sick days do I get?' correctly with a citation",
+          "The assistant replies with a fixed 'could not find' sentence for at least two questions the handbook does not cover",
+          "The note links each failing question to retrieval or generation with a one-line reason"
+        ],
+        "estimatedMinutes": 90
+      }
+    },
+    {
+      "slug": "ingestion-and-chunking",
+      "title": "Ingestion and chunking",
+      "summary": "Turn raw Markdown, text and PDF files into clean, heading-aware chunks with the metadata needed for citations.",
+      "objectives": [
+        "Extract and clean text from common formats and spot unusable pages",
+        "Chunk along document structure with a size cap and overlap, and measure the effect"
+      ],
+      "estimatedMinutes": 150,
+      "lessons": ["loading-and-cleaning-documents", "chunking-strategies"],
+      "milestone": {
+        "title": "M2 · Ingestion pipeline",
+        "goal": "Produce a chunk file from your own documents that search can rely on.",
+        "deliverable": "ingest.py run on the sample handbook and on at least five of your own files, with data/chunks.jsonl and the output of inspect_docs.py.",
+        "acceptanceCriteria": [
+          "Every chunk has an id, document name, heading path and cleaned text",
+          "inspect_docs.py output reviewed, with any scanned or empty files listed and excluded or noted",
+          "chunk_experiment.py run with at least four settings and one sentence on which you chose and why"
+        ],
+        "estimatedMinutes": 120
+      }
+    },
+    {
+      "slug": "hybrid-retrieval",
+      "title": "Semantic and hybrid retrieval",
+      "summary": "Add embedding search with FAISS and fuse it with BM25 so retrieval handles both paraphrases and exact terms.",
+      "objectives": [
+        "Embed chunks and queries and search them with exact and approximate FAISS indexes",
+        "Combine BM25 and dense results with reciprocal rank fusion and compare the methods"
+      ],
+      "estimatedMinutes": 165,
+      "lessons": ["embeddings-and-vector-search", "hybrid-search-with-bm25-and-rrf"],
+      "milestone": {
+        "title": "M3 · Hybrid retriever",
+        "goal": "Have a retriever that finds the right passage for questions in users' own words.",
+        "deliverable": "retrieve.py with DenseIndex, SparseIndex and RRF, and the output of compare_retrievers.py for BM25, dense and hybrid search.",
+        "acceptanceCriteria": [
+          "Hybrid search returns the right passage in its top 3 for every question in the comparison script",
+          "The comparison table and the list of misses for each method are saved in your notes",
+          "The embedding model name is set in one place and recorded next to the saved results"
+        ],
+        "estimatedMinutes": 120
+      }
+    },
+    {
+      "slug": "reranking-and-generation",
+      "title": "Reranking and grounded generation",
+      "summary": "Reorder candidates with a cross-encoder and generate short answers with Claude that cite the exact passages they rely on.",
+      "objectives": [
+        "Rerank hybrid candidates and choose candidate and final counts from measurements",
+        "Produce answers with structured citations and handle refusals and missing information"
+      ],
+      "estimatedMinutes": 155,
+      "lessons": ["reranking-with-cross-encoders", "grounded-answers-with-citations"],
+      "milestone": {
+        "title": "M4 · Cited answers",
+        "goal": "Answer questions end to end with sources a user can check.",
+        "deliverable": "generate.py wired to the reranking retriever, printing each answer with numbered citations and quoted text.",
+        "acceptanceCriteria": [
+          "Answers to five handbook questions each show at least one citation with quoted text from the right section",
+          "An unanswerable question gets a clear 'could not find it in the handbook' reply with no citations",
+          "Reranking latency per query is measured and written down next to its effect on hit@1"
+        ],
+        "estimatedMinutes": 120
+      }
+    },
+    {
+      "slug": "evaluating-rag",
+      "title": "Evaluating RAG systems",
+      "summary": "Build a labelled evaluation set and a harness that scores retrieval and answers, so every change is judged on evidence.",
+      "objectives": [
+        "Design an evaluation set with real wording and unanswerable questions",
+        "Score retrieval with recall, MRR and nDCG and answers with a checked LLM judge"
+      ],
+      "estimatedMinutes": 165,
+      "lessons": ["building-an-evaluation-set", "measuring-retrieval-and-answer-quality"],
+      "milestone": {
+        "title": "M5 · Evaluation harness",
+        "goal": "Know how good the assistant is and which stage to improve next.",
+        "deliverable": "data/eval.jsonl with at least 20 reviewed questions and evaluate.py output comparing at least two retriever settings.",
+        "acceptanceCriteria": [
+          "At least 20 questions, at least 4 of them unanswerable, every drafted question reviewed",
+          "A results table with recall@4, MRR and nDCG@4 for at least two retriever settings",
+          "Judge verdicts compared with your own grades on at least 10 answers, with the agreement rate reported"
+        ],
+        "estimatedMinutes": 150
+      }
+    },
+    {
+      "slug": "agents-and-production",
+      "title": "Agentic retrieval and production",
+      "summary": "Let Claude drive retrieval through a search tool for multi-part questions, and prepare the system for real users.",
+      "objectives": [
+        "Run a bounded tool-use loop that returns cited search results to Claude",
+        "Plan index builds, freshness, access control, logging and monitoring"
+      ],
+      "estimatedMinutes": 155,
+      "lessons": ["agentic-retrieval-with-tool-use", "shipping-and-monitoring-rag"],
+      "milestone": {
+        "title": "M6 · Agent and launch plan",
+        "goal": "Handle hard questions with an agent and be ready to put DocsQA in front of users.",
+        "deliverable": "agent.py with search and turn limits, a comparison of one-shot and agentic answers on four questions, and a one-page launch checklist.",
+        "acceptanceCriteria": [
+          "The agent answers a two-part question with at least two searches and citations for both parts",
+          "Searches and tokens per question are reported for one-shot and agentic answers",
+          "The launch checklist covers re-indexing, access control, logging retention and three weekly metrics"
+        ],
+        "estimatedMinutes": 150
+      }
+    }
+  ]
+}
