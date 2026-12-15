@@ -38,6 +38,8 @@ function SourceLink({href, children}: {href: string; children: React.ReactNode})
   )
 }
 
+const GITHUB_AREAS = ['Agentic AI', 'AI', 'Data science', 'CSE'] as const
+
 export default async function DigestPage({params}: Params) {
   const {date} = await params
   const d = getDigest(date)
@@ -69,6 +71,7 @@ export default async function DigestPage({params}: Params) {
         <p className="mt-3 font-serif text-lg leading-8 text-stone-700 dark:text-stone-300">{d.summary}</p>
         <nav className="mt-5 flex flex-wrap gap-2 text-xs">
           {[
+            ...(d.githubPicks?.length ? [['#github', 'GitHub workflows and skills']] : []),
             ['#news', 'Latest updates'],
             ['#repo', 'Repo of the day'],
             ['#tools', 'Tools'],
@@ -84,6 +87,66 @@ export default async function DigestPage({params}: Params) {
           ))}
         </nav>
       </header>
+
+      {d.githubPicks && d.githubPicks.length > 0 && (
+        <section id="github" className="mt-12 scroll-mt-24">
+          <h2 className="text-xl font-medium tracking-tight text-stone-800 dark:text-stone-100">
+            GitHub workflows and skills
+          </h2>
+          <p className="mt-2 font-serif text-[1.02rem] leading-7 text-stone-600 dark:text-stone-400">
+            Repositories worth adding to your setup today, across AI, agentic AI, data science and computer science.
+          </p>
+          {GITHUB_AREAS.filter((a) => d.githubPicks!.some((g) => g.area === a)).map((area) => (
+            <div key={area} className="mt-6">
+              <Label>{area}</Label>
+              <div className="mt-3 space-y-4">
+                {d.githubPicks!
+                  .filter((g) => g.area === area)
+                  .map((g) => (
+                    <div
+                      key={g.url}
+                      className="rounded-2xl border border-teal-200/70 bg-teal-50/40 p-6 dark:border-teal-900/50 dark:bg-teal-950/15"
+                    >
+                      <p className="font-mono text-base font-medium text-teal-800 dark:text-teal-300">{g.name}</p>
+                      <p className="mt-2 font-serif text-[1.02rem] leading-7 text-stone-700 dark:text-stone-300">
+                        {g.description}
+                      </p>
+                      {g.tags && g.tags.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {g.tags.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-full border border-teal-200/70 px-2.5 py-0.5 text-xs text-teal-800 dark:border-teal-900/50 dark:text-teal-300"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      <div className="mt-4">
+                        <Label>Why it is useful</Label>
+                        <Markdown>{g.whyUseful}</Markdown>
+                      </div>
+                      <details className="mt-1" open>
+                        <summary className="cursor-pointer text-sm font-medium text-amber-700 dark:text-amber-400">
+                          Set it up
+                        </summary>
+                        <Markdown>{g.setup}</Markdown>
+                      </details>
+                      <details className="mt-1" open>
+                        <summary className="cursor-pointer text-sm font-medium text-amber-700 dark:text-amber-400">
+                          Use it
+                        </summary>
+                        <Markdown>{g.usage}</Markdown>
+                      </details>
+                      <SourceLink href={g.url}>Open on GitHub</SourceLink>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section id="news" className="mt-12 scroll-mt-24">
         <h2 className="text-xl font-medium tracking-tight text-stone-800 dark:text-stone-100">Latest updates</h2>

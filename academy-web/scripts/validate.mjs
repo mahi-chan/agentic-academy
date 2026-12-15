@@ -199,6 +199,7 @@ for (const dir of courseDirs) {
 const digestFiles = fs.existsSync(DIGEST) ? fs.readdirSync(DIGEST).filter((f) => f.endsWith('.md')).sort() : []
 const seenRepos = new Map()
 const seenTools = new Map()
+const GITHUB_AREAS = ['AI', 'Agentic AI', 'Data science', 'CSE']
 for (const f of digestFiles) {
   const where = `digest/${f}`
   if (!/^\d{4}-\d{2}-\d{2}\.md$/.test(f)) {
@@ -221,6 +222,24 @@ for (const f of digestFiles) {
   ;(D.news || []).forEach((n, i) => {
     need(`${where} news[${i}]`, n, ['title', 'summary', 'category', 'source'])
     if (!https(n?.url)) err(`${where} news[${i}]`, '"url" must be an https link to the source')
+  })
+
+  // GitHub workflows and skills: required from 2026-12-15 on, 5 to 8 repos, never repeated.
+  const picks = D.githubPicks
+  if (date >= '2026-12-15' && (!arr(picks) || picks.length < 5 || picks.length > 8))
+    err(where, 'needs 5 to 8 "githubPicks" (GitHub workflows and skills)')
+  else if (picks !== undefined && !arr(picks)) err(where, '"githubPicks" must be a list')
+  ;(arr(picks) ? picks : []).forEach((g, i) => {
+    const gw = `${where} githubPicks[${i}]`
+    need(gw, g, ['name', 'area', 'description', 'whyUseful', 'setup', 'usage'])
+    if (!GITHUB_AREAS.includes(g?.area)) err(gw, `"area" must be one of: ${GITHUB_AREAS.join(', ')}`)
+    if (!/^https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/?$/.test(g?.url || ''))
+      err(gw, '"url" must be https://github.com/owner/repo')
+    if (str(g?.setup)) checkFences(`${gw} setup`, g.setup)
+    if (str(g?.usage)) checkFences(`${gw} usage`, g.usage)
+    const key = (g?.url || '').toLowerCase().replace(/\/+$/, '')
+    if (seenRepos.has(key)) err(gw, `already featured on ${seenRepos.get(key)}`)
+    seenRepos.set(key, date)
   })
 
   const r = D.repoOfTheDay

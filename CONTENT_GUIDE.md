@@ -203,6 +203,18 @@ news:
     category: "AI"            # AI | Data science | Developer tools | Open source | Cloud & infra | Security | Hardware | Research | Industry
     source: "Publisher name"
     url: "https://..."
+githubPicks:                    # GitHub workflows and skills: 5 to 8 repos, shown first on the page
+  - name: "owner/repo"
+    url: "https://github.com/owner/repo"
+    area: "Agentic AI"          # AI | Agentic AI | Data science | CSE
+    description: "One sentence: what it is."
+    whyUseful: |
+      Markdown. Who should use it and what it saves them.
+    setup: |
+      Exact install steps from its README, in code blocks.
+    usage: |
+      A short real example or the two or three things to do on day one.
+    tags: ["skills", "mcp"]     # optional
 repoOfTheDay:
   name: "owner/repo"
   url: "https://github.com/owner/repo"
@@ -247,6 +259,14 @@ Digest rules:
   Every item links its original source (the company blog, paper, release notes or a
   reputable outlet), published within the last 48 hours. Write summaries in your own
   words, state only what the source says, and never invent numbers or quotes.
+- **GitHub workflows and skills (`githubPicks`):** 5 to 8 public GitHub repositories
+  every day, required from 2026-12-15. Spread them across the four areas: AI (models,
+  inference, training), Agentic AI (agent skills, MCP servers, Claude Code or Cursor
+  workflows, agent frameworks), Data science, and CSE (algorithms, systems, developer
+  tooling). Open each repo page on the day and take setup and usage from its README or
+  official docs; run the example if you can. Never repeat a repo from any earlier
+  digest's `githubPicks` or `repoOfTheDay` (the validator checks). The page shows this
+  section first, before the news.
 - **Repo of the day:** a public repository worth starring, often a collection of
   agent skills, prompts, MCP servers, workflows or a tool. Never repeat one (the
   validator checks). Give real setup and usage steps taken from its README.
@@ -276,8 +296,8 @@ The nightly run starts at 11:07 PM Asia/Dhaka. It never installs packages itself
 request into `master`.
 
 1. Start from the latest `master`. Create the branch `content/YYYY-MM-DD`.
-2. Read `content/courses/` and `content/digest/` so the new course and repo of the day
-   do not repeat earlier ones.
+2. Read `content/courses/` and `content/digest/` so the new course, the GitHub picks and
+   the repo of the day do not repeat earlier ones.
 3. Write the new course folder and `digest/YYYY-MM-DD.md` following this guide.
 4. Commit with the message `content: YYYY-MM-DD course "<title>" + daily digest`.
 5. Open a pull request into `master` titled `Daily content YYYY-MM-DD: <course title>`,
