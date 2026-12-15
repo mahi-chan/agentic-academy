@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Content validator: `npm run validate` (from academy-web/).
-// Checks every course and digest file against CONTENT_GUIDE.md and exits 1 on
+// Checks every course, digest and workflow catalog file against CONTENT_GUIDE.md and exits 1 on
 // any error, so a broken nightly pull request never merges.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -8,7 +8,10 @@ import matter from 'gray-matter'
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'content')
 const COURSES = path.join(ROOT, 'courses')
+// Courses written ahead of time; the nightly publish moves one a night into courses/.
+const QUEUE = path.join(ROOT, 'queue')
 const DIGEST = path.join(ROOT, 'digest')
+const WORKFLOWS = path.join(ROOT, 'workflows')
 
 // Courses published on/after this date must meet the full quality bar.
 // Older ones (the original course) are checked for structure only.
@@ -58,17 +61,25 @@ function checkFences(where, md) {
 
 /* ---------------------------- courses ---------------------------- */
 
-const courseDirs = fs.existsSync(COURSES)
-  ? fs.readdirSync(COURSES, {withFileTypes: true}).filter((d) => d.isDirectory() && !d.name.startsWith('_'))
-  : []
+const listDirs = (p, label) =>
+  fs.existsSync(p)
+    ? fs
+        .readdirSync(p, {withFileTypes: true})
+        .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
+        .map((d) => ({name: d.name, root: p, label, queued: label === 'queue'}))
+    : []
+const courseDirs = listDirs(COURSES, 'courses')
+const queueDirs = listDirs(QUEUE, 'queue')
 if (courseDirs.length === 0) err('content/courses', 'no courses found')
 const titles = new Map()
+const queueDates = new Map()
 
-for (const dir of courseDirs) {
+for (const dir of [...courseDirs, ...queueDirs]) {
   const slug = dir.name
-  const base = path.join(COURSES, slug)
-  const where = `courses/${slug}/course.json`
-  if (!SLUG.test(slug)) err(`courses/${slug}`, 'folder name must be lowercase-kebab-case')
+  const base = path.join(dir.root, slug)
+  const where = `${dir.label}/${slug}/course.json`
+  if (!SLUG.test(slug)) err(`${dir.label}/${slug}`, 'folder name must be lowercase-kebab-case')
+  if (dir.queued && fs.existsSync(path.join(COURSES, slug))) err(`queue/${slug}`, 'a published course already uses this slug')
   let c
   try {
     c = JSON.parse(fs.readFileSync(path.join(base, 'course.json'), 'utf8'))
@@ -76,14 +87,18 @@ for (const dir of courseDirs) {
     err(where, `cannot read or parse: ${e.message}`)
     continue
   }
-  const strict = (c.publishedOn || '') >= QUALITY_BAR_FROM
+  // Queued courses are checked against the full quality bar now, so the night they go live is safe.
+  const strict = dir.queued || (c.publishedOn || '') >= QUALITY_BAR_FROM
 
   if (c.slug !== slug) err(where, `"slug" must equal the folder name "${slug}"`)
   need(where, c, ['title', 'tagline', 'description'])
   if (!LEVELS.includes(c.level)) err(where, `"level" must be one of ${LEVELS.join(', ')}`)
   if (!TRACKS.includes(c.track)) err(where, `"track" must be one of ${TRACKS.join(', ')}`)
   if (!DATE.test(c.publishedOn || '')) err(where, '"publishedOn" must be YYYY-MM-DD (Asia/Dhaka date)')
-  else if (c.publishedOn > todayDhaka) err(where, `"publishedOn" ${c.publishedOn} is in the future (today in Dhaka is ${todayDhaka})`)
+  else if (dir.queued) {
+    if (queueDates.has(c.publishedOn)) err(where, `"publishedOn" ${c.publishedOn} is also planned for queue/${queueDates.get(c.publishedOn)}`)
+    queueDates.set(c.publishedOn, slug)
+  } else if (c.publishedOn > todayDhaka) err(where, `"publishedOn" ${c.publishedOn} is in the future (today in Dhaka is ${todayDhaka})`)
   if (!(typeof c.estimatedHours === 'number' && c.estimatedHours > 0)) err(where, '"estimatedHours" must be a positive number')
   if (!arr(c.learningObjectives) || c.learningObjectives.length < 3) err(where, 'needs at least 3 "learningObjectives"')
   if (titles.has((c.title || '').toLowerCase())) err(where, `duplicate course title also used by ${titles.get(c.title.toLowerCase())}`)
@@ -157,7 +172,7 @@ for (const dir of courseDirs) {
     let moduleVideos = 0
     for (const ls of m.lessons) {
       lessonCount++
-      const lw = `courses/${slug}/lessons/${ls}.md`
+      const lw = `${dir.label}/${slug}/lessons/${ls}.md`
       if (!SLUG.test(ls)) err(mw, `lesson slug "${ls}" must be lowercase-kebab-case`)
       if (listed.has(ls)) err(mw, `lesson "${ls}" is listed twice`)
       listed.add(ls)
@@ -232,16 +247,71 @@ for (const dir of courseDirs) {
   if (fs.existsSync(lessonDir))
     for (const f of fs.readdirSync(lessonDir))
       if (f.endsWith('.md') && !listed.has(f.slice(0, -3)))
-        err(`courses/${slug}/lessons/${f}`, 'is not listed in any module of course.json')
+        err(`${dir.label}/${slug}/lessons/${f}`, 'is not listed in any module of course.json')
   if (strict && lessonCount < 12) err(where, `a full course needs at least 12 lessons (has ${lessonCount})`)
+}
+
+/* ------------------------ workflow catalog ------------------------ */
+
+const AREAS = ['AI', 'Agentic AI', 'Data science', 'CSE']
+const KINDS = ['repo', 'tool']
+const catalog = new Map() // slug -> entry
+const catalogUrls = new Map()
+const workflowFiles = fs.existsSync(WORKFLOWS)
+  ? fs.readdirSync(WORKFLOWS).filter((f) => f.endsWith('.md') && !f.startsWith('_')).sort()
+  : []
+for (const f of workflowFiles) {
+  const slug = f.slice(0, -3)
+  const where = `workflows/${f}`
+  if (!SLUG.test(slug)) err(where, 'file name must be a lowercase-hyphenated slug, e.g. github-mcp-server.md')
+  let W, body
+  try {
+    ;({data: W, content: body} = matter(fs.readFileSync(path.join(WORKFLOWS, f), 'utf8')))
+  } catch (e) {
+    err(where, `frontmatter does not parse: ${e.message}`)
+    continue
+  }
+  need(where, W, ['name', 'kind', 'area', 'description', 'whyUseful', 'setup', 'usage'])
+  if (!KINDS.includes(W.kind)) err(where, `"kind" must be one of: ${KINDS.join(', ')}`)
+  if (!AREAS.includes(W.area)) err(where, `"area" must be one of: ${AREAS.join(', ')}`)
+  if (W.kind === 'repo' && !/^https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/?$/.test(W.url || ''))
+    err(where, '"url" of a repo must be https://github.com/owner/repo')
+  if (W.kind === 'tool') {
+    if (!https(W.url)) err(where, '"url" must be an https link to the official site or repo')
+    if (!str(W.category)) err(where, 'a tool needs a "category" (e.g. Git, Terminal, Python, Data)')
+  }
+  const added = asDate(W.addedOn)
+  if (!DATE.test(added)) err(where, '"addedOn" must be a YYYY-MM-DD date (Asia/Dhaka)')
+  else if (added > todayDhaka) err(where, `"addedOn" ${added} is in the future (today in Dhaka is ${todayDhaka})`)
+  if (W.tags !== undefined && !arr(W.tags)) err(where, '"tags" must be a list')
+  if (str(W.description) && W.description.length > 300)
+    warn(where, '"description" is long; keep it to one or two sentences, the card shows about three lines')
+  for (const k of ['whyUseful', 'setup', 'usage']) if (str(W[k])) checkFences(`${where} ${k}`, W[k])
+  if (body) checkFences(where, body)
+  const key = (W.url || '').toLowerCase().replace(/\/+$/, '')
+  if (key && catalogUrls.has(key)) err(where, `same url as workflows/${catalogUrls.get(key)}.md`)
+  catalogUrls.set(key, slug)
+  catalog.set(slug, {...W, addedOn: added, featured: []})
 }
 
 /* ---------------------------- digests ---------------------------- */
 
 const digestFiles = fs.existsSync(DIGEST) ? fs.readdirSync(DIGEST).filter((f) => f.endsWith('.md')).sort() : []
-const seenRepos = new Map()
-const seenTools = new Map()
-const GITHUB_AREAS = ['AI', 'Agentic AI', 'Data science', 'CSE']
+
+// Digests refer to catalog entries by slug (the file name in content/workflows).
+function refs(where, field, value, kind) {
+  const list = arr(value) ? value : value === undefined ? [] : [value]
+  list.forEach((s, i) => {
+    const w = arr(value) ? `${where} ${field}[${i}]` : `${where} ${field}`
+    if (typeof s !== 'string' || !SLUG.test(s)) return err(w, 'must be the slug of a file in content/workflows')
+    const e = catalog.get(s)
+    if (!e) return err(w, `no catalog entry content/workflows/${s}.md`)
+    if (e.kind !== kind) err(w, `workflows/${s}.md has kind "${e.kind}", expected "${kind}"`)
+    e.featured.push({where: w, date: where.slice(7, 17), kind})
+  })
+  return list
+}
+
 for (const f of digestFiles) {
   const where = `digest/${f}`
   if (!/^\d{4}-\d{2}-\d{2}\.md$/.test(f)) {
@@ -266,45 +336,18 @@ for (const f of digestFiles) {
     if (!https(n?.url)) err(`${where} news[${i}]`, '"url" must be an https link to the source')
   })
 
-  // GitHub workflows and skills: required from 2026-12-15 on, 5 to 8 repos, never repeated.
+  // GitHub workflows and skills: required from 2026-12-15 on, 5 to 8 catalog repos.
   const picks = D.githubPicks
-  if (date >= '2026-12-15' && (!arr(picks) || picks.length < 5 || picks.length > 8))
+  if (picks !== undefined && !arr(picks)) err(where, '"githubPicks" must be a list of catalog slugs')
+  else if (date >= '2026-12-15' && (!arr(picks) || picks.length < 5 || picks.length > 8))
     err(where, 'needs 5 to 8 "githubPicks" (GitHub workflows and skills)')
-  else if (picks !== undefined && !arr(picks)) err(where, '"githubPicks" must be a list')
-  ;(arr(picks) ? picks : []).forEach((g, i) => {
-    const gw = `${where} githubPicks[${i}]`
-    need(gw, g, ['name', 'area', 'description', 'whyUseful', 'setup', 'usage'])
-    if (!GITHUB_AREAS.includes(g?.area)) err(gw, `"area" must be one of: ${GITHUB_AREAS.join(', ')}`)
-    if (!/^https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/?$/.test(g?.url || ''))
-      err(gw, '"url" must be https://github.com/owner/repo')
-    if (str(g?.setup)) checkFences(`${gw} setup`, g.setup)
-    if (str(g?.usage)) checkFences(`${gw} usage`, g.usage)
-    const key = (g?.url || '').toLowerCase().replace(/\/+$/, '')
-    if (seenRepos.has(key)) err(gw, `already featured on ${seenRepos.get(key)}`)
-    seenRepos.set(key, date)
-  })
+  refs(where, 'githubPicks', arr(picks) ? picks : [], 'repo')
 
-  const r = D.repoOfTheDay
-  if (!r) err(where, 'missing "repoOfTheDay"')
-  else {
-    need(`${where} repoOfTheDay`, r, ['name', 'description', 'whyItMatters'])
-    if (!https(r.url)) err(`${where} repoOfTheDay`, '"url" must be an https link')
-    const key = (r.url || '').toLowerCase().replace(/\/+$/, '')
-    if (seenRepos.has(key)) err(`${where} repoOfTheDay`, `already featured on ${seenRepos.get(key)}`)
-    seenRepos.set(key, date)
-  }
+  if (!str(D.repoOfTheDay)) err(where, '"repoOfTheDay" must be the slug of a catalog repo')
+  else refs(where, 'repoOfTheDay', D.repoOfTheDay, 'repo')
 
-  if (!arr(D.tools) || D.tools.length < 2) err(where, 'needs at least 2 "tools"')
-  ;(D.tools || []).forEach((t, i) => {
-    const tw = `${where} tools[${i}]`
-    need(tw, t, ['name', 'category', 'whatItDoes', 'setup', 'usage'])
-    if (!https(t?.url)) err(tw, '"url" must be an https link')
-    if (str(t?.setup)) checkFences(`${tw} setup`, t.setup)
-    if (str(t?.usage)) checkFences(`${tw} usage`, t.usage)
-    const key = (t?.url || '').toLowerCase().replace(/\/+$/, '')
-    if (seenTools.has(key)) warn(tw, `same tool was featured on ${seenTools.get(key)}`)
-    seenTools.set(key, date)
-  })
+  if (!arr(D.tools) || D.tools.length < 2) err(where, 'needs at least 2 "tools" (catalog slugs)')
+  else refs(where, 'tools', D.tools, 'tool')
 
   if (D.workflow) {
     need(`${where} workflow`, D.workflow, ['title', 'summary', 'steps'])
@@ -314,12 +357,23 @@ for (const f of digestFiles) {
   }
 }
 
+// Each catalog entry is featured once: a repo never twice, a tool again only with a warning.
+for (const [slug, e] of catalog) {
+  const [first, ...again] = e.featured
+  for (const r of again) {
+    if (e.kind === 'repo') err(r.where, `workflows/${slug}.md was already featured on ${first.date}`)
+    else warn(r.where, `tool ${slug} was already featured on ${first.date}`)
+  }
+  if (first && DATE.test(first.date) && e.addedOn !== first.date)
+    warn(`workflows/${slug}.md`, `"addedOn" (${e.addedOn}) should be the date of the digest that first features it (${first.date})`)
+}
+
 /* ---------------------------- report ---------------------------- */
 
 for (const w of warnings) console.warn('warning  ' + w)
 for (const e of errors) console.error('error    ' + e)
 console.log(
-  `\n${courseDirs.length} course(s), ${digestFiles.length} digest(s) checked · ` +
+  `\n${courseDirs.length} course(s), ${queueDirs.length} queued, ${digestFiles.length} digest(s), ${workflowFiles.length} workflow(s) checked · ` +
     `${errors.length} error(s), ${warnings.length} warning(s) · today in Dhaka: ${todayDhaka}`,
 )
 process.exit(errors.length ? 1 : 0)

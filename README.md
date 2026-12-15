@@ -2,8 +2,9 @@
 
 Full AI and data science courses you learn by building a real project, one milestone per
 module, plus a **Daily digest** of tech news, a repo of the day and productivity tools with
-setup steps. A new course and a new digest are added every night after 11 PM (Dhaka time)
-through a pull request.
+setup steps, and a **Workflows and tools** catalog of every recommended repo and tool. Every
+night at 11:07 PM (Dhaka time) a GitHub Action publishes the next queued course and a new
+digest through a pull request, with no API key needed.
 
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?logo=tailwindcss)
@@ -14,8 +15,10 @@ through a pull request.
 
 - **Full courses:** modules, lessons with objectives, code, exercises with hints and
   solutions, quizzes, build milestones and a capstone project
-- **Daily digest:** latest tech updates with sources, repo of the day, tools to set up,
-  workflow of the day
+- **Daily digest:** latest tech updates with sources, GitHub workflows and skills, repo of
+  the day and tools to set up, each as a card that opens its catalog page
+- **Workflows and tools catalog:** every pick has its own page with why it helps, setup and
+  usage; the catalog filters by AI, Agentic AI, Data science and CSE
 - **Content as files:** every course and digest is a file in the repo, so each day is one
   reviewable, revertible pull request
 - **Static site:** `next build` exports plain HTML to `academy-web/out`; host it anywhere
@@ -28,10 +31,13 @@ agentic-academy/
 ├── academy-web/                 # Next.js 15 static site
 │   ├── content/
 │   │   ├── courses/<slug>/      # course.json + lessons/*.md
+│   │   ├── queue/<slug>/        # courses waiting for their night
+│   │   ├── workflows/<slug>.md  # one catalog entry per repo or tool
 │   │   └── digest/YYYY-MM-DD.md # one digest per day
 │   ├── scripts/validate.mjs     # content validator (npm run validate)
+│   ├── scripts/nightly.mjs      # nightly publish: queued course + digest (no LLM)
 │   └── src/                     # pages, components, content loader
-├── .github/workflows/           # Content check on every pull request
+├── .github/workflows/           # Content check on every PR; Nightly publish at 11:07 PM Dhaka
 ├── CONTENT_GUIDE.md             # file formats and quality bar (read this first)
 ├── DEPLOY.md                    # hosting notes
 └── studio/                      # legacy Sanity Studio (no longer used by the site)

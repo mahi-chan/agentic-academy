@@ -1,11 +1,13 @@
 import Link from 'next/link'
-import {getCourses, getDigests} from '@/lib/content'
+import {getCourses, getDigests, getWorkflows} from '@/lib/content'
 import {CourseCard} from '@/components/CourseCard'
 import {DigestCard} from '@/components/DigestCard'
+import {WorkflowCard} from '@/components/WorkflowCard'
 
 export default function HomePage() {
   const courses = getCourses()
   const [latest] = getDigests()
+  const workflows = getWorkflows()
 
   return (
     <div className="animate-in">
@@ -36,6 +38,14 @@ export default function HomePage() {
           >
             Browse all {courses.length} courses
           </Link>
+          {workflows.length > 0 && (
+            <Link
+              href="/workflows/"
+              className="rounded-full border border-teal-700 px-4 py-2 text-teal-800 hover:bg-teal-50 dark:border-teal-400 dark:text-teal-300 dark:hover:bg-teal-950/30"
+            >
+              Browse {workflows.length} workflows and tools
+            </Link>
+          )}
         </div>
       </section>
 
@@ -48,32 +58,19 @@ export default function HomePage() {
             </Link>
           </div>
           <DigestCard digest={latest} featured />
-          {latest.githubPicks && latest.githubPicks.length > 0 && (
+          {latest.githubPicks.length > 0 && (
             <div className="mt-6">
               <div className="mb-3 flex items-baseline justify-between">
                 <h3 className="text-base font-medium tracking-tight text-stone-800 dark:text-stone-100">
                   Today's GitHub workflows and skills
                 </h3>
-                <Link
-                  href={'/digest/' + latest.date + '/#github'}
-                  className="text-sm font-medium text-teal-700 hover:text-teal-600 dark:text-teal-400"
-                >
-                  Setup steps →
+                <Link href="/workflows/" className="text-sm font-medium text-teal-700 hover:text-teal-600 dark:text-teal-400">
+                  Full catalog →
                 </Link>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {latest.githubPicks.map((g) => (
-                  <Link
-                    key={g.url}
-                    href={'/digest/' + latest.date + '/#github'}
-                    className="block rounded-2xl border border-teal-200/70 bg-teal-50/40 p-4 transition hover:border-teal-400 dark:border-teal-900/50 dark:bg-teal-950/15"
-                  >
-                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-amber-700 dark:text-amber-400">
-                      {g.area}
-                    </p>
-                    <p className="mt-1 font-mono text-sm font-medium text-teal-800 dark:text-teal-300">{g.name}</p>
-                    <p className="mt-1 text-sm leading-6 text-stone-600 dark:text-stone-400">{g.description}</p>
-                  </Link>
+                  <WorkflowCard key={g.slug} entry={g} />
                 ))}
               </div>
             </div>

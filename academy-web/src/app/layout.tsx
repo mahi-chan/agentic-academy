@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 const NAV = [
   {href: '/courses/', label: 'Courses'},
+  {href: '/workflows/', label: 'Workflows'},
   {href: '/digest/', label: 'Daily digest'},
 ]
 

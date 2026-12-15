@@ -1,0 +1,100 @@
+# Nightly publish: every night at 11:07 PM Asia/Dhaka (17:07 UTC), and by hand
+# from the Actions tab ("Run workflow").
+#
+# Script only, no LLM and no API key. It moves tonight's course from the queue
+# (academy-web/content/queue/, written ahead of time) into the live courses,
+# builds the daily digest from public news feeds and the GitHub search API,
+# adds the day's picks to the workflow catalog, then validates and builds the
+# site. Only if all of that passes does it open a pull request and merge it, so
+# Vercel deploys from master. If a check fails, the pull request is left open.
+name: Nightly publish
+
+on:
+  schedule:
+    - cron: '7 17 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Dhaka date to publish (YYYY-MM-DD). Leave empty for today.'
+        required: false
+        default: ''
+      publish:
+        description: 'Publish the result. Untick for a test run that checks everything but commits nothing.'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: nightly-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: academy-web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: academy-web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Move tonight's course live and write the digest
+        id: gen
+        run: node scripts/nightly.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISH_DATE: ${{ inputs.date }}
+
+      - name: Validate content
+        id: validate
+        if: steps.gen.outputs.status == 'ready'
+        run: npm run validate
+
+      - name: Build static site
+        id: build
+        if: steps.gen.outputs.status == 'ready'
+        run: npm run build
+
+      - name: Check every page was exported
+        id: export
+        if: steps.gen.outputs.status == 'ready'
+        run: node scripts/check-export.mjs
+
+      - name: Show tonight's digest (test runs)
+        if: steps.gen.outputs.status == 'ready' && inputs.publish == false
+        run: cat "content/digest/${{ steps.gen.outputs.date }}.md" && git status --short
+
+      - name: Commit, open a pull request and merge it
+        if: steps.gen.outputs.status == 'ready' && inputs.publish != false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DATE: ${{ steps.gen.outputs.date }}
+          COURSE: ${{ steps.gen.outputs.course_title }}
+          DIGEST: ${{ steps.gen.outputs.digest_title }}
+        run: bash scripts/nightly-merge.sh merge
+
+      - name: Keep a failed night as an open pull request
+        if: failure() && steps.gen.outputs.status == 'ready' && inputs.publish != false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DATE: ${{ steps.gen.outputs.date }}
+          COURSE: ${{ steps.gen.outputs.course_title }}
+          DIGEST: ${{ steps.gen.outputs.digest_title }}
+        run: bash scripts/nightly-merge.sh keep-open

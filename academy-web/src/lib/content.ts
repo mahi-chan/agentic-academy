@@ -3,11 +3,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
-import type {Course, Digest, Lesson} from './types'
+import type {CatalogEntry, Course, Digest, Lesson, WorkflowArea} from './types'
 
 const ROOT = path.join(process.cwd(), 'content')
 const COURSES = path.join(ROOT, 'courses')
 const DIGEST = path.join(ROOT, 'digest')
+const WORKFLOWS = path.join(ROOT, 'workflows')
 
 function dirs(p: string) {
   if (!fs.existsSync(p)) return []
@@ -75,19 +76,78 @@ export function courseLessonOrder(course: Course) {
   )
 }
 
-let digestCache: Digest[] | null = null
+type RawDigest = Record<string, unknown> & {date: string; body: string}
+let rawDigestCache: RawDigest[] | null = null
 
-export function getDigests(): Digest[] {
-  if (digestCache) return digestCache
-  if (!fs.existsSync(DIGEST)) return (digestCache = [])
-  digestCache = fs
+function rawDigests(): RawDigest[] {
+  if (rawDigestCache) return rawDigestCache
+  if (!fs.existsSync(DIGEST)) return (rawDigestCache = [])
+  rawDigestCache = fs
     .readdirSync(DIGEST)
     .filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f))
     .map((f) => {
       const {data, content} = matter(fs.readFileSync(path.join(DIGEST, f), 'utf8'))
-      return {...(data as Omit<Digest, 'date' | 'body'>), date: asDate(data.date) || f.slice(0, 10), body: content}
+      return {...data, date: asDate(data.date) || f.slice(0, 10), body: content}
     })
     .sort((a, b) => b.date.localeCompare(a.date))
+  return rawDigestCache
+}
+
+const slugs = (v: unknown): string[] => (Array.isArray(v) ? v.map(String) : v ? [String(v)] : [])
+
+let workflowCache: CatalogEntry[] | null = null
+
+// The workflow catalog, newest first. Each file is content/workflows/<slug>.md.
+export function getWorkflows(): CatalogEntry[] {
+  if (workflowCache) return workflowCache
+  if (!fs.existsSync(WORKFLOWS)) return (workflowCache = [])
+  // Where each entry was first featured (oldest digest wins).
+  const featured = new Map<string, {date: string; as: CatalogEntry['featuredAs']}>()
+  for (const d of [...rawDigests()].reverse()) {
+    const mark = (list: string[], as: CatalogEntry['featuredAs']) =>
+      list.forEach((s) => featured.has(s) || featured.set(s, {date: d.date, as}))
+    mark(slugs(d.githubPicks), 'githubPick')
+    mark(slugs(d.repoOfTheDay), 'repoOfTheDay')
+    mark(slugs(d.tools), 'tool')
+  }
+  workflowCache = fs
+    .readdirSync(WORKFLOWS)
+    .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
+    .map((f) => {
+      const slug = f.slice(0, -3)
+      const {data, content} = matter(fs.readFileSync(path.join(WORKFLOWS, f), 'utf8'))
+      const fe = featured.get(slug)
+      return {
+        ...(data as Omit<CatalogEntry, 'slug' | 'addedOn' | 'tags' | 'body'>),
+        slug,
+        addedOn: asDate(data.addedOn),
+        tags: (data.tags as string[]) || [],
+        body: content,
+        featuredOn: fe?.date,
+        featuredAs: fe?.as,
+      }
+    })
+    .sort((a, b) => b.addedOn.localeCompare(a.addedOn) || a.name.localeCompare(b.name))
+  return workflowCache
+}
+
+export function getWorkflow(slug: string) {
+  return getWorkflows().find((w) => w.slug === slug)
+}
+
+export const WORKFLOW_AREAS: WorkflowArea[] = ['AI', 'Agentic AI', 'Data science', 'CSE']
+
+let digestCache: Digest[] | null = null
+
+export function getDigests(): Digest[] {
+  if (digestCache) return digestCache
+  const lookup = (list: string[]) => list.map((s) => getWorkflow(s)).filter((w): w is CatalogEntry => !!w)
+  digestCache = rawDigests().map((d) => ({
+    ...(d as unknown as Omit<Digest, 'githubPicks' | 'repoOfTheDay' | 'tools'>),
+    githubPicks: lookup(slugs(d.githubPicks)),
+    repoOfTheDay: lookup(slugs(d.repoOfTheDay))[0],
+    tools: lookup(slugs(d.tools)),
+  }))
   return digestCache
 }
 
