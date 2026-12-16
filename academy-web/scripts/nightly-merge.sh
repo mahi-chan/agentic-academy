@@ -39,8 +39,13 @@ if [ -n "$existing" ]; then
   pr="$existing"
   gh api -X PATCH "repos/$REPO/pulls/$pr" -f title="$title" -f body="$body" >/dev/null
 else
-  pr=$(gh api -X POST "repos/$REPO/pulls" -f title="$title" -f head="$branch" -f base=master -f body="$body" --jq .number 2>/tmp/pr-err || true)
+  # On an error gh prints the error JSON to stdout, so keep only a plain PR number.
+  if ! pr=$(gh api -X POST "repos/$REPO/pulls" -f title="$title" -f head="$branch" -f base=master -f body="$body" --jq .number 2>/tmp/pr-err); then
+    echo "$pr" >> /tmp/pr-err
+    pr=""
+  fi
 fi
+[[ "${pr:-}" =~ ^[0-9]+$ ]] || pr=""
 
 if [ "$mode" = keep-open ]; then
   if [ -n "$pr" ]; then echo "Left pull request #$pr open for a fix."; else echo "Could not open a pull request: $(cat /tmp/pr-err 2>/dev/null)"; fi
