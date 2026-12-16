@@ -150,8 +150,11 @@ const FEEDS = [
   {source: 'Hugging Face Blog', url: 'https://huggingface.co/blog/feed.xml', category: 'AI'},
   {source: 'MIT Technology Review', url: 'https://www.technologyreview.com/feed/'},
 ]
-const NEWS_MAX = 12
-const PER_FEED = 3
+const NEWS_MAX = 14
+const PER_FEED = 2
+// Shopping deals and gift guides are not news.
+const NOT_NEWS = /\b(deals?|on sale|best price|all-time low|% off|gift guide|gift ideas|coupon|black friday|cyber monday|prime day)\b/i
+const CATEGORY_ORDER = ['AI', 'Security', 'Developer tools', 'Open source', 'Data science', 'Cloud & infra', 'Hardware', 'Research', 'Industry']
 
 const CATEGORY_RULES = [
   ['Security', /\b(vulnerab\w*|ransomware|breach\w*|hack(ed|ers?|ing)?|cve-\d|malware|exploit\w*|phishing|zero-day|backdoor|spyware|cyber\w*)\b/i],
@@ -204,10 +207,15 @@ async function collectNews() {
     let n = 0
     for (const it of parseFeed(r.value)) {
       if (n >= PER_FEED || !fresh(it.date) || !it.summary) continue
+      if (NOT_NEWS.test(it.title)) continue
+      const text = it.summary.replace(/\s*The post .* appeared first on .*$/i, '').trim()
+      const category = categorize(it.title + ' ' + text, f.category)
+      // General feeds also carry science and policy stories; keep only tech ones.
+      if (category === 'Industry' && !f.category) continue
       const ok = add({
         title: clip(it.title, 160),
-        summary: clip(it.summary, 320),
-        category: categorize(it.title + ' ' + it.summary, f.category),
+        summary: clip(text, 320),
+        category,
         source: f.source,
         url: it.url,
       })
@@ -226,6 +234,7 @@ async function collectNews() {
     let n = 0
     for (const h of hits) {
       if (news.length >= NEWS_MAX) break
+      if (NOT_NEWS.test(h.title)) continue
       const host = hostOf(h.url)
       const ok = add({
         title: clip(plain(h.title), 160),
@@ -240,7 +249,9 @@ async function collectNews() {
   } catch (e) {
     log(`Hacker News: skipped (${e.message})`)
   }
-  return news.slice(0, NEWS_MAX)
+  // Biggest themes first; the first story names the day's digest.
+  const rank = (c) => (CATEGORY_ORDER.indexOf(c) + 1 || 99)
+  return news.slice(0, NEWS_MAX).sort((a, b) => rank(a.category) - rank(b.category))
 }
 
 /* ------------------------------ 3. GitHub picks ------------------------------ */
