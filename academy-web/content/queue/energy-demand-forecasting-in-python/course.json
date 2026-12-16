@@ -1,0 +1,358 @@
+{
+ "slug": "energy-demand-forecasting-in-python",
+ "title": "Energy Demand Forecasting in Python: Weather, Uncertainty and Monitoring",
+ "tagline": "Forecast daily electricity demand for four regions with weather as a driver, put calibrated ranges on it, and catch real change in production.",
+ "level": "intermediate",
+ "track": "data-science",
+ "language": "English",
+ "publishedOn": "2026-12-22",
+ "estimatedHours": 10,
+ "primaryTopic": "Energy demand forecasting",
+ "topics": [
+  "Rolling-origin backtesting",
+  "Forecast metrics",
+  "Baselines",
+  "Decomposition and stationarity",
+  "Exponential smoothing",
+  "ARIMA and SARIMAX",
+  "Feature engineering without leakage",
+  "Gradient boosting",
+  "Prediction intervals",
+  "Conformal prediction",
+  "Weather and holiday effects",
+  "Global models",
+  "Hierarchical forecasting",
+  "Monitoring and drift"
+ ],
+ "skills": [
+  "Backtesting forecasts with rolling origins and scaled errors",
+  "Fitting ETS, SARIMA and SARIMAX with statsmodels",
+  "Building leakage-free lag features and gradient-boosted forecasters",
+  "Producing calibrated prediction intervals",
+  "Monitoring forecasts for real change in production"
+ ],
+ "technologies": [
+  {
+   "title": "Python",
+   "category": "language",
+   "url": "https://www.python.org"
+  },
+  {
+   "title": "pandas",
+   "category": "library",
+   "url": "https://pandas.pydata.org"
+  },
+  {
+   "title": "NumPy",
+   "category": "library",
+   "url": "https://numpy.org"
+  },
+  {
+   "title": "statsmodels",
+   "category": "library",
+   "url": "https://www.statsmodels.org"
+  },
+  {
+   "title": "scikit-learn",
+   "category": "library",
+   "url": "https://scikit-learn.org"
+  },
+  {
+   "title": "SciPy",
+   "category": "library",
+   "url": "https://scipy.org"
+  }
+ ],
+ "authors": [
+  {
+   "name": "Agentic Academy",
+   "role": "Instructor"
+  }
+ ],
+ "learningObjectives": [
+  "Explain how order in time changes splitting, validation and scoring",
+  "Backtest forecasts with rolling origins and compare them with MAE, RMSE, MAPE and MASE",
+  "Decompose a series, test it for stationarity and fit ETS, SARIMA and SARIMAX",
+  "Build leakage-free features and a global gradient-boosted forecaster",
+  "Produce prediction intervals that are calibrated by region",
+  "Measure what weather forecasts and holidays are worth, forecast totals, and monitor for real change"
+ ],
+ "prerequisites": [
+  "Comfortable with Python and pandas",
+  "Trained a model with scikit-learn before",
+  "Know what a mean, a correlation and a regression are",
+  "A laptop is enough: every script runs on a CPU, the slowest in about a minute and a half"
+ ],
+ "description": "Build GridCast, a forecasting system for a power company that needs daily electricity demand for four regions, 14 days ahead. You start with the data and a rolling-origin backtest, so every method is judged on forecasts it could really have made, and you set the bar with baselines: copying last week is already within about 4%.\n\nThen you work through the methods that forecasters use: STL decomposition, stationarity tests and autocorrelation; exponential smoothing and seasonal ARIMA with statsmodels; and a gradient-boosted model for all regions at once, built on features that never leak the future. You see real temperatures halve the error, and then find out how much of that survives an actual weather forecast, and how to keep more of it.\n\nThe last two modules turn forecasts into a system: prediction intervals calibrated with conformal prediction, the value of holidays, global models and company totals, and a weather-normalised monitor that catches an unannounced change in one region two days after it starts. If you have taken Practical Time Series Forecasting with Python, the first modules revisit the basics quickly on new data, and the course then goes further on weather drivers, leakage, intervals calibrated by region and monitoring. Every script was run and its real output is shown, with Python 3.13, pandas 3.1, NumPy 2.5, statsmodels 0.15 and scikit-learn 1.10. The data comes from a script with a fixed seed, so your numbers will match.",
+ "resources": [
+  {
+   "title": "Forecasting: Principles and Practice, the Pythonic Way",
+   "url": "https://otexts.com/fpppy/",
+   "type": "course",
+   "source": "Hyndman, Athanasopoulos, Garza, Challu, Mergenthaler and Olivares",
+   "note": "A free textbook in Python covering every method in this course and more."
+  },
+  {
+   "title": "Another look at measures of forecast accuracy",
+   "url": "https://robjhyndman.com/papers/mase.pdf",
+   "type": "paper",
+   "source": "Hyndman and Koehler",
+   "note": "The case for scaled errors such as MASE."
+  },
+  {
+   "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+   "url": "https://arxiv.org/abs/2107.07511",
+   "type": "paper",
+   "source": "Angelopoulos and Bates, 2021",
+   "note": "The idea behind the intervals in module 5."
+  },
+  {
+   "title": "Time-related feature engineering",
+   "url": "https://scikit-learn.org/stable/auto_examples/applications/plot_cyclical_feature_engineering.html",
+   "type": "documentation",
+   "source": "scikit-learn",
+   "note": "Calendar features and gradient boosting on a demand problem."
+  },
+  {
+   "title": "Kaggle forecasting competitions: An overlooked learning opportunity",
+   "url": "https://arxiv.org/abs/2009.07701",
+   "type": "paper",
+   "source": "Bojer and Meldgaard, 2020",
+   "note": "What won six forecasting competitions, and why."
+  }
+ ],
+ "capstone": {
+  "title": "Forecast a public demand series",
+  "tagline": "Take a real daily or hourly series and go from baselines to a monitored forecast with intervals.",
+  "problemStatement": "Pick a public demand series with a driver you can get forecasts for, such as electricity load with temperature, bike rentals with weather, or store sales with promotions and holidays. Define a horizon that someone would use, build a rolling-origin backtest, and compare baselines, a statistical model and a gradient-boosted model. Use only inputs that would be known at forecast time, with forecasts or a fair stand-in for future drivers. Add calibrated 80% intervals, measure what the main driver is worth, and design a monitor with an alert tuned on history.",
+  "overview": "Module 1 gives you the setup; module 2 the backtest and baselines; module 3 the statistical models; module 4 the features and gradient boosting; module 5 the intervals and drivers; module 6 the many-series view and monitoring. Try one thing beyond the course, such as a direct model per lead time or recency weights.",
+  "successCriteria": [
+   "The backtest uses rolling origins, decisions are made on a validation period, and the test period is scored once",
+   "Every model is compared with at least two baselines on MAE, MAPE and MASE, with errors by lead time",
+   "No feature uses information after the forecast origin, and any driver is a forecast or labelled as an upper bound",
+   "80% intervals reach between 75% and 85% coverage, reported by series or segment",
+   "The monitor separates the driver from real change, and its alert is tuned with false alarms counted"
+  ],
+  "finalDeliverable": "A repository with the data preparation, the backtest, every model, the interval and monitoring code and a README with the results table and what you would deploy."
+ },
+ "project": {
+  "title": "GridCast: forecasting daily electricity demand for four regions",
+  "summary": "You build one project across the course: a forecasting system that starts with baselines and ends with a global model, calibrated intervals and a monitor that catches a real change.",
+  "whatYouBuild": [
+   "make_data.py and data.py: four years of demand and temperature, and the backtest setup",
+   "metrics.py and baselines.py: four metrics, a rolling-origin backtest and four baselines",
+   "decompose.py and classical.py: STL, stationarity tests, ETS, SARIMA and SARIMAX",
+   "features.py and gbm.py: leakage-free features and a global gradient-boosted model",
+   "intervals.py and weather.py: quantile and conformal intervals, and what weather and holidays are worth",
+   "many_series.py and monitor.py: global and local models, company totals and a drift monitor"
+  ],
+  "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nmkdir gridcast && cd gridcast\npython -m venv .venv && source .venv/bin/activate\npip install -r requirements.txt\npython make_data.py\n```\n\nrequirements.txt and make_data.py are given in the second lesson. Every later script imports from the same folder, so run them from there.",
+  "finalResult": "A GridCast folder with ten forecasting methods measured on the same 2025 backtest, intervals that cover about 80% of days, a measured value for weather forecasts and holidays, and a monitor that flagged the south's change on 3 May 2025."
+ },
+ "modules": [
+  {
+   "slug": "foundations",
+   "title": "Foundations",
+   "summary": "See what makes time series different, then generate the GridCast data and set up the backtest every lesson uses.",
+   "objectives": [
+    "Name the parts of a demand series and the rules that order in time imposes",
+    "Generate the GridCast data and define forecast origins and a 14-day horizon"
+   ],
+   "estimatedMinutes": 70,
+   "lessons": [
+    "what-makes-time-series-different",
+    "the-gridcast-data"
+   ],
+   "milestone": {
+    "title": "M1 · The data and the backtest setup",
+    "goal": "Four years of daily demand and temperature for four regions on disk, and a data module that defines what is trained on and what is forecast.",
+    "deliverable": "make_data.py and data.py, with data/demand.csv and data/holidays.csv.",
+    "acceptanceCriteria": [
+     "make_data.py writes 5,844 rows: 1,461 days for each of four regions, the same every run",
+     "load adds a holiday flag for the 32 holidays",
+     "ORIGINS has 13 dates and folds yields 14 test days for each, with no day forecast twice"
+    ],
+    "estimatedMinutes": 35,
+    "tasks": [
+     "Install the pinned requirements and run make_data.py.",
+     "Read the first rows of data/demand.csv.",
+     "Write load, series and folds in data.py.",
+     "Check the number of origins and test days."
+    ],
+    "starterCode": "make_data.py is given in full in the second lesson. Start data.py from this outline.\n\n```python title=\"data.py\"\n\"\"\"Load GridCast data and define the backtest: which days we forecast from, and how far ahead.\"\"\"\nfrom pathlib import Path\n\nimport pandas as pd\n\nDATA = Path(\"data\")\nTRAIN_END = pd.Timestamp(\"2024-12-31\")   # models are developed on 2022-2024\nHORIZON = 14                             # we forecast the next 14 days\n# TODO: ORIGINS, every 28 days from 2024-12-31 to 2025-12-17\n\n\ndef load():\n    # TODO: read data/demand.csv with parsed dates and add a boolean holiday column from data/holidays.csv\n    raise NotImplementedError\n\n\ndef series(df, region, column=\"demand_mwh\"):\n    # TODO: one region as a Series indexed by date, with a daily frequency\n    raise NotImplementedError\n\n\ndef folds(index, origins=ORIGINS, horizon=HORIZON):\n    # TODO: for each origin, yield (origin, the next `horizon` dates that are in index)\n    raise NotImplementedError\n```",
+    "expectedOutput": "`python make_data.py` prints:\n\n```text title=\"output\"\ndays 1,461  regions 4  rows 5,844  from 2022-01-01 to 2025-12-31\nmean daily demand by region (MWh): east 4,843, north 5,426, south 4,281, west 2,892\nmean total demand by year (MWh): 2022 16,805, 2023 17,152, 2024 17,652, 2025 18,157\nholidays: 32; temperature range 1.6 to 36.4 C\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"data.py\"\n\"\"\"Load GridCast data and define the backtest: which days we forecast from, and how far ahead.\"\"\"\nfrom pathlib import Path\n\nimport pandas as pd\n\nDATA = Path(\"data\")\nTRAIN_END = pd.Timestamp(\"2024-12-31\")   # models are developed on 2022-2024\nHORIZON = 14                             # we forecast the next 14 days\n# forecast origins: every 28 days through 2025; each forecast covers the 14 days after its origin\nORIGINS = pd.date_range(\"2024-12-31\", \"2025-12-17\", freq=\"28D\")\n\n\ndef load():\n    df = pd.read_csv(DATA / \"demand.csv\", parse_dates=[\"date\"])\n    holidays = set(pd.read_csv(DATA / \"holidays.csv\", parse_dates=[\"date\"])[\"date\"])\n    df[\"holiday\"] = df[\"date\"].isin(holidays)\n    return df\n\n\ndef series(df, region, column=\"demand_mwh\"):\n    \"\"\"One region as a daily series indexed by date.\"\"\"\n    s = df[df[\"region\"] == region].set_index(\"date\")[column]\n    return s.asfreq(\"D\")\n\n\ndef folds(index, origins=ORIGINS, horizon=HORIZON):\n    \"\"\"For each origin: the training dates (up to and including the origin) and the next `horizon` days.\"\"\"\n    for origin in origins:\n        test = pd.date_range(origin + pd.Timedelta(days=1), periods=horizon, freq=\"D\")\n        test = test[test.isin(index)]\n        if len(test):\n            yield origin, test\n```"
+   }
+  },
+  {
+   "slug": "evaluation-and-baselines",
+   "title": "Evaluation and baselines",
+   "summary": "Score forecasts with a rolling-origin backtest and four metrics, then set the bar with simple baselines.",
+   "objectives": [
+    "Compute MAE, RMSE, MAPE and MASE in a rolling-origin backtest",
+    "Build naive, seasonal naive, weekday mean and last-year baselines and tune one honestly"
+   ],
+   "estimatedMinutes": 75,
+   "lessons": [
+    "backtesting-and-forecast-metrics",
+    "simple-baselines"
+   ],
+   "milestone": {
+    "title": "M2 · A backtest and a bar to beat",
+    "goal": "One metrics module used by every later method, and four baselines scored on the 2025 origins.",
+    "deliverable": "metrics.py and baselines.py.",
+    "acceptanceCriteria": [
+     "backtest only ever passes history up to the origin to the forecasting function",
+     "MASE uses the seasonal naive error on 2022 to 2024 as its scale",
+     "The weekday mean of the last four weeks scores MAPE 3.82% and beats the other three baselines"
+    ],
+    "estimatedMinutes": 40,
+    "tasks": [
+     "Write the four metrics in metrics.py.",
+     "Write backtest, score and show.",
+     "Run the four baselines in baselines.py.",
+     "Print MAPE by lead time for the naive forecast and explain the weekend spikes."
+    ],
+    "starterCode": "Start metrics.py from this outline. baselines.py is given in full in the second lesson.\n\n```python title=\"metrics.py\"\n\"\"\"Forecast error metrics and a rolling-origin backtest.\"\"\"\nimport numpy as np\nimport pandas as pd\n\nfrom data import folds\n\n\ndef mae(y, f):\n    raise NotImplementedError  # TODO\n\n\ndef rmse(y, f):\n    raise NotImplementedError  # TODO\n\n\ndef mape(y, f):\n    raise NotImplementedError  # TODO: mean absolute percentage error, in percent\n\n\ndef mase(y, f, history, m=7):\n    # TODO: MAE divided by the in-sample MAE of a seasonal naive forecast with period m\n    raise NotImplementedError\n\n\ndef backtest(forecast, s, **fold_args):\n    # TODO: at every origin call forecast(s[:origin], test_dates) and collect\n    #       origin, date, actual, forecast and lead (1 to 14) in one DataFrame\n    raise NotImplementedError\n\n\ndef score(bt, history):\n    # TODO: a dict with MAE, RMSE, MAPE and MASE\n    raise NotImplementedError\n\n\ndef show(name, scores):\n    # TODO: print the four scores on one line\n    raise NotImplementedError\n```",
+    "expectedOutput": "`python baselines.py` prints:\n\n```text title=\"output\"\nnaive                  MAE   369.0  RMSE   512.5  MAPE  8.64%  MASE 2.353\nseasonal naive         MAE   188.2  RMSE   282.3  MAPE  4.10%  MASE 1.194\nweekday mean (4 weeks) MAE   177.1  RMSE   263.7  MAPE  3.82%  MASE 1.115\nlast year x growth     MAE   223.7  RMSE   334.6  MAPE  4.79%  MASE 1.403\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"metrics.py\"\n\"\"\"Forecast error metrics and a rolling-origin backtest.\"\"\"\nimport numpy as np\nimport pandas as pd\n\nfrom data import folds\n\n\ndef mae(y, f):\n    return float(np.mean(np.abs(np.asarray(y) - np.asarray(f))))\n\n\ndef rmse(y, f):\n    return float(np.sqrt(np.mean((np.asarray(y) - np.asarray(f)) ** 2)))\n\n\ndef mape(y, f):\n    y, f = np.asarray(y), np.asarray(f)\n    return float(np.mean(np.abs((y - f) / y)) * 100)\n\n\ndef mase(y, f, history, m=7):\n    \"\"\"MAE divided by the in-sample MAE of a seasonal naive forecast (same day last week).\"\"\"\n    h = np.asarray(history)\n    scale = np.mean(np.abs(h[m:] - h[:-m]))\n    return mae(y, f) / scale\n\n\ndef backtest(forecast, s, **fold_args):\n    \"\"\"Run `forecast(history, test_dates)` at every origin; return all forecasts in one frame.\"\"\"\n    out = []\n    for origin, test in folds(s.index, **fold_args):\n        history = s[:origin]\n        f = np.asarray(forecast(history, test))\n        out.append(pd.DataFrame({\"origin\": origin, \"date\": test, \"actual\": s[test].to_numpy(),\n                                 \"forecast\": f, \"lead\": np.arange(1, len(test) + 1)}))\n    return pd.concat(out, ignore_index=True)\n\n\ndef score(bt, history):\n    return {\"MAE\": mae(bt.actual, bt.forecast), \"RMSE\": rmse(bt.actual, bt.forecast),\n            \"MAPE\": mape(bt.actual, bt.forecast), \"MASE\": mase(bt.actual, bt.forecast, history)}\n\n\ndef show(name, scores):\n    print(f\"{name:<22} MAE {scores['MAE']:7.1f}  RMSE {scores['RMSE']:7.1f}  \"\n          f\"MAPE {scores['MAPE']:5.2f}%  MASE {scores['MASE']:.3f}\")\n```\n\n```python title=\"baselines.py\"\n\"\"\"Simple forecasts every model must beat, scored with the same backtest.\"\"\"\nimport numpy as np\nimport pandas as pd\n\nfrom data import TRAIN_END, load, series\nfrom metrics import backtest, score, show\n\n\ndef naive(history, test):\n    \"\"\"Tomorrow, and every day after, looks like today.\"\"\"\n    return np.full(len(test), history.iloc[-1])\n\n\ndef seasonal_naive(history, test):\n    \"\"\"Each day looks like the same weekday in the last week of history.\"\"\"\n    last_week = history.iloc[-7:]\n    return [last_week[last_week.index.day_of_week == d.day_of_week].iloc[0] for d in test]\n\n\ndef weekday_mean(history, test, weeks=4):\n    \"\"\"Each day is the mean of the same weekday over the last `weeks` weeks.\"\"\"\n    recent = history.iloc[-7 * weeks:]\n    means = recent.groupby(recent.index.day_of_week).mean()\n    return [means[d.day_of_week] for d in test]\n\n\ndef last_year(history, test):\n    \"\"\"Each day looks like the day 364 days earlier (same weekday), scaled by the year's growth.\"\"\"\n    growth = history.iloc[-28:].mean() / history.iloc[-28 - 364:-364].mean()\n    return [history[d - pd.Timedelta(days=364)] * growth for d in test]\n\n\ndef main():\n    df = load()\n    methods = {\"naive\": naive, \"seasonal naive\": seasonal_naive,\n               \"weekday mean (4 weeks)\": weekday_mean, \"last year x growth\": last_year}\n    for name, fn in methods.items():\n        results = []\n        for region in sorted(df.region.unique()):\n            s = series(df, region)\n            results.append(score(backtest(fn, s), s[:TRAIN_END]))\n        show(name, {k: np.mean([r[k] for r in results]) for k in results[0]})\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  },
+  {
+   "slug": "classical-models",
+   "title": "Classical models",
+   "summary": "Decompose the series and test it for stationarity, then fit exponential smoothing and seasonal ARIMA, with and without temperature.",
+   "objectives": [
+    "Use STL, the ADF test and the autocorrelation function to understand a series",
+    "Fit ETS, SARIMA and SARIMAX in the backtest and compare them with the baselines"
+   ],
+   "estimatedMinutes": 85,
+   "lessons": [
+    "trend-seasonality-and-stationarity",
+    "exponential-smoothing-and-arima"
+   ],
+   "milestone": {
+    "title": "M3 · Statistical forecasts",
+    "goal": "ETS and SARIMA beating or matching the best baseline, and SARIMAX showing what real temperatures are worth.",
+    "deliverable": "decompose.py and classical.py.",
+    "acceptanceCriteria": [
+     "decompose.py prints the weekly and yearly patterns, the ADF p-values and the autocorrelations",
+     "ETS scores MAPE about 3.4% and MASE just under 1",
+     "SARIMAX with real temperatures roughly halves the error and is labelled as an upper bound"
+    ],
+    "estimatedMinutes": 50,
+    "tasks": [
+     "Run decompose.py and connect each autocorrelation peak to a pattern.",
+     "Write ets and sarima in classical.py.",
+     "Add temperature terms in sarimax_temp.",
+     "Run the comparison and note the time each method takes."
+    ],
+    "starterCode": "decompose.py is given in full in the first lesson. Start classical.py from this outline.\n\n```python title=\"classical.py\"\n\"\"\"Classical statistical forecasts: exponential smoothing and seasonal ARIMA, with the same backtest.\"\"\"\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\n\nfrom data import TRAIN_END, load, series\nfrom metrics import backtest, score, show\n\nFIT_DAYS = 730  # fit on the last two years at each origin\n\n\ndef ets(history, test):\n    # TODO: Holt-Winters with a damped additive trend and a multiplicative weekly pattern\n    raise NotImplementedError\n\n\ndef sarima(history, test):\n    # TODO: SARIMA(1,0,1)(1,1,1)7\n    raise NotImplementedError\n\n\ndef sarimax_temp(df, region):\n    # TODO: return a forecast function that adds cooling (max(t - 24, 0) ** 1.4) and\n    #       heating (max(14 - t, 0)) as exogenous inputs, using the real temperature\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: backtest weekday mean, ETS, SARIMA and SARIMAX for every region, print the mean\n    #       scores and how long each method took\n    raise NotImplementedError\n```",
+    "expectedOutput": "`python decompose.py` and `python classical.py` print (times will differ):\n\n```text title=\"output\"\nweekly pattern (MWh above or below the trend):\n  Mon +277  Tue +337  Wed +314  Thu +253  Fri +86  Sat -550  Sun -716\nyearly pattern by month (MWh):\n  1 +142  2 -32  3 -96  4 -123  5 +17  6 +67  7 -38  8 -163  9 -95  10 +51  11 +160  12 +172\ntrend: 5,190 on 2022-01-01 to 5,587 on 2024-12-31\ntrend + weekly + yearly explain 89.2% of the variance\n\nstationarity (augmented Dickey-Fuller, p < 0.05 suggests stationary):\n  demand                         p = 0.095\n  after a weekly difference      p = 0.000\n  weekly then daily difference   p = 0.000\n\nautocorrelation of demand at lag:\n  1: 0.46  2: -0.09  7: 0.86  14: 0.83  30: -0.16  182: 0.67  364: 0.53\nweekday mean (4 weeks) MAE   177.1  RMSE   263.7  MAPE  3.82%  MASE 1.115\n                       0s for 4 regions x 13 origins\nETS                    MAE   159.2  RMSE   240.0  MAPE  3.44%  MASE 0.998\n                       7s for 4 regions x 13 origins\nSARIMA                 MAE   167.9  RMSE   261.6  MAPE  3.55%  MASE 1.049\n                       33s for 4 regions x 13 origins\nSARIMAX + temperature  MAE    88.8  RMSE   142.1  MAPE  1.97%  MASE 0.560\n                       45s for 4 regions x 13 origins\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"decompose.py\"\n\"\"\"Look inside one series: trend, weekly and yearly patterns, stationarity and autocorrelation.\"\"\"\nimport numpy as np\nfrom statsmodels.tsa.seasonal import STL\nfrom statsmodels.tsa.stattools import acf, adfuller\n\nfrom data import TRAIN_END, load, series\n\n\ndef main():\n    df = load()\n    s = series(df, \"north\")[:TRAIN_END]\n\n    weekly = STL(s, period=7, robust=True).fit()\n    yearly = STL(weekly.trend, period=365, robust=True).fit()\n    by_day = weekly.seasonal.groupby(s.index.day_of_week).mean()\n    names = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\n    print(\"weekly pattern (MWh above or below the trend):\")\n    print(\"  \" + \"  \".join(f\"{n} {v:+.0f}\" for n, v in zip(names, by_day)))\n    month = yearly.seasonal.groupby(s.index.month).mean()\n    print(\"yearly pattern by month (MWh):\")\n    print(\"  \" + \"  \".join(f\"{m} {v:+.0f}\" for m, v in month.items()))\n    tr = yearly.trend\n    print(f\"trend: {tr.iloc[0]:,.0f} on {tr.index[0].date()} to {tr.iloc[-1]:,.0f} on {tr.index[-1].date()}\")\n    resid = s - weekly.seasonal - yearly.seasonal - yearly.trend\n    share = 1 - resid.var() / s.var()\n    print(f\"trend + weekly + yearly explain {share:.1%} of the variance\")\n\n    print(\"\\nstationarity (augmented Dickey-Fuller, p < 0.05 suggests stationary):\")\n    for name, x in [(\"demand\", s), (\"after a weekly difference\", s.diff(7)),\n                    (\"weekly then daily difference\", s.diff(7).diff())]:\n        p = adfuller(x.dropna(), autolag=\"AIC\", result_object=True).pvalue\n        print(f\"  {name:<30} p = {p:.3f}\")\n\n    r = acf(s, nlags=371)\n    print(\"\\nautocorrelation of demand at lag:\")\n    print(\"  \" + \"  \".join(f\"{k}: {r[k]:.2f}\" for k in (1, 2, 7, 14, 30, 182, 364)))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"classical.py\"\n\"\"\"Classical statistical forecasts: exponential smoothing and seasonal ARIMA, with the same backtest.\"\"\"\nimport time\nimport warnings\n\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.tools.sm_exceptions import ConvergenceWarning\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\n\nfrom baselines import weekday_mean\nfrom data import TRAIN_END, load, series\nfrom metrics import backtest, score, show\n\nwarnings.simplefilter(\"ignore\", ConvergenceWarning)\nFIT_DAYS = 730  # fit on the last two years at each origin, so fits stay quick\n\n\ndef ets(history, test):\n    \"\"\"Holt-Winters: a damped trend and a multiplicative weekly pattern.\"\"\"\n    model = ExponentialSmoothing(history.iloc[-FIT_DAYS:], trend=\"add\", damped_trend=True,\n                                 seasonal=\"mul\", seasonal_periods=7)\n    return model.fit().forecast(len(test)).to_numpy()\n\n\ndef sarima(history, test):\n    \"\"\"SARIMA(1,0,1)(1,1,1)7: a weekly difference, then short-term and weekly structure.\"\"\"\n    model = SARIMAX(history.iloc[-FIT_DAYS:], order=(1, 0, 1), seasonal_order=(1, 1, 1, 7))\n    return model.fit(disp=False).forecast(len(test)).to_numpy()\n\n\ndef sarimax_temp(df, region):\n    \"\"\"SARIMA plus temperature terms; in the backtest it is given the real temperature (an upper bound).\"\"\"\n    temp = series(df, region, \"temp_c\")\n    exog = pd.DataFrame({\"cooling\": np.maximum(temp - 24, 0) ** 1.4, \"heating\": np.maximum(14 - temp, 0)})\n\n    def forecast(history, test):\n        h = history.iloc[-FIT_DAYS:]\n        model = SARIMAX(h, exog=exog.loc[h.index], order=(1, 0, 1), seasonal_order=(1, 1, 1, 7))\n        return model.fit(disp=False).forecast(len(test), exog=exog.loc[test]).to_numpy()\n    return forecast\n\n\ndef main():\n    df = load()\n    regions = sorted(df.region.unique())\n    for name, make in [(\"weekday mean (4 weeks)\", lambda r: weekday_mean), (\"ETS\", lambda r: ets),\n                       (\"SARIMA\", lambda r: sarima), (\"SARIMAX + temperature\", lambda r: sarimax_temp(df, r))]:\n        start, results = time.time(), []\n        for region in regions:\n            s = series(df, region)\n            results.append(score(backtest(make(region), s), s[:TRAIN_END]))\n        show(name, {k: np.mean([r[k] for r in results]) for k in results[0]})\n        print(f\"{'':<22} {time.time() - start:.0f}s for {len(regions)} regions x 13 origins\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  },
+  {
+   "slug": "machine-learning-forecasts",
+   "title": "Machine learning forecasts",
+   "summary": "Build lag, rolling, calendar and weather features that never leak the future, then train one gradient-boosted model for all regions.",
+   "objectives": [
+    "Build a feature table where every feature is known 14 days ahead",
+    "Train a global gradient-boosted model on a ratio target and test which features matter"
+   ],
+   "estimatedMinutes": 85,
+   "lessons": [
+    "features-without-leakage",
+    "gradient-boosting-for-forecasting"
+   ],
+   "milestone": {
+    "title": "M4 · A gradient-boosted forecaster",
+    "goal": "One model for four regions, retrained at every origin, that beats ETS without temperature and halves the error with real temperatures.",
+    "deliverable": "features.py and gbm.py, with data/gbm_backtest.csv.",
+    "acceptanceCriteria": [
+     "No demand feature uses a day less than 14 days before the target",
+     "The ratio target without temperature scores MAPE about 3.3%, below ETS",
+     "Adding a lag_1 feature visibly improves the backtest, and you can explain why that result is not real"
+    ],
+    "estimatedMinutes": 50,
+    "tasks": [
+     "Write make_features with lags, shifted rolling means, calendar and temperature features.",
+     "Write gbm_backtest with a ratio target.",
+     "Run the three variants in gbm.py.",
+     "Remove features one at a time and compare."
+    ],
+    "starterCode": "features.py is given in full in the first lesson. Start gbm.py from this outline.\n\n```python title=\"gbm.py\"\n\"\"\"One gradient-boosted model for all four regions, retrained at every backtest origin.\"\"\"\nimport numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import HistGradientBoostingRegressor\n\nfrom data import ORIGINS, TRAIN_END, load, series\nfrom features import FEATURES, make_features\nfrom metrics import mae, mape, mase\n\nPARAMS = dict(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=20,\n              categorical_features=[\"region_code\"], random_state=0)\n\n\ndef gbm_backtest(table, features, target=\"ratio\", params=PARAMS, origins=ORIGINS,\n                 adjust_test=None, half_life=None):\n    # TODO: drop rows with missing features; at each origin train on rows up to the origin\n    #       and predict the next 14 days for every region\n    # TODO: with target=\"ratio\", train on demand / mean_28 and multiply predictions back\n    # TODO: optional adjust_test(test, origin) and recency weights with the given half life\n    raise NotImplementedError\n\n\ndef summarise(name, bt, df):\n    # TODO: MAE, MAPE and MASE per region, averaged\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: raw target without temperature, ratio target without temperature,\n    #       ratio target with temperature; save the last backtest to data/gbm_backtest.csv\n    raise NotImplementedError\n```",
+    "expectedOutput": "`python features.py` and `python gbm.py` print (times will differ):\n\n```text title=\"output\"\n5,844 rows, 16 features; rows with a missing feature: 1,456 (the first year, which lacks lag_364)\nnorth on 2025-01-15:\n  demand_mwh     6,054.9\n  lag_14         5,177.2\n  lag_21         5,274.1\n  lag_28         6,237.2\n  lag_35         5,894.8\n  lag_364        5,713.0\n  mean_28        5,670.3\n  mean_7         5,659.8\n  same_weekday   5,645.8\n  day_of_week    2\n  day_of_year    15\n  month          1\n  holiday        0\n  temp_c         10.2\n  cooling        0.0\n  heating        3.8\n  region_code    1\nraw target, no temperature     MAE  158.2  MAPE  3.35%  MASE 0.989\n                               10s, 13 models\nratio target, no temperature   MAE  156.4  MAPE  3.31%  MASE 0.979\n                               10s, 13 models\nratio target, with temperature MAE   86.1  MAPE  1.90%  MASE 0.546\n                               11s, 13 models\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"features.py\"\n\"\"\"Turn the daily series into a table a machine learning model can learn from, without leaking the future.\"\"\"\nimport numpy as np\nimport pandas as pd\n\nfrom data import HORIZON\n\nLAGS = [14, 21, 28, 35, 364]   # all at least HORIZON days back, so they are known when we forecast\n\n\ndef make_features(df):\n    \"\"\"One row per region and day. Every demand feature uses only days at least HORIZON days earlier.\"\"\"\n    df = df.sort_values([\"region\", \"date\"]).copy()\n    g = df.groupby(\"region\")[\"demand_mwh\"]\n    for lag in LAGS:\n        df[f\"lag_{lag}\"] = g.shift(lag)\n    df[\"mean_28\"] = g.transform(lambda s: s.shift(HORIZON).rolling(28).mean())\n    df[\"mean_7\"] = g.transform(lambda s: s.shift(HORIZON).rolling(7).mean())\n    # the same weekday, averaged over the four most recent known weeks\n    df[\"same_weekday\"] = df[[f\"lag_{k}\" for k in (14, 21, 28, 35)]].mean(axis=1)\n    df[\"day_of_week\"] = df[\"date\"].dt.day_of_week\n    df[\"day_of_year\"] = df[\"date\"].dt.day_of_year\n    df[\"month\"] = df[\"date\"].dt.month\n    df[\"holiday\"] = df[\"holiday\"].astype(int)\n    df[\"cooling\"] = np.maximum(df[\"temp_c\"] - 24, 0)\n    df[\"heating\"] = np.maximum(14 - df[\"temp_c\"], 0)\n    df[\"region_code\"] = df[\"region\"].astype(\"category\").cat.codes\n    return df\n\n\nFEATURES = [f\"lag_{k}\" for k in LAGS] + [\"mean_28\", \"mean_7\", \"same_weekday\", \"day_of_week\",\n            \"day_of_year\", \"month\", \"holiday\", \"temp_c\", \"cooling\", \"heating\", \"region_code\"]\n\n\ndef main():\n    from data import load\n    df = make_features(load())\n    row = df[(df.region == \"north\") & (df.date == pd.Timestamp(\"2025-01-15\"))]\n    print(f\"{len(df):,} rows, {len(FEATURES)} features; rows with a missing feature: \"\n          f\"{df[FEATURES].isna().any(axis=1).sum():,} (the first year, which lacks lag_364)\")\n    print(\"north on 2025-01-15:\")\n    for col in [\"demand_mwh\"] + FEATURES:\n        v = row[col].iloc[0]\n        print(f\"  {col:<14} {v:,.1f}\" if isinstance(v, float) else f\"  {col:<14} {v}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"gbm.py\"\n\"\"\"One gradient-boosted model for all four regions, retrained at every backtest origin.\"\"\"\nimport time\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import HistGradientBoostingRegressor\n\nfrom data import ORIGINS, TRAIN_END, load, series\nfrom features import FEATURES, make_features\nfrom metrics import mae, mape, mase\n\nPARAMS = dict(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=20,\n              categorical_features=[\"region_code\"], random_state=0)\n\n\ndef gbm_backtest(table, features, target=\"ratio\", params=PARAMS, origins=ORIGINS,\n                 adjust_test=None, half_life=None):\n    \"\"\"Train on every row up to the origin, forecast the next 14 days for every region.\"\"\"\n    table = table.dropna(subset=features)\n    cats = [c for c in params.get(\"categorical_features\", []) if c in features]\n    params = {**params, \"categorical_features\": cats or \"from_dtype\"}\n    out = []\n    for origin in origins:\n        train = table[table.date <= origin]\n        test = table[(table.date > origin) & (table.date <= origin + pd.Timedelta(days=14))]\n        if test.empty:\n            continue\n        if adjust_test is not None:        # e.g. swap real temperatures for forecasts\n            test = adjust_test(test.copy(), origin)\n        y = train.demand_mwh / train.mean_28 if target == \"ratio\" else train.demand_mwh\n        # optional recency weights: a row half_life days old counts half as much as today's\n        w = None if half_life is None else 0.5 ** ((origin - train.date).dt.days / half_life).to_numpy()\n        model = HistGradientBoostingRegressor(**params).fit(train[features], y, sample_weight=w)\n        pred = model.predict(test[features])\n        f = pred * test.mean_28 if target == \"ratio\" else pred\n        out.append(test[[\"region\", \"date\", \"demand_mwh\"]].assign(forecast=np.asarray(f),\n                                                                  origin=origin))\n    return pd.concat(out, ignore_index=True)\n\n\ndef summarise(name, bt, df):\n    rows = []\n    for region, g in bt.groupby(\"region\"):\n        hist = series(df, region)[:TRAIN_END]\n        rows.append((mae(g.demand_mwh, g.forecast), mape(g.demand_mwh, g.forecast),\n                     mase(g.demand_mwh, g.forecast, hist)))\n    m = np.mean(rows, axis=0)\n    print(f\"{name:<30} MAE {m[0]:6.1f}  MAPE {m[1]:5.2f}%  MASE {m[2]:.3f}\")\n\n\ndef main():\n    df = load()\n    table = make_features(df)\n    no_temp = [f for f in FEATURES if f not in (\"temp_c\", \"cooling\", \"heating\")]\n    for name, feats, target in [(\"raw target, no temperature\", no_temp, \"raw\"),\n                                (\"ratio target, no temperature\", no_temp, \"ratio\"),\n                                (\"ratio target, with temperature\", FEATURES, \"ratio\")]:\n        start = time.time()\n        bt = gbm_backtest(table, feats, target)\n        summarise(name, bt, df)\n        print(f\"{'':<30} {time.time() - start:.0f}s, 13 models\")\n    bt.to_csv(\"data/gbm_backtest.csv\", index=False)\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  },
+  {
+   "slug": "uncertainty-and-drivers",
+   "title": "Uncertainty and drivers",
+   "summary": "Turn point forecasts into calibrated ranges, and measure what weather forecasts and holidays are really worth.",
+   "objectives": [
+    "Build quantile and split conformal intervals and check their coverage by region",
+    "Replace real temperatures with forecasts and climate normals, and measure the holiday flag"
+   ],
+   "estimatedMinutes": 90,
+   "lessons": [
+    "prediction-intervals",
+    "weather-and-holidays"
+   ],
+   "milestone": {
+    "title": "M5 · Honest forecasts with ranges",
+    "goal": "80% intervals that cover about 80% of days, and a measured answer to what temperature is worth with only a weather forecast.",
+    "deliverable": "intervals.py and weather.py.",
+    "acceptanceCriteria": [
+     "Conformal intervals cover about 80% of days, and coverage is reported by region",
+     "The weather table shows real, forecast and normal temperatures, and MAPE by lead time",
+     "The holiday comparison scores holidays and other days separately"
+    ],
+    "estimatedMinutes": 55,
+    "tasks": [
+     "Write the quantile and conformal parts of intervals.py.",
+     "Print coverage overall and by region.",
+     "Run weather.py and read the MAPE by lead time.",
+     "Write two sentences on how you would use temperature in production."
+    ],
+    "starterCode": "Start intervals.py from this outline. weather.py is given in full in the second lesson.\n\n```python title=\"intervals.py\"\n\"\"\"Forecast ranges, not just single numbers: quantile models and split conformal intervals.\"\"\"\nimport numpy as np\nimport pandas as pd\n\nfrom data import load\nfrom features import FEATURES, make_features\nfrom gbm import PARAMS, gbm_backtest\n\nTARGET_COVERAGE = 0.80\n\n\ndef quantile_backtest(table, alpha):\n    # TODO: gbm_backtest with loss=\"quantile\" and quantile=alpha\n    raise NotImplementedError\n\n\ndef coverage_and_width(actual, low, high):\n    # TODO: share of actuals inside [low, high], and the mean width\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: 1. a 10th and a 90th percentile model; print coverage and width\n    # TODO: 2. split conformal: backtest 12 warm-up origins in 2024, then widen each 2025\n    #          forecast by the 80th percentile of relative errors from the 8 folds before it\n    # TODO: print coverage overall and by region\n    raise NotImplementedError\n```",
+    "expectedOutput": "`python intervals.py` and `python weather.py` print:\n\n```text title=\"output\"\nquantile models (10th to 90th):   coverage 59.1%  mean width 184 MWh\nsplit conformal (80%, 8 folds):   coverage 81.5%  mean width 267 MWh\nconformal coverage by region: east 91%, north 88%, south 63%, west 84%\ntemperature (all models trained on real temperatures):\n  no temperature               MAE  156.4  MAPE  3.31%  MASE 0.979\n  real temperature (cheating)  MAE   86.1  MAPE  1.90%  MASE 0.546\n  forecast temperature         MAE  151.6  MAPE  3.24%  MASE 0.953\n  climate normals              MAE  170.2  MAPE  3.58%  MASE 1.060\n\nforecast temperature, MAPE by lead time:\n  day 1: 2.08%  day 3: 2.40%  day 7: 2.85%  day 10: 4.31%  day 14: 5.06%\n\n  forecast temp to day 7, then none MAE  135.3  MAPE  2.88%  MASE 0.847\n\nholidays:\n  with the holiday flag  MAPE on holidays  2.84%  on other days 1.87%  (5 holidays in the test folds)\n  without it             MAPE on holidays 12.22%  on other days 2.05%  (5 holidays in the test folds)\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"intervals.py\"\n\"\"\"Forecast ranges, not just single numbers: quantile models and split conformal intervals.\"\"\"\nimport numpy as np\nimport pandas as pd\n\nfrom data import load\nfrom features import FEATURES, make_features\nfrom gbm import PARAMS, gbm_backtest\n\nTARGET_COVERAGE = 0.80\n\n\ndef quantile_backtest(table, alpha):\n    params = {**PARAMS, \"loss\": \"quantile\", \"quantile\": alpha}\n    return gbm_backtest(table, FEATURES, \"ratio\", params)\n\n\ndef coverage_and_width(actual, low, high):\n    inside = (actual >= low) & (actual <= high)\n    return inside.mean(), np.mean(high - low)\n\n\ndef main():\n    table = make_features(load())\n\n    # 1. Quantile regression: one model for the 10th percentile and one for the 90th.\n    point = gbm_backtest(table, FEATURES)\n    low = quantile_backtest(table, 0.10).forecast.to_numpy()\n    high = quantile_backtest(table, 0.90).forecast.to_numpy()\n    cov, width = coverage_and_width(point.demand_mwh.to_numpy(), low, high)\n    print(f\"quantile models (10th to 90th):   coverage {cov:.1%}  mean width {width:,.0f} MWh\")\n\n    # 2. Split conformal: widen the point forecast by the size of recent real forecast errors.\n    #    Errors from 2024 backtests seed it; each 2025 origin uses the errors of the 8 folds before it.\n    warmup = pd.date_range(\"2024-01-02\", periods=12, freq=\"28D\")\n    history = gbm_backtest(table, FEATURES, origins=warmup)\n    errors = pd.concat([history, point], ignore_index=True)\n    errors[\"rel_error\"] = (errors.demand_mwh - errors.forecast).abs() / errors.forecast\n    folds = sorted(errors.origin.unique())\n\n    lows, highs = [], []\n    for origin, g in point.groupby(\"origin\"):\n        k = folds.index(origin)\n        recent = errors[errors.origin.isin(folds[max(0, k - 8):k])]\n        q = np.quantile(recent.rel_error, TARGET_COVERAGE)\n        lows.append(g.forecast * (1 - q)); highs.append(g.forecast * (1 + q))\n    low_c, high_c = pd.concat(lows).to_numpy(), pd.concat(highs).to_numpy()\n    cov, width = coverage_and_width(point.demand_mwh.to_numpy(), low_c, high_c)\n    print(f\"split conformal (80%, 8 folds):   coverage {cov:.1%}  mean width {width:,.0f} MWh\")\n\n    by_region = point.assign(inside=(point.demand_mwh >= low_c) & (point.demand_mwh <= high_c))\n    print(\"conformal coverage by region:\",\n          \", \".join(f\"{r} {v:.0%}\" for r, v in by_region.groupby(\"region\").inside.mean().items()))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"weather.py\"\n\"\"\"What temperature and holidays are worth when you only know what you would know at forecast time.\"\"\"\nimport numpy as np\nimport pandas as pd\n\nfrom data import TRAIN_END, load\nfrom features import FEATURES, make_features\nfrom gbm import gbm_backtest, summarise\nfrom metrics import mape\n\nWEATHER_SEED = 3\n\n\ndef with_temperature(test, temp):\n    test[\"temp_c\"] = temp\n    test[\"cooling\"] = np.maximum(test[\"temp_c\"] - 24, 0)\n    test[\"heating\"] = np.maximum(14 - test[\"temp_c\"], 0)\n    return test\n\n\ndef forecast_temperature(test, origin):\n    \"\"\"A stand-in for a weather service: the real temperature plus an error that grows with lead time.\"\"\"\n    lead = (test[\"date\"] - origin).dt.days.to_numpy()\n    rng = np.random.default_rng([WEATHER_SEED, origin.day_of_year])\n    error = rng.normal(0, 1, len(test)) * (0.8 + 0.25 * lead)\n    return with_temperature(test, test[\"temp_c\"].to_numpy() + error)\n\n\ndef normal_temperature(table):\n    \"\"\"Climate normals: the average temperature for each region and day of year over 2022-2024.\"\"\"\n    hist = table[table.date <= TRAIN_END]\n    normals = hist.groupby([\"region\", \"day_of_year\"])[\"temp_c\"].mean()\n\n    def adjust(test, origin):\n        keys = list(zip(test[\"region\"], test[\"day_of_year\"]))\n        return with_temperature(test, normals.reindex(keys).to_numpy())\n    return adjust\n\n\ndef main():\n    df = load()\n    table = make_features(df)\n    no_temp = [f for f in FEATURES if f not in (\"temp_c\", \"cooling\", \"heating\")]\n\n    print(\"temperature (all models trained on real temperatures):\")\n    runs = [(\"no temperature\", no_temp, None),\n            (\"real temperature (cheating)\", FEATURES, None),\n            (\"forecast temperature\", FEATURES, forecast_temperature),\n            (\"climate normals\", FEATURES, normal_temperature(table))]\n    results = {}\n    for name, feats, adjust in runs:\n        results[name] = bt = gbm_backtest(table, feats, adjust_test=adjust)\n        summarise(\"  \" + name, bt, df)\n\n    bt = results[\"forecast temperature\"].assign(lead=lambda d: (d.date - d.origin).dt.days)\n    print(\"\\nforecast temperature, MAPE by lead time:\")\n    print(\"  \" + \"  \".join(f\"day {k}: {mape(g.demand_mwh, g.forecast):.2f}%\"\n                           for k, g in bt.groupby(\"lead\") if k in (1, 3, 7, 10, 14)))\n\n    print()\n    blend = bt.copy()\n    nt = results[\"no temperature\"].assign(lead=lambda d: (d.date - d.origin).dt.days)\n    late = blend[\"lead\"] > 7\n    blend.loc[late, \"forecast\"] = nt.loc[late, \"forecast\"].to_numpy()\n    summarise(\"  forecast temp to day 7, then none\", blend, df)\n\n    print(\"\\nholidays:\")\n    no_hol = [f for f in FEATURES if f != \"holiday\"]\n    for name, feats in [(\"with the holiday flag\", FEATURES), (\"without it\", no_hol)]:\n        b = gbm_backtest(table, feats)\n        hol = b.merge(table[[\"region\", \"date\", \"holiday\"]], on=[\"region\", \"date\"])\n        h, n = hol[hol.holiday == 1], hol[hol.holiday == 0]\n        print(f\"  {name:<22} MAPE on holidays {mape(h.demand_mwh, h.forecast):5.2f}%  \"\n              f\"on other days {mape(n.demand_mwh, n.forecast):.2f}%  ({len(h) // 4} holidays in the test folds)\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  },
+  {
+   "slug": "forecasting-in-production",
+   "title": "Forecasting in production",
+   "summary": "Forecast many series and their total with one model, then monitor demand and catch a real change before it costs money.",
+   "objectives": [
+    "Compare global and local models and bottom-up and direct totals",
+    "Monitor with a weather-normalised model and alert on a lasting change"
+   ],
+   "estimatedMinutes": 85,
+   "lessons": [
+    "forecasting-many-series",
+    "monitoring-and-retraining"
+   ],
+   "milestone": {
+    "title": "M6 · A system you can run",
+    "goal": "Forecasts for four regions and their total from one honest model, and a monitor that flags the south's change within days.",
+    "deliverable": "many_series.py and monitor.py.",
+    "acceptanceCriteria": [
+     "The global model beats per-region models, and bottom-up beats the direct total",
+     "The hot-day gap table shows the south's jump in May and how each refit policy absorbs it",
+     "The alert fires for the south on 3 May 2025 and in no other region"
+    ],
+    "estimatedMinutes": 50,
+    "tasks": [
+     "Run many_series.py and compare the four results.",
+     "Write design, fit and run in monitor.py.",
+     "Write first_alert and try other thresholds.",
+     "Write down what the team should do when the alert fires."
+    ],
+    "starterCode": "many_series.py is given in full in the first lesson. Start monitor.py from this outline.\n\n```python title=\"monitor.py\"\n\"\"\"Watch demand in production with a weather-normalised model, and catch the change in the south region.\"\"\"\nimport numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\nfrom data import TRAIN_END, load\n\nHOT = 28.0\nALERT_DAYS = 3\nALERT_GAP = 0.04\n\n\ndef design(d):\n    # TODO: weekday dummies, years since 2022, holiday, cooling ** 1.4 and heating columns\n    raise NotImplementedError\n\n\ndef fit(history, half_life=None, as_of=None):\n    # TODO: LinearRegression on log demand, with optional recency weights\n    raise NotImplementedError\n\n\ndef run(df, region, policy):\n    # TODO: expected demand for each 2025 day under \"once\", \"monthly\" or \"weighted\",\n    #       and the gap: actual / expected - 1\n    raise NotImplementedError\n\n\ndef first_alert(r):\n    # TODO: the first date that ends ALERT_DAYS hot days in a row, each with gap > ALERT_GAP\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: the hot-day gap table for the south and east, the alerts for every region and\n    #       policy, and the south's cooling coefficient before and after May 2025\n    raise NotImplementedError\n```",
+    "expectedOutput": "`python many_series.py` and `python monitor.py` print:\n\n```text title=\"output\"\none global model               MAE  156.4  MAPE  3.31%  MASE 0.979\none model per region           MAE  176.6  MAPE  3.77%  MASE 1.105\n\ntotal demand, MAPE: bottom-up from the global model 2.21%  direct model on the total 2.39%\nfor comparison, MAPE across the four regions: 3.31%\ndemand above what the weather explains, on hot days (%), 2025:\n                                    region    Jan-Apr  May-Jun  Jul-Aug\n  fit once on 2022-2024             east         -0.8     -0.7     +0.5\n  fit once on 2022-2024             south        +0.1    +10.2     +7.9\n  refit monthly                     east         -0.7     -0.4     +1.0\n  refit monthly                     south        +0.0     +9.5     +5.7\n  refit monthly, recency weighted   east         -1.3     +0.0     +1.5\n  refit monthly, recency weighted   south        -0.5     +7.6     +1.2\n  hot days in 2025: south 88\n\nalert: 3 hot days in a row, each more than 4% above what the weather explains\n  fit once on 2022-2024             east none  north none  south 2025-05-03  west none\n  refit monthly                     east none  north none  south 2025-05-03  west none\n  refit monthly, recency weighted   east none  north none  south 2025-05-03  west none\n\nsouth cooling coefficient: 2022-2024 fit 0.0110, May-Dec 2025 fit 0.0180 (1.63 times)\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"many_series.py\"\n\"\"\"Forecasting many related series: one model per region or one for all, and adding up to a total.\"\"\"\nimport pandas as pd\n\nfrom data import load\nfrom features import FEATURES, make_features\nfrom gbm import gbm_backtest, summarise\nfrom metrics import mape\n\nHONEST = [f for f in FEATURES if f not in (\"temp_c\", \"cooling\", \"heating\")]  # nothing we would not know\n\n\ndef main():\n    df = load()\n    table = make_features(df)\n\n    global_bt = gbm_backtest(table, HONEST)\n    summarise(\"one global model\", global_bt, df)\n    local = [gbm_backtest(table[table.region == r], [f for f in HONEST if f != \"region_code\"])\n             for r in sorted(df.region.unique())]\n    local_bt = pd.concat(local, ignore_index=True)\n    summarise(\"one model per region\", local_bt, df)\n\n    # The grid operator also needs the total. Add the regions up, or forecast the total directly?\n    total = df.groupby(\"date\", as_index=False).agg(demand_mwh=(\"demand_mwh\", \"sum\"),\n                                                  temp_c=(\"temp_c\", \"mean\"), holiday=(\"holiday\", \"first\"))\n    total_table = make_features(total.assign(region=\"total\"))\n    direct = gbm_backtest(total_table, [f for f in HONEST if f != \"region_code\"])\n    bottom_up = global_bt.groupby([\"origin\", \"date\"], as_index=False)[[\"demand_mwh\", \"forecast\"]].sum()\n    print(f\"\\ntotal demand, MAPE: bottom-up from the global model {mape(bottom_up.demand_mwh, bottom_up.forecast):.2f}%\"\n          f\"  direct model on the total {mape(direct.demand_mwh, direct.forecast):.2f}%\")\n    region_mape = mape(global_bt.demand_mwh, global_bt.forecast)\n    print(f\"for comparison, MAPE across the four regions: {region_mape:.2f}%\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"monitor.py\"\n\"\"\"Watch demand in production with a weather-normalised model, and catch the change in the south region.\"\"\"\nimport numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\nfrom data import TRAIN_END, load\n\nHOT = 28.0           # a hot day, in degrees C\nALERT_DAYS = 3       # alert after this many hot days in a row ...\nALERT_GAP = 0.04     # ... each with demand more than 4% above what the weather explains\n\n\ndef design(d):\n    \"\"\"Columns a utility would use to explain demand: trend, weekday, holiday and temperature.\"\"\"\n    years = (d.date - pd.Timestamp(\"2022-01-01\")).dt.days / 365.25\n    X = pd.get_dummies(d.date.dt.day_of_week, prefix=\"dow\", drop_first=True).astype(float)\n    X[\"years\"] = years.to_numpy()\n    X[\"holiday\"] = d.holiday.astype(float).to_numpy()\n    X[\"cooling\"] = (np.maximum(d.temp_c - 24, 0) ** 1.4).to_numpy()\n    X[\"heating\"] = np.maximum(14 - d.temp_c, 0).to_numpy()\n    return X.to_numpy()\n\n\ndef fit(history, half_life=None, as_of=None):\n    w = None if half_life is None else 0.5 ** ((as_of - history.date).dt.days / half_life).to_numpy()\n    return LinearRegression().fit(design(history), np.log(history.demand_mwh), sample_weight=w)\n\n\ndef expected(model, d):\n    return np.exp(model.predict(design(d)))\n\n\ndef run(df, region, policy):\n    \"\"\"Expected demand for every 2025 day. 'once': fit on 2022-2024; otherwise refit on the 1st of each month.\"\"\"\n    d = df[df.region == region].reset_index(drop=True)\n    out = []\n    for month in range(1, 13):\n        as_of = pd.Timestamp(2025, month, 1)\n        history = d[d.date < (TRAIN_END + pd.Timedelta(days=1) if policy == \"once\" else as_of)]\n        model = fit(history, half_life=60 if policy == \"weighted\" else None, as_of=as_of)\n        days = d[(d.date >= as_of) & (d.date.dt.month == month) & (d.date.dt.year == 2025)]\n        out.append(days.assign(expected=expected(model, days)))\n    out = pd.concat(out)\n    out[\"gap\"] = out.demand_mwh / out.expected - 1     # above zero: more demand than the weather explains\n    return out\n\n\ndef first_alert(r):\n    run_ = 0\n    for date, temp, gap in zip(r.date, r.temp_c, r.gap):\n        if temp >= HOT:\n            run_ = run_ + 1 if gap > ALERT_GAP else 0\n            if run_ >= ALERT_DAYS:\n                return date.date()\n    return None\n\n\ndef main():\n    df = load()\n    regions = sorted(df.region.unique())\n    policies = {\"fit once on 2022-2024\": \"once\", \"refit monthly\": \"monthly\",\n                \"refit monthly, recency weighted\": \"weighted\"}\n    print(\"demand above what the weather explains, on hot days (%), 2025:\")\n    print(f\"  {'':<34}{'region':<8}{'Jan-Apr':>9}{'May-Jun':>9}{'Jul-Aug':>9}\")\n    alerts = {}\n    for name, policy in policies.items():\n        for region in regions:\n            r = run(df, region, policy)\n            alerts[(name, region)] = first_alert(r)\n            if region not in (\"south\", \"east\"):\n                continue\n            hot = r[r.temp_c >= HOT]\n            cells = [hot.gap[hot.date.dt.month.between(a, b)].mean() * 100 for a, b in [(1, 4), (5, 6), (7, 8)]]\n            print(f\"  {name:<34}{region:<8}\" + \"\".join(f\"{c:+9.1f}\" for c in cells))\n    hot_days = df[(df.region == \"south\") & (df.date.dt.year == 2025) & (df.temp_c >= HOT)]\n    print(f\"  hot days in 2025: south {len(hot_days)}\")\n\n    print(f\"\\nalert: {ALERT_DAYS} hot days in a row, each more than {ALERT_GAP:.0%} above what the weather explains\")\n    for name in policies:\n        print(f\"  {name:<34}\" + \"  \".join(f\"{r} {alerts[(name, r)] or 'none'}\" for r in regions))\n\n    once = fit(df[(df.region == \"south\") & (df.date <= TRAIN_END)])\n    late = fit(df[(df.region == \"south\") & (df.date >= \"2025-05-01\")])\n    names = [\"dow_1\", \"dow_2\", \"dow_3\", \"dow_4\", \"dow_5\", \"dow_6\", \"years\", \"holiday\", \"cooling\", \"heating\"]\n    i = names.index(\"cooling\")\n    print(f\"\\nsouth cooling coefficient: 2022-2024 fit {once.coef_[i]:.4f}, May-Dec 2025 fit {late.coef_[i]:.4f} \"\n          f\"({late.coef_[i] / once.coef_[i]:.2f} times)\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  }
+ ]
+}
