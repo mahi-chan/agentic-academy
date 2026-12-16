@@ -1,0 +1,357 @@
+{
+  "slug": "ml-foundations-with-scikit-learn",
+  "title": "Machine Learning Foundations with scikit-learn",
+  "tagline": "Build, evaluate, explain and ship a customer churn model the way professional data scientists do.",
+  "level": "beginner",
+  "track": "data-science",
+  "language": "English",
+  "publishedOn": "2026-12-16",
+  "estimatedHours": 24,
+  "primaryTopic": "Machine learning",
+  "topics": [
+    "Supervised learning",
+    "Classification",
+    "Model evaluation",
+    "Gradient boosting",
+    "Feature engineering",
+    "Model interpretation"
+  ],
+  "skills": [
+    "Framing business problems as prediction problems",
+    "Building leak-free preprocessing pipelines",
+    "Evaluating models with cross-validation and the right metrics",
+    "Comparing and tuning linear and tree models",
+    "Engineering features and spotting data leakage",
+    "Choosing decision thresholds from business costs"
+  ],
+  "technologies": [
+    {
+      "title": "Python",
+      "category": "language",
+      "url": "https://www.python.org"
+    },
+    {
+      "title": "uv",
+      "category": "tool",
+      "url": "https://docs.astral.sh/uv/"
+    },
+    {
+      "title": "scikit-learn",
+      "category": "library",
+      "url": "https://scikit-learn.org"
+    },
+    {
+      "title": "pandas",
+      "category": "library",
+      "url": "https://pandas.pydata.org"
+    },
+    {
+      "title": "NumPy",
+      "category": "library",
+      "url": "https://numpy.org"
+    },
+    {
+      "title": "Matplotlib",
+      "category": "library",
+      "url": "https://matplotlib.org"
+    },
+    {
+      "title": "joblib",
+      "category": "library",
+      "url": "https://joblib.readthedocs.io"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Agentic Academy",
+      "role": "Instructor"
+    }
+  ],
+  "learningObjectives": [
+    "Frame a business question as a supervised learning problem and set an honest baseline",
+    "Explore tabular data with pandas and prepare it with scikit-learn pipelines that cannot leak",
+    "Evaluate models with stratified cross-validation and metrics that match the decision",
+    "Compare logistic regression, random forests and gradient boosting fairly, and tune them",
+    "Engineer features from domain knowledge and recognise target leakage",
+    "Explain a model's behaviour, choose a profit-maximising threshold and ship one saved pipeline"
+  ],
+  "prerequisites": [
+    "Comfortable with Python basics: variables, functions, lists and dictionaries",
+    "Able to run commands in a terminal",
+    "No prior machine learning or statistics course needed; school-level algebra is enough"
+  ],
+  "description": "Most machine learning in companies is not deep learning. It is a well-built model on a table of customers, transactions or sensor readings, evaluated honestly and tied to a real decision. This course teaches that craft from the ground up with scikit-learn, the most widely used machine learning library in Python.\n\nYou build one project, ChurnGuard, which predicts which customers of a subscription service are about to cancel and decides who should get a retention offer. Each module adds one stage of a professional workflow: framing and a baseline, exploration and preprocessing pipelines, cross-validation and metrics, linear and tree models, hyperparameter search and feature engineering, and finally explanation, a cost-based decision threshold and a saved model that scores new customers. Because you generate the data yourself, you can check at every step whether the model found the real pattern.\n\nThe code was tested with Python 3.13, scikit-learn 1.10, pandas 3.1, numpy 2.5 and scipy 1.18. It also runs on scikit-learn 1.5 or newer; the one renamed argument is handled for you.",
+  "resources": [
+    {
+      "title": "scikit-learn User Guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "type": "documentation",
+      "source": "scikit-learn",
+      "note": "The reference for every estimator and tool used in the course."
+    },
+    {
+      "title": "An Introduction to Statistical Learning",
+      "url": "https://www.statlearning.com",
+      "type": "course",
+      "source": "James, Witten, Hastie, Tibshirani and Taylor",
+      "note": "Free book with a Python edition. The best companion for the theory behind modules 3 to 5."
+    },
+    {
+      "title": "Rules of Machine Learning",
+      "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "type": "article",
+      "source": "Google for Developers",
+      "note": "Hard-won advice on shipping models. Read it again after module 6."
+    },
+    {
+      "title": "Interpretable Machine Learning",
+      "url": "https://christophm.github.io/interpretable-ml-book/",
+      "type": "course",
+      "source": "Christoph Molnar",
+      "note": "Free book on explaining models, for going further after module 6."
+    },
+    {
+      "title": "Telco Customer Churn",
+      "url": "https://www.kaggle.com/datasets/blastchar/telco-customer-churn",
+      "type": "dataset",
+      "source": "Kaggle (IBM sample data)",
+      "note": "A public churn data set for the capstone."
+    }
+  ],
+  "capstone": {
+    "title": "A churn or risk model on real data",
+    "tagline": "Repeat the full ChurnGuard workflow on a public data set where nobody hands you the true rule.",
+    "problemStatement": "A company wants to know which customers are likely to leave, or which applicants are likely to default, and wants a rule for whom to act on. Pick a public tabular data set with a yes/no target, such as the Telco Customer Churn data or a credit default data set, and take it from raw file to a saved model with a cost-based decision rule. Prove each step with cross-validated numbers, and explain the model to a non-technical reader.",
+    "overview": "Module 1 gives you the framing and baseline; module 2 the exploration and pipeline; module 3 the evaluation harness; module 4 the model comparison; module 5 tuning and features; module 6 the explanation, threshold and saved model.",
+    "successCriteria": [
+      "A written framing: target, features available at prediction time, the decision the model supports and the cost of each mistake",
+      "A preprocessing pipeline that handles every column type and missing value, with no statistics computed outside it",
+      "A results table comparing a dummy baseline, logistic regression and at least one tuned tree ensemble on cross-validated average precision and ROC AUC, with standard deviations",
+      "At least two engineered features, each justified by an exploration finding, and a written check of every column for leakage",
+      "A decision threshold chosen by cross-validated profit or cost, and the test-set result reported once",
+      "A saved pipeline and a script that scores a CSV of new rows, plus a one-page note on drivers and what to monitor"
+    ],
+    "finalDeliverable": "A repository with the data download instructions, the scripts from each stage, the results table, the saved model, a scoring script and a README that explains how to reproduce every number."
+  },
+  "project": {
+    "title": "ChurnGuard: predict who will cancel and who should get an offer",
+    "summary": "You build one project, ChurnGuard, step by step. It starts as a 25-line baseline on synthetic subscription data and grows into an evaluated, tuned and explained model with a cost-based threshold that scores new customers from a CSV.",
+    "whatYouBuild": [
+      "make_data.py and baseline.py: realistic synthetic customers and a baseline to beat",
+      "explore.py and prepare.py: exploration and one leak-free preprocessing pipeline",
+      "evaluate.py: a fixed test split and a cross-validation report",
+      "compare.py: a fair comparison of linear models, trees, forests and boosting",
+      "features.py and tune.py: engineered features and a randomised hyperparameter search",
+      "explain.py, costs.py and predict.py: importance, a profit-maximising threshold and a saved model that scores a CSV"
+    ],
+    "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nuv init churnguard && cd churnguard\nuv add scikit-learn pandas numpy scipy matplotlib joblib\n```\n\nThen create the data with `make_data.py` from the second lesson. Each milestone adds one or two files; later files import from earlier ones, so keep the names as given.",
+    "finalResult": "A ChurnGuard folder that generates its data, compares models honestly, explains what drives churn, and ships one saved pipeline that scores a CSV of customers and says who should get a retention offer, with the profit it expects. The capstone repeats the workflow on real data."
+  },
+  "modules": [
+    {
+      "slug": "framing-and-a-first-model",
+      "title": "Framing the problem and a first model",
+      "summary": "Learn what supervised learning is, set up the project, and train a first model against an honest baseline.",
+      "objectives": [
+        "Frame a business question as a supervised learning problem with features and a target",
+        "Train a first model and compare it with a dummy baseline"
+      ],
+      "estimatedMinutes": 100,
+      "lessons": [
+        "what-machine-learning-is",
+        "your-first-model"
+      ],
+      "milestone": {
+        "title": "M1 · A baseline to beat",
+        "goal": "Have the data, a working model and the baseline number every later change must improve on.",
+        "deliverable": "make_data.py and baseline.py in a uv project, plus a two-line note on what the accuracy gap to the baseline means.",
+        "acceptanceCriteria": [
+          "data/customers.csv has 5,000 rows and a churn rate of about 31.7%",
+          "baseline.py prints the dummy accuracy, the model accuracy and four coefficients",
+          "The note explains why 0.716 accuracy is only a small improvement"
+        ],
+        "estimatedMinutes": 45,
+        "tasks": [
+          "Create the churnguard project with uv and add scikit-learn, pandas, numpy, scipy, matplotlib and joblib.",
+          "Copy make_data.py from the lesson, read the logit expression, and run it.",
+          "Fill in the TODOs in baseline.py: split, fit both models, print the results.",
+          "Write a two-line note comparing the model with the baseline."
+        ],
+        "starterCode": "Start from this outline of `baseline.py`. `make_data.py` is given in full in the lesson.\n\n```python title=\"baseline.py\"\n\"\"\"Milestone 1: a first churn model and the baseline it has to beat.\"\"\"\nimport pandas as pd\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"data/customers.csv\")\nnumeric = [\"tenure_months\", \"num_products\", \"support_calls\", \"senior\"]\nX = df[numeric]\ny = df[\"churned\"]\n\n# TODO: split into 80% train and 20% test, stratified on y, random_state=42\n\n# TODO: fit DummyClassifier(strategy=\"most_frequent\") and LogisticRegression(max_iter=1000)\n\n# TODO: print the test churn rate, both accuracies and one coefficient per column\n```",
+        "expectedOutput": "`uv run baseline.py` prints a test churn rate of 31.7%, a baseline accuracy of 0.683 and a logistic regression accuracy of 0.716, then four coefficients: negative for tenure, positive for support calls and senior.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"make_data.py\"\n\"\"\"Create data/customers.csv: 5,000 synthetic customers of a subscription service.\"\"\"\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng(42)\nn = 5000\n\ncontract = rng.choice([\"month-to-month\", \"one-year\", \"two-year\"], n, p=[0.55, 0.25, 0.20])\ninternet = rng.choice([\"fiber\", \"dsl\", \"none\"], n, p=[0.45, 0.40, 0.15])\npayment = rng.choice([\"card\", \"bank-transfer\", \"e-check\", \"mailed-check\"], n, p=[0.35, 0.25, 0.25, 0.15])\ntenure = rng.integers(1, 73, n)\nsenior = rng.random(n) < 0.16\nproducts = rng.integers(1, 5, n)\nbase = np.select([internet == \"fiber\", internet == \"dsl\"], [70.0, 50.0], 20.0)\nmonthly = np.round(base + 8 * products + rng.normal(0, 6, n), 2)\nsupport_calls = rng.poisson(np.where(internet == \"fiber\", 1.6, 0.9))\nlast_login = np.round(rng.exponential(np.where(contract == \"month-to-month\", 14, 7)))\n\n# Churn depends on these columns plus noise the model can never see.\nlogit = (\n    -2.0\n    + 1.3 * (contract == \"month-to-month\")\n    - 1.0 * (contract == \"two-year\")\n    - 0.03 * tenure\n    + 1.1 * (tenure <= 6)\n    + 0.018 * (monthly - 60)\n    + 0.3 * support_calls\n    + 1.2 * ((internet == \"fiber\") & (support_calls >= 3))\n    + 0.6 * (payment == \"e-check\")\n    + 0.35 * senior\n    + 0.03 * last_login\n    + rng.normal(0, 0.8, n)\n)\nchurned = rng.random(n) < 1 / (1 + np.exp(-logit))\n\ndf = pd.DataFrame({\n    \"customer_id\": [f\"C{i:05d}\" for i in range(n)],\n    \"tenure_months\": tenure,\n    \"contract\": contract,\n    \"internet\": internet,\n    \"payment_method\": payment,\n    \"monthly_charges\": monthly,\n    \"num_products\": products,\n    \"support_calls\": support_calls,\n    \"days_since_login\": last_login,\n    \"senior\": senior.astype(int),\n    \"churned\": churned.astype(int),\n})\n# Real data has gaps: blank out some values at random.\nfor col, frac in [(\"monthly_charges\", 0.03), (\"days_since_login\", 0.06)]:\n    df.loc[rng.random(n) < frac, col] = np.nan\n\nPath(\"data\").mkdir(exist_ok=True)\ndf.to_csv(\"data/customers.csv\", index=False)\nprint(f\"Wrote data/customers.csv: {len(df)} rows, churn rate {df.churned.mean():.1%}\")\n```\n\n```python title=\"baseline.py\"\n\"\"\"Milestone 1: a first churn model and the baseline it has to beat.\"\"\"\nimport pandas as pd\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"data/customers.csv\")\nnumeric = [\"tenure_months\", \"num_products\", \"support_calls\", \"senior\"]\nX = df[numeric]\ny = df[\"churned\"]\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42\n)\n\ndummy = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train)\nmodel = LogisticRegression(max_iter=1000).fit(X_train, y_train)\n\nprint(f\"Churn rate in test set: {y_test.mean():.1%}\")\nprint(f\"Always 'stays' baseline accuracy: {dummy.score(X_test, y_test):.3f}\")\nprint(f\"Logistic regression accuracy:     {model.score(X_test, y_test):.3f}\")\nfor name, coef in zip(numeric, model.coef_[0]):\n    print(f\"  {name:>15}: {coef:+.3f}\")\n```"
+      }
+    },
+    {
+      "slug": "exploring-and-preparing-data",
+      "title": "Exploring and preparing data",
+      "summary": "Explore the customers with pandas, then build one preprocessing pipeline that handles gaps, scales and categories.",
+      "objectives": [
+        "Find the columns that move churn, and the patterns a linear model will miss",
+        "Build a leak-free preprocessing pipeline with ColumnTransformer"
+      ],
+      "estimatedMinutes": 120,
+      "lessons": [
+        "exploring-data-with-pandas",
+        "preprocessing-pipelines"
+      ],
+      "milestone": {
+        "title": "M2 · Clean inputs for every model",
+        "goal": "Know the data, and have one pipeline that turns raw rows into model-ready features.",
+        "deliverable": "explore.py with its printed findings and eda.png, prepare.py with load_data, build_preprocessor, make_logistic and build_pipeline, and a three-line hypothesis note.",
+        "acceptanceCriteria": [
+          "explore.py prints missing values, churn by contract, by tenure band and the internet-by-calls table",
+          "prepare.py produces 16 columns after preprocessing with no missing values",
+          "The logistic pipeline on all nine columns reaches about 0.742 test accuracy"
+        ],
+        "estimatedMinutes": 60,
+        "tasks": [
+          "Write explore.py from the lesson and save eda.png.",
+          "Write a three-line note of hypotheses: what to fill, what to encode, which effects a linear model will miss.",
+          "Fill in prepare.py: load_data, build_preprocessor and make_logistic.",
+          "Fit the logistic pipeline on all nine columns and check the test accuracy."
+        ],
+        "starterCode": "Start from this outline of `prepare.py`. `explore.py` is given in full in the first lesson.\n\n```python title=\"prepare.py\"\n\"\"\"Milestone 2: load the data and build one preprocessing pipeline for every model.\"\"\"\nimport pandas as pd\nimport sklearn\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline, make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\nNUMERIC = [\"tenure_months\", \"monthly_charges\", \"num_products\", \"support_calls\",\n           \"days_since_login\", \"senior\"]\nCATEGORICAL = [\"contract\", \"internet\", \"payment_method\"]\nTARGET = \"churned\"\n\n\ndef load_data(path: str = \"data/customers.csv\") -> tuple[pd.DataFrame, pd.Series]:\n    # TODO: return the feature columns and the target column\n    raise NotImplementedError\n\n\ndef build_preprocessor(scale: bool = True) -> ColumnTransformer:\n    # TODO: median imputation (+ StandardScaler when scale) for NUMERIC,\n    #       OneHotEncoder(handle_unknown=\"ignore\") for CATEGORICAL\n    raise NotImplementedError\n\n\ndef make_logistic(alpha: float = 1.0) -> LogisticRegression:\n    # TODO: use alpha= on scikit-learn 1.10+, C=1/alpha on older versions\n    raise NotImplementedError\n\n\ndef build_pipeline(model, scale: bool = True) -> Pipeline:\n    return Pipeline([(\"prep\", build_preprocessor(scale)), (\"model\", model)])\n```",
+        "expectedOutput": "`uv run explore.py` prints 146 and 275 missing values, churn of 0.439 / 0.206 / 0.109 by contract and 0.655 for the first six months of tenure, then saves eda.png. `uv run prepare.py` lists 16 output columns. The full logistic pipeline scores about 0.742 on the test set.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"explore.py\"\n\"\"\"Milestone 2a: a first look at the customers before any modelling.\"\"\"\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndf = pd.read_csv(\"data/customers.csv\")\nprint(df.shape)\nprint(df.dtypes.value_counts().to_string())\nprint(\"\\nMissing values:\")\nprint(df.isna().sum()[lambda s: s > 0].to_string())\nprint(f\"\\nChurn rate: {df.churned.mean():.1%}\")\n\nprint(\"\\nChurn rate by contract:\")\nprint(df.groupby(\"contract\").churned.mean().round(3).to_string())\n\ntenure_band = pd.cut(df.tenure_months, [0, 6, 12, 24, 48, 72])\nprint(\"\\nChurn rate by tenure band:\")\nprint(df.groupby(tenure_band, observed=True).churned.mean().round(3).to_string())\n\nprint(\"\\nChurn rate by internet and 3+ support calls:\")\nprint(pd.crosstab(df.internet, df.support_calls >= 3, values=df.churned,\n                  aggfunc=\"mean\").round(3).to_string())\n\nfig, axes = plt.subplots(1, 2, figsize=(10, 4))\ndf.groupby(\"tenure_months\").churned.mean().rolling(6, center=True).mean().plot(\n    ax=axes[0], title=\"Churn rate by tenure (6-month rolling)\")\ndf.boxplot(column=\"monthly_charges\", by=\"churned\", ax=axes[1])\naxes[1].set_title(\"Monthly charges by churn\")\nfig.suptitle(\"\")\nfig.tight_layout()\nfig.savefig(\"eda.png\", dpi=120)\nprint(\"\\nSaved eda.png\")\n```\n\n```python title=\"prepare.py\"\n\"\"\"Milestone 2: load the data and build one preprocessing pipeline for every model.\"\"\"\nimport pandas as pd\nimport sklearn\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline, make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\nNUMERIC = [\"tenure_months\", \"monthly_charges\", \"num_products\", \"support_calls\",\n           \"days_since_login\", \"senior\"]\nCATEGORICAL = [\"contract\", \"internet\", \"payment_method\"]\nTARGET = \"churned\"\n\n\ndef load_data(path: str = \"data/customers.csv\") -> tuple[pd.DataFrame, pd.Series]:\n    df = pd.read_csv(path)\n    return df[NUMERIC + CATEGORICAL], df[TARGET]\n\n\ndef build_preprocessor(scale: bool = True) -> ColumnTransformer:\n    numeric_steps = [SimpleImputer(strategy=\"median\")]\n    if scale:\n        numeric_steps.append(StandardScaler())\n    return ColumnTransformer([\n        (\"num\", make_pipeline(*numeric_steps), NUMERIC),\n        (\"cat\", OneHotEncoder(handle_unknown=\"ignore\"), CATEGORICAL),\n    ])\n\n\ndef make_logistic(alpha: float = 1.0) -> LogisticRegression:\n    \"\"\"Logistic regression with regularization strength alpha (bigger = simpler model).\n\n    scikit-learn 1.10 renamed C to alpha (alpha = 1 / C); this works on both.\n    \"\"\"\n    version = tuple(int(part) for part in sklearn.__version__.split(\".\")[:2])\n    if version >= (1, 10):\n        return LogisticRegression(alpha=alpha, max_iter=1000)\n    return LogisticRegression(C=1 / alpha, max_iter=1000)\n\n\ndef build_pipeline(model, scale: bool = True) -> Pipeline:\n    return Pipeline([(\"prep\", build_preprocessor(scale)), (\"model\", model)])\n\n\nif __name__ == \"__main__\":\n    X, y = load_data()\n    print(X.isna().sum()[lambda s: s > 0])\n    prep = build_preprocessor().fit(X)\n    print(\"Columns after preprocessing:\", len(prep.get_feature_names_out()))\n    print(list(prep.get_feature_names_out()))\n```"
+      }
+    },
+    {
+      "slug": "honest-evaluation",
+      "title": "Honest evaluation",
+      "summary": "Measure performance on unseen data with cross-validation, and choose metrics that match the decision the model supports.",
+      "objectives": [
+        "Estimate performance and its spread with stratified cross-validation",
+        "Read confusion matrices, precision, recall, ROC AUC and average precision"
+      ],
+      "estimatedMinutes": 115,
+      "lessons": [
+        "train-test-splits-and-cross-validation",
+        "metrics-for-classification"
+      ],
+      "milestone": {
+        "title": "M3 · A measuring stick you can trust",
+        "goal": "Have a fixed test split and a reusable cross-validation report that every model is compared with.",
+        "deliverable": "evaluate.py with split, cv_report and print_report, plus a short table of precision, recall and flagged customers at five thresholds.",
+        "acceptanceCriteria": [
+          "cv_report returns a mean and standard deviation for five metrics",
+          "The test set is used only in the __main__ block, after cross-validation",
+          "The threshold table shows precision rising and recall falling as the threshold goes up"
+        ],
+        "estimatedMinutes": 50,
+        "tasks": [
+          "Fill in split and cv_report in evaluate.py.",
+          "Run it and check the logistic model's cross-validated scores and test confusion matrix.",
+          "Do the threshold exercise and record the table.",
+          "Write down the cost of a false positive and a false negative for ChurnGuard."
+        ],
+        "starterCode": "Start from this outline of `evaluate.py`.\n\n```python title=\"evaluate.py\"\n\"\"\"Milestone 3: honest evaluation with a held-out test set and cross-validation.\"\"\"\nfrom sklearn.metrics import classification_report, confusion_matrix\nfrom sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split\n\nfrom prepare import build_pipeline, load_data, make_logistic\n\nSCORING = [\"roc_auc\", \"average_precision\", \"precision\", \"recall\", \"f1\"]\n\n\ndef split():\n    # TODO: the fixed 80/20 stratified split with random_state=42\n    raise NotImplementedError\n\n\ndef cv_report(pipeline, X, y, folds: int = 5) -> dict:\n    # TODO: StratifiedKFold(shuffle=True, random_state=42) + cross_validate;\n    #       return {metric: (mean, std)}\n    raise NotImplementedError\n\n\ndef print_report(name: str, report: dict) -> None:\n    cells = \"  \".join(f\"{m} {mean:.3f}±{std:.3f}\" for m, (mean, std) in report.items())\n    print(f\"{name:<22} {cells}\")\n\n\nif __name__ == \"__main__\":\n    X_train, X_test, y_train, y_test = split()\n    # TODO: cross-validate the logistic pipeline on the training set,\n    #       then fit it and print the confusion matrix and report on the test set\n```",
+        "expectedOutput": "`uv run evaluate.py` prints `roc_auc 0.800±0.022  average_precision 0.660±0.046 …` for 5-fold cross-validation, then a test confusion matrix of [[598 85] [173 144]] and a classification report with accuracy 0.742.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"evaluate.py\"\n\"\"\"Milestone 3: honest evaluation with a held-out test set and cross-validation.\"\"\"\nfrom sklearn.metrics import classification_report, confusion_matrix\nfrom sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split\n\nfrom prepare import build_pipeline, load_data, make_logistic\n\nSCORING = [\"roc_auc\", \"average_precision\", \"precision\", \"recall\", \"f1\"]\n\n\ndef split():\n    X, y = load_data()\n    return train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)\n\n\ndef cv_report(pipeline, X, y, folds: int = 5) -> dict:\n    cv = StratifiedKFold(n_splits=folds, shuffle=True, random_state=42)\n    scores = cross_validate(pipeline, X, y, cv=cv, scoring=SCORING)\n    return {m: (scores[f\"test_{m}\"].mean(), scores[f\"test_{m}\"].std()) for m in SCORING}\n\n\ndef print_report(name: str, report: dict) -> None:\n    cells = \"  \".join(f\"{m} {mean:.3f}±{std:.3f}\" for m, (mean, std) in report.items())\n    print(f\"{name:<22} {cells}\")\n\n\nif __name__ == \"__main__\":\n    X_train, X_test, y_train, y_test = split()\n    pipe = build_pipeline(make_logistic())\n    print_report(\"logistic (5-fold CV)\", cv_report(pipe, X_train, y_train))\n    pipe.fit(X_train, y_train)\n    pred = pipe.predict(X_test)\n    print(confusion_matrix(y_test, pred))\n    print(classification_report(y_test, pred, digits=3))\n```"
+      }
+    },
+    {
+      "slug": "comparing-model-families",
+      "title": "Comparing model families",
+      "summary": "Understand linear models, regularisation, trees, random forests and gradient boosting, and compare them fairly.",
+      "objectives": [
+        "Read logistic regression coefficients and the effect of regularisation",
+        "Compare linear and tree ensembles with the same pipeline and cross-validation"
+      ],
+      "estimatedMinutes": 120,
+      "lessons": [
+        "linear-models-and-regularization",
+        "trees-and-gradient-boosting"
+      ],
+      "milestone": {
+        "title": "M4 · A fair model comparison",
+        "goal": "Know how each model family does on ChurnGuard, measured the same way.",
+        "deliverable": "compare.py with five candidates and its output, and a paragraph on which models are level and which need tuning.",
+        "acceptanceCriteria": [
+          "All candidates use build_pipeline and cv_report; trees use scale=False",
+          "The output shows mean and standard deviation for each model",
+          "The paragraph uses the standard deviations to judge whether differences are real"
+        ],
+        "estimatedMinutes": 40,
+        "tasks": [
+          "Run the regularisation sweep from the first lesson and note where the score falls.",
+          "Fill in CANDIDATES in compare.py.",
+          "Run the comparison and record the results.",
+          "Write a paragraph on what the results say, using the fold standard deviations."
+        ],
+        "starterCode": "Start from this outline of `compare.py`.\n\n```python title=\"compare.py\"\n\"\"\"Milestone 4: compare linear models, random forests and gradient boosting.\"\"\"\nfrom sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\nfrom evaluate import cv_report, print_report, split\nfrom prepare import build_pipeline, make_logistic\n\nCANDIDATES = {\n    \"logistic alpha=1\": build_pipeline(make_logistic(1.0)),\n    # TODO: logistic alpha=20, a depth-4 tree, a 300-tree forest with\n    #       min_samples_leaf=5, and HistGradientBoosting (lr 0.05, 300 rounds).\n    #       Trees get scale=False.\n}\n\nif __name__ == \"__main__\":\n    X_train, X_test, y_train, y_test = split()\n    # TODO: print one cv_report line per candidate\n```",
+        "expectedOutput": "`uv run compare.py` prints five lines. Both logistic models reach average precision 0.660, the depth-4 tree 0.573, the random forest 0.655 and the untuned gradient boosting 0.622, each with a standard deviation of about 0.03 to 0.05.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"compare.py\"\n\"\"\"Milestone 4: compare linear models, random forests and gradient boosting.\"\"\"\nfrom sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\nfrom evaluate import cv_report, print_report, split\nfrom prepare import build_pipeline, make_logistic\n\nCANDIDATES = {\n    \"logistic alpha=1\": build_pipeline(make_logistic(1.0)),\n    \"logistic alpha=20\": build_pipeline(make_logistic(20.0)),\n    \"decision tree depth 4\": build_pipeline(\n        DecisionTreeClassifier(max_depth=4, random_state=42), scale=False),\n    \"random forest\": build_pipeline(\n        RandomForestClassifier(n_estimators=300, min_samples_leaf=5, random_state=42, n_jobs=-1),\n        scale=False),\n    \"hist gradient boosting\": build_pipeline(\n        HistGradientBoostingClassifier(learning_rate=0.05, max_iter=300, random_state=42),\n        scale=False),\n}\n\nif __name__ == \"__main__\":\n    X_train, X_test, y_train, y_test = split()\n    for name, pipe in CANDIDATES.items():\n        print_report(name, cv_report(pipe, X_train, y_train))\n```"
+      }
+    },
+    {
+      "slug": "improving-without-fooling-yourself",
+      "title": "Improving without fooling yourself",
+      "summary": "Tune hyperparameters with randomised search and add engineered features, while guarding against leakage.",
+      "objectives": [
+        "Tune a whole pipeline with RandomizedSearchCV and read the results with their noise",
+        "Engineer features inside the pipeline and spot target leakage"
+      ],
+      "estimatedMinutes": 120,
+      "lessons": [
+        "hyperparameter-search",
+        "feature-engineering-and-leakage"
+      ],
+      "milestone": {
+        "title": "M5 · Tuned and engineered",
+        "goal": "Give boosting a fair, tuned chance and hand the linear model the effects it cannot learn alone.",
+        "deliverable": "features.py and tune.py with their output, leak_demo.py, and a note on which change helped most and why.",
+        "acceptanceCriteria": [
+          "The search runs on the training set only and optimises average precision",
+          "Engineered features are computed inside the pipeline with FunctionTransformer",
+          "The note names which single feature gave most of the gain and connects it to module 2"
+        ],
+        "estimatedMinutes": 55,
+        "tasks": [
+          "Write features.py with the three engineered features.",
+          "Fill in with_features and the randomised search in tune.py.",
+          "Run tune.py and the one-feature-at-a-time exercise.",
+          "Run leak_demo.py and write down the warning signs you saw."
+        ],
+        "starterCode": "Start from these outlines of `features.py` and `tune.py`. `leak_demo.py` is given in full in the lesson.\n\n```python title=\"features.py\"\n\"\"\"Feature engineering that a linear model can't do on its own.\"\"\"\nimport pandas as pd\nfrom sklearn.preprocessing import FunctionTransformer\n\n\ndef add_features(X: pd.DataFrame) -> pd.DataFrame:\n    X = X.copy()\n    # TODO: is_new_customer (tenure <= 6), fiber_with_many_calls\n    #       (fiber and 3+ calls), charge_per_product\n    return X\n\n\nFEATURE_STEP = FunctionTransformer(add_features)\nEXTRA_NUMERIC = [\"is_new_customer\", \"fiber_with_many_calls\", \"charge_per_product\"]\n```\n\n```python title=\"tune.py\"\n\"\"\"Milestone 5: tune gradient boosting, then add features.\"\"\"\nfrom scipy.stats import loguniform, randint\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.model_selection import RandomizedSearchCV, StratifiedKFold\n\nfrom evaluate import cv_report, print_report, split\nfrom features import EXTRA_NUMERIC, FEATURE_STEP\nfrom prepare import CATEGORICAL, NUMERIC, build_pipeline, make_logistic\n\n\ndef with_features(model, scale=True):\n    # TODO: Pipeline of FEATURE_STEP, a ColumnTransformer over NUMERIC + EXTRA_NUMERIC\n    #       and CATEGORICAL, then the model\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    X_train, X_test, y_train, y_test = split()\n    # TODO: RandomizedSearchCV over model__learning_rate, model__max_iter,\n    #       model__max_leaf_nodes, model__min_samples_leaf, model__l2_regularization\n    #       (25 tries, scoring=\"average_precision\", 5 stratified folds)\n    # TODO: print the best params and score, then cv_report lines for\n    #       logistic + features and tuned boosting + features\n```",
+        "expectedOutput": "`uv run tune.py` takes about a minute and prints the best boosting settings (small trees, large leaves, a learning rate near 0.03) with cross-validated average precision 0.672, then `logistic + features … average_precision 0.680±0.041` and `boosting tuned + feat … 0.672±0.036`. `leak_demo.py` shows average precision jump to 0.929 with the leaky column.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"features.py\"\n\"\"\"Milestone 5b: feature engineering that a linear model can't do on its own.\"\"\"\nimport pandas as pd\nfrom sklearn.preprocessing import FunctionTransformer\n\n\ndef add_features(X: pd.DataFrame) -> pd.DataFrame:\n    X = X.copy()\n    X[\"is_new_customer\"] = (X[\"tenure_months\"] <= 6).astype(int)\n    X[\"fiber_with_many_calls\"] = (\n        (X[\"internet\"] == \"fiber\") & (X[\"support_calls\"] >= 3)\n    ).astype(int)\n    X[\"charge_per_product\"] = X[\"monthly_charges\"] / X[\"num_products\"]\n    return X\n\n\nFEATURE_STEP = FunctionTransformer(add_features)\nEXTRA_NUMERIC = [\"is_new_customer\", \"fiber_with_many_calls\", \"charge_per_product\"]\n```\n\n```python title=\"tune.py\"\n\"\"\"Milestone 5: tune gradient boosting with a randomized search, then add features.\"\"\"\nfrom scipy.stats import loguniform, randint\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.model_selection import RandomizedSearchCV, StratifiedKFold\nfrom sklearn.pipeline import Pipeline, make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\nfrom evaluate import cv_report, print_report, split\nfrom features import EXTRA_NUMERIC, FEATURE_STEP\nfrom prepare import CATEGORICAL, NUMERIC, build_pipeline, make_logistic\n\n\ndef with_features(model, scale=True) -> Pipeline:\n    numeric = NUMERIC + EXTRA_NUMERIC\n    steps = [SimpleImputer(strategy=\"median\")] + ([StandardScaler()] if scale else [])\n    prep = ColumnTransformer([\n        (\"num\", make_pipeline(*steps), numeric),\n        (\"cat\", OneHotEncoder(handle_unknown=\"ignore\"), CATEGORICAL),\n    ])\n    return Pipeline([(\"features\", FEATURE_STEP), (\"prep\", prep), (\"model\", model)])\n\n\nif __name__ == \"__main__\":\n    X_train, X_test, y_train, y_test = split()\n    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\n\n    search = RandomizedSearchCV(\n        build_pipeline(HistGradientBoostingClassifier(random_state=42), scale=False),\n        param_distributions={\n            \"model__learning_rate\": loguniform(0.01, 0.3),\n            \"model__max_iter\": randint(50, 400),\n            \"model__max_leaf_nodes\": randint(4, 32),\n            \"model__min_samples_leaf\": randint(20, 200),\n            \"model__l2_regularization\": loguniform(1e-3, 10),\n        },\n        n_iter=25, scoring=\"average_precision\", cv=cv, random_state=42, n_jobs=-1,\n    )\n    search.fit(X_train, y_train)\n    print(\"Best boosting params:\", {k.split(\"__\")[1]: round(v, 4) if isinstance(v, float) else v\n                                    for k, v in search.best_params_.items()})\n    print(f\"Best CV average precision: {search.best_score_:.3f}\")\n\n    print_report(\"logistic + features\", cv_report(with_features(make_logistic()), X_train, y_train))\n    tuned = search.best_estimator_.named_steps[\"model\"]\n    print_report(\"boosting tuned + feat\", cv_report(\n        with_features(HistGradientBoostingClassifier(**tuned.get_params()), scale=False),\n        X_train, y_train))\n```\n\n```python title=\"leak_demo.py\"\n\"\"\"What leakage looks like: a column that is only filled in after a customer decides to leave.\"\"\"\nimport numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import Pipeline, make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\nfrom evaluate import cv_report, print_report, split\nfrom prepare import CATEGORICAL, NUMERIC, make_logistic\n\n\ndef pipeline_for(numeric: list[str]) -> Pipeline:\n    prep = ColumnTransformer([\n        (\"num\", make_pipeline(SimpleImputer(strategy=\"median\"), StandardScaler()), numeric),\n        (\"cat\", OneHotEncoder(handle_unknown=\"ignore\"), CATEGORICAL),\n    ])\n    return Pipeline([(\"prep\", prep), (\"model\", make_logistic())])\n\n\nX_train, X_test, y_train, y_test = split()\nrng = np.random.default_rng(0)\n# The retention team calls most customers after they have asked to cancel.\ncalled = (y_train == 1) & (rng.random(len(y_train)) < 0.7)\nX_leaky = X_train.assign(retention_call=called.astype(int))\n\nprint_report(\"with retention_call\", cv_report(pipeline_for(NUMERIC + [\"retention_call\"]), X_leaky, y_train))\nprint_report(\"without it\", cv_report(pipeline_for(NUMERIC), X_train, y_train))\n```"
+      }
+    },
+    {
+      "slug": "explaining-and-shipping",
+      "title": "Explaining and shipping",
+      "summary": "Explain what the model learned, pick a decision threshold from business costs, save the pipeline and score new customers.",
+      "objectives": [
+        "Measure input importance on held-out data and check it against the true rule",
+        "Choose a profit-maximising threshold and ship one saved pipeline"
+      ],
+      "estimatedMinutes": 115,
+      "lessons": [
+        "explaining-models",
+        "choosing-a-threshold-and-shipping"
+      ],
+      "milestone": {
+        "title": "M6 · ChurnGuard ships",
+        "goal": "Turn the model into a decision tool that scores a CSV of customers and says who gets an offer.",
+        "deliverable": "explain.py, costs.py and predict.py, churnguard.joblib, a scored sample of 200 customers, and a half-page note for the marketing team.",
+        "acceptanceCriteria": [
+          "explain.py ranks tenure, contract and support calls as the top three inputs",
+          "predict.py chooses the threshold by cross-validated profit and reports test profit at 0.5 and at the chosen threshold",
+          "predict.py data/new_customers.csv loads the saved model and prints who gets an offer",
+          "The note explains the top drivers without claiming they cause churn, and lists what to monitor"
+        ],
+        "estimatedMinutes": 60,
+        "tasks": [
+          "Write explain.py and compare its ranking with the logit in make_data.py.",
+          "Write costs.py with the three cost numbers and profit().",
+          "Fill in train_and_save and score in predict.py, then train and save the model.",
+          "Score data/new_customers.csv and write the note for the marketing team."
+        ],
+        "starterCode": "Start from this outline of `predict.py`. `explain.py` and `costs.py` are given in full in the lessons.\n\n```python title=\"predict.py\"\n\"\"\"Milestone 6b: pick a decision threshold from business costs, save the model, score customers.\"\"\"\nimport sys\n\nimport joblib\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import make_scorer\nfrom sklearn.model_selection import TunedThresholdClassifierCV\n\nfrom costs import profit      # write costs.py first: OFFER_COST, CHURN_LOSS, SAVE_RATE, profit()\nfrom evaluate import split\nfrom prepare import make_logistic\nfrom tune import with_features\n\n\ndef train_and_save(path: str = \"churnguard.joblib\") -> None:\n    # TODO: TunedThresholdClassifierCV(with_features(make_logistic()), scoring=make_scorer(profit))\n    # TODO: print the chosen threshold and test profit at 0.5 and at the chosen threshold\n    # TODO: joblib.dump the fitted object\n    raise NotImplementedError\n\n\ndef score(csv_path: str, model_path: str = \"churnguard.joblib\") -> None:\n    # TODO: load the model, print the 10 highest churn probabilities and how many get an offer\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    score(sys.argv[1]) if len(sys.argv) > 1 else train_and_save()\n```",
+        "expectedOutput": "`uv run explain.py` lists tenure_months, contract and support_calls at the top with drops in average precision of about 0.15, 0.11 and 0.09. `uv run predict.py` prints `Chosen threshold: 0.20`, test profit of $5,026 at 0.50 and $7,034 at 0.20, and saves churnguard.joblib. Scoring 200 customers flags 106 of them for an offer.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"explain.py\"\n\"\"\"Milestone 6a: which inputs drive the model's predictions?\"\"\"\nimport pandas as pd\nfrom sklearn.inspection import permutation_importance\n\nfrom evaluate import split\nfrom prepare import make_logistic\nfrom tune import with_features\n\nX_train, X_test, y_train, y_test = split()\nmodel = with_features(make_logistic()).fit(X_train, y_train)\n\nresult = permutation_importance(\n    model, X_test, y_test, scoring=\"average_precision\", n_repeats=10, random_state=42\n)\nimportance = pd.DataFrame({\n    \"column\": X_test.columns,\n    \"drop_in_ap\": result.importances_mean,\n    \"std\": result.importances_std,\n}).sort_values(\"drop_in_ap\", ascending=False)\nprint(importance.to_string(index=False, float_format=\"%.4f\"))\n\ncoefs = pd.Series(\n    model.named_steps[\"model\"].coef_[0],\n    index=model.named_steps[\"prep\"].get_feature_names_out(),\n).sort_values()\nprint(\"\\nLargest coefficients (on scaled features):\")\nprint(pd.concat([coefs.head(4), coefs.tail(4)]).round(3).to_string())\n```\n\n```python title=\"costs.py\"\n\"\"\"Business costs for ChurnGuard decisions. Kept in its own module so a saved model can find profit().\"\"\"\nfrom sklearn.metrics import confusion_matrix\n\nOFFER_COST = 10      # a retention discount we give each flagged customer\nCHURN_LOSS = 120     # revenue lost when a customer we didn't flag leaves\nSAVE_RATE = 0.4      # share of flagged would-be churners the offer keeps\n\n\ndef profit(y_true, y_pred) -> float:\n    tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()\n    return tp * (SAVE_RATE * CHURN_LOSS - OFFER_COST) - fp * OFFER_COST\n```\n\n```python title=\"predict.py\"\n\"\"\"Milestone 6b: pick a decision threshold from business costs, save the model, score customers.\"\"\"\nimport sys\n\nimport joblib\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import make_scorer\nfrom sklearn.model_selection import TunedThresholdClassifierCV\n\nfrom costs import profit\nfrom evaluate import split\nfrom prepare import make_logistic\nfrom tune import with_features\n\n\ndef train_and_save(path: str = \"churnguard.joblib\") -> None:\n    X_train, X_test, y_train, y_test = split()\n    tuned = TunedThresholdClassifierCV(\n        with_features(make_logistic()), scoring=make_scorer(profit), cv=5, random_state=42\n    ).fit(X_train, y_train)\n    default_pred = (tuned.estimator_.predict_proba(X_test)[:, 1] >= 0.5).astype(int)\n    print(f\"Chosen threshold: {tuned.best_threshold_:.2f}\")\n    print(f\"Test profit at 0.50:   ${profit(y_test, default_pred):,.0f}\")\n    print(f\"Test profit at {tuned.best_threshold_:.2f}:   ${profit(y_test, tuned.predict(X_test)):,.0f}\")\n    joblib.dump(tuned, path)\n    print(f\"Saved {path}\")\n\n\ndef score(csv_path: str, model_path: str = \"churnguard.joblib\") -> None:\n    model = joblib.load(model_path)\n    customers = pd.read_csv(csv_path)\n    proba = model.estimator_.predict_proba(customers)[:, 1]\n    out = customers[[\"customer_id\"]].assign(\n        churn_probability=np.round(proba, 3),\n        send_offer=model.predict(customers).astype(bool),\n    ).sort_values(\"churn_probability\", ascending=False)\n    print(out.head(10).to_string(index=False))\n    print(f\"{out.send_offer.sum()} of {len(out)} customers get an offer\")\n\n\nif __name__ == \"__main__\":\n    if len(sys.argv) > 1:\n        score(sys.argv[1])\n    else:\n        train_and_save()\n```"
+      }
+    }
+  ]
+}
