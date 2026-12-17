@@ -23,6 +23,10 @@ on:
         type: boolean
         default: true
 
+# Scheduled runs have no inputs, so inputs.publish is empty there. GitHub's
+# expressions treat an empty value as equal to false, which used to skip the
+# publish step on every scheduled night. Only a manual run can be a test run.
+
 permissions:
   contents: write
   pull-requests: write
@@ -76,11 +80,11 @@ jobs:
         run: node scripts/check-export.mjs
 
       - name: Show tonight's digest (test runs)
-        if: steps.gen.outputs.status == 'ready' && inputs.publish == false
+        if: steps.gen.outputs.status == 'ready' && github.event_name == 'workflow_dispatch' && !inputs.publish
         run: cat "content/digest/${{ steps.gen.outputs.date }}.md" && git status --short
 
       - name: Commit, open a pull request and merge it
-        if: steps.gen.outputs.status == 'ready' && inputs.publish != false
+        if: steps.gen.outputs.status == 'ready' && (github.event_name != 'workflow_dispatch' || inputs.publish)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -90,7 +94,7 @@ jobs:
         run: bash scripts/nightly-merge.sh merge
 
       - name: Keep a failed night as an open pull request
-        if: failure() && steps.gen.outputs.status == 'ready' && inputs.publish != false
+        if: failure() && steps.gen.outputs.status == 'ready' && (github.event_name != 'workflow_dispatch' || inputs.publish)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
