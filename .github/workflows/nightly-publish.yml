@@ -11,7 +11,12 @@ name: Nightly publish
 
 on:
   schedule:
+    # GitHub often starts scheduled runs hours late (Dec 2026 runs started
+    # between 2 and 5:30 AM Dhaka) and sometimes drops one. The two later times
+    # are backups: a run finds that night's digest already there and stops.
     - cron: '7 17 * * *'
+    - cron: '37 18 * * *'
+    - cron: '7 21 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -63,6 +68,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PUBLISH_DATE: ${{ inputs.date }}
+          # A late scheduled run still publishes the night it was meant for.
+          NIGHTLY_SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '' }}
 
       - name: Validate content
         id: validate
