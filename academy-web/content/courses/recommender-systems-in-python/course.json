@@ -1,0 +1,355 @@
+{
+  "slug": "recommender-systems-in-python",
+  "title": "Recommender Systems in Python: From Popularity to Two-Tower Models",
+  "tagline": "Build a book recommender step by step, measure it honestly, and turn it into a shelf you can test on real readers.",
+  "level": "intermediate",
+  "track": "ml-engineering",
+  "language": "English",
+  "publishedOn": "2026-12-21",
+  "estimatedHours": 11,
+  "primaryTopic": "Recommender systems",
+  "topics": [
+    "Implicit feedback",
+    "Offline evaluation",
+    "Popularity baselines",
+    "Item-to-item collaborative filtering",
+    "Matrix factorisation",
+    "Bayesian personalised ranking",
+    "Two-tower retrieval",
+    "Content-based filtering",
+    "Cold start",
+    "Re-ranking and diversity",
+    "A/B testing"
+  ],
+  "skills": [
+    "Splitting interaction data by time and evaluating top-k lists",
+    "Building item-kNN and ALS recommenders with NumPy and SciPy",
+    "Training BPR and two-tower models in PyTorch",
+    "Handling new books with content features and hybrids",
+    "Re-ranking for variety and planning online tests"
+  ],
+  "technologies": [
+    {
+      "title": "Python",
+      "category": "language",
+      "url": "https://www.python.org"
+    },
+    {
+      "title": "NumPy",
+      "category": "library",
+      "url": "https://numpy.org"
+    },
+    {
+      "title": "SciPy",
+      "category": "library",
+      "url": "https://scipy.org"
+    },
+    {
+      "title": "pandas",
+      "category": "library",
+      "url": "https://pandas.pydata.org"
+    },
+    {
+      "title": "scikit-learn",
+      "category": "library",
+      "url": "https://scikit-learn.org"
+    },
+    {
+      "title": "PyTorch",
+      "category": "framework",
+      "url": "https://pytorch.org"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Agentic Academy",
+      "role": "Instructor"
+    }
+  ],
+  "learningObjectives": [
+    "Explain how collaborative, content-based and two-stage recommenders work and where each fails",
+    "Split interaction data by time and evaluate top-k lists with recall, NDCG, coverage and popularity",
+    "Build popularity, item-kNN and ALS recommenders and tune them on a validation window",
+    "Train BPR and two-tower models in PyTorch, with in-batch negatives and the logQ correction",
+    "Recommend brand-new items with content features and hybrids",
+    "Fuse and re-rank candidates for variety and new items, then plan and analyse an A/B test"
+  ],
+  "prerequisites": [
+    "Comfortable with Python, NumPy and pandas",
+    "Know what a dot product and a matrix are",
+    "Trained a model with scikit-learn or PyTorch before",
+    "A laptop is enough: every script runs on a CPU in under a minute"
+  ],
+  "description": "Build ShelfWise, a book recommender for a reading app with 3,000 readers and 1,200 books, and learn the methods behind the shelves on streaming, shopping and reading sites. You start with the data and a time-based split, so every model is judged on books readers went on to read later. You set the bar with popularity shelves, then build item-to-item neighbours and matrix factorisation with alternating least squares, each more than three times better than the bestseller list.\n\nThe middle of the course moves to PyTorch: a ranking model trained with Bayesian personalised ranking, and a two-tower model like the retrieval stage of large systems, trained with in-batch negatives and the logQ correction. Then you face the cold-start problem: 68 new books that no collaborative model can recommend, and how content features and hybrids fix that.\n\nThe last module turns models into a product: fusing candidates, re-ranking for variety with maximal marginal relevance, reserving a slot for new books, and planning and reading an A/B test with a guardrail. Every script was run and its real output is shown, with Python 3.13, NumPy 2.5, SciPy 1.18, scikit-learn 1.10 and PyTorch 2.15. The data comes from a script with a fixed seed, so your numbers will match.",
+  "resources": [
+    {
+      "title": "Recommendation systems course",
+      "url": "https://developers.google.com/machine-learning/recommendation",
+      "type": "course",
+      "source": "Google for Developers",
+      "note": "A short overview of candidate generation, scoring and re-ranking."
+    },
+    {
+      "title": "Collaborative Filtering for Implicit Feedback Datasets",
+      "url": "https://yifanhu.net/PUB/cf.pdf",
+      "type": "paper",
+      "source": "Hu, Koren and Volinsky, 2008",
+      "note": "The implicit ALS method used in module 3."
+    },
+    {
+      "title": "BPR: Bayesian Personalized Ranking from Implicit Feedback",
+      "url": "https://arxiv.org/abs/1205.2618",
+      "type": "paper",
+      "source": "Rendle et al., 2009",
+      "note": "The pairwise ranking loss used in module 4."
+    },
+    {
+      "title": "Are We Really Making Much Progress? A Worrying Analysis of Recent Neural Recommendation Approaches",
+      "url": "https://arxiv.org/abs/1907.06902",
+      "type": "paper",
+      "source": "Ferrari Dacrema, Cremonesi and Jannach, 2019",
+      "note": "Why tuned simple baselines matter."
+    },
+    {
+      "title": "TensorFlow Recommenders: basic retrieval",
+      "url": "https://www.tensorflow.org/recommenders/examples/basic_retrieval",
+      "type": "documentation",
+      "source": "TensorFlow",
+      "note": "A two-tower retrieval model in another framework, for comparison."
+    }
+  ],
+  "capstone": {
+    "title": "Build a recommender for a public dataset",
+    "tagline": "Take a real interaction log and go from baselines to a re-ranked, tested shelf.",
+    "problemStatement": "Pick a public interaction dataset with timestamps, such as MovieLens, the Goodreads interactions or a retail transactions log, and treat ratings or purchases as implicit reads. Split it by time, set baselines, and build at least three models from the course, one of them in PyTorch. Measure them on recall, NDCG, coverage and popularity, handle items that first appear in the test window, re-rank the final shelf for variety, and write an A/B test plan with a sample size and a guardrail for launching it.",
+    "overview": "Module 1 gives you the split; module 2 the metrics and baselines; module 3 the collaborative models; module 4 the PyTorch models; module 5 the cold-start handling; module 6 the re-ranking and the test plan.",
+    "successCriteria": [
+      "The split is by time, tuning uses a validation window before the test window, and the test window is scored once",
+      "Every model is compared with recent popularity on recall@10, NDCG@10, coverage and popularity rank",
+      "At least one model recommends items that had no interactions before the test window, and you report recall on those items",
+      "The final shelf applies at least one re-ranking rule and the report states what the rule cost in recall",
+      "The A/B plan names the metric, the guardrail, the smallest lift worth detecting and the readers needed per group"
+    ],
+    "finalDeliverable": "A repository with the data preparation, every model, the evaluation table, the re-ranking step and a README with the results and the A/B test plan."
+  },
+  "project": {
+    "title": "ShelfWise: a book recommender from bestsellers to a two-stage shelf",
+    "summary": "You build one project across the course: a recommender for a reading app that starts as a bestseller list and ends as a two-stage shelf with variety, a slot for new books and an A/B test plan.",
+    "whatYouBuild": [
+      "make_data.py and data.py: a year of reading data, a time-based split and the sparse matrix",
+      "metrics.py and baselines.py: recall, NDCG, coverage, popularity rank and three baselines",
+      "itemknn.py and als.py: item-to-item neighbours and implicit matrix factorisation",
+      "bpr.py and two_tower.py: a pairwise ranking model and a two-tower retrieval model in PyTorch",
+      "content.py: content-based recommendations and a hybrid for books nobody has read yet",
+      "rerank.py and ab_test.py: fusion, MMR, new-book slots and an A/B test analysis"
+    ],
+    "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nmkdir shelfwise && cd shelfwise\npython -m venv .venv && source .venv/bin/activate\npip install -r requirements.txt\npython make_data.py\n```\n\nrequirements.txt and make_data.py are given in the second lesson. Every later script imports from the same folder, so run them from there.",
+    "finalResult": "A ShelfWise folder with nine recommenders measured on the same test window, a shelf that mixes two models, adds variety and makes room for new books, and an A/B analysis showing it converts more than twice as many readers as the bestseller list."
+  },
+  "modules": [
+    {
+      "slug": "foundations",
+      "title": "Foundations",
+      "summary": "See how recommenders turn reading history into a ranked shelf, then build the ShelfWise data and split it by time.",
+      "objectives": [
+        "Describe collaborative, content-based and two-stage recommenders and when each fits",
+        "Generate the ShelfWise data and build a time-based split and a sparse reader-by-book matrix"
+      ],
+      "estimatedMinutes": 95,
+      "lessons": [
+        "how-recommenders-work",
+        "the-shelfwise-data-and-a-time-split"
+      ],
+      "milestone": {
+        "title": "M1 · The data and an honest split",
+        "goal": "The ShelfWise data on disk, a split that trains on the past and tests on the next 35 days, and the sparse matrix every model uses.",
+        "deliverable": "make_data.py and data.py, with data/items.csv and data/events.csv.",
+        "acceptanceCriteria": [
+          "make_data.py writes 1,200 books, 3,000 readers and 82,584 reading events every time it runs",
+          "time_split never puts a test book that the reader already read in train into the targets, and drops readers with no history",
+          "interaction_matrix has one row per reader, one column per book and only ones in it"
+        ],
+        "estimatedMinutes": 40,
+        "tasks": [
+          "Install the pinned requirements and run make_data.py.",
+          "Look at the first rows of items.csv and events.csv.",
+          "Write load, time_split and interaction_matrix in data.py.",
+          "Check the size and sparsity of the matrix for the test split."
+        ],
+        "starterCode": "make_data.py is given in full in the second lesson. Start data.py from this outline.\n\n```python title=\"data.py\"\n\"\"\"Load ShelfWise data, split it by time, and build the sparse user-item matrix.\"\"\"\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom scipy import sparse\n\nDATA = Path(\"data\")\nTEST_START = 330   # the last 35 days are the test window\nVALID_START = 295  # for tuning: train on days before 295, check on days 295 to 329\n\n\ndef load():\n    # TODO: read data/items.csv and data/events.csv\n    raise NotImplementedError\n\n\ndef time_split(events, start, end=None):\n    # TODO: train = events before `start`; test = events from `start` (and before `end`, if given)\n    # TODO: drop test pairs the reader already read in train, and readers with no train history\n    # TODO: return train and a dict {reader: set of new books}\n    raise NotImplementedError\n\n\ndef interaction_matrix(train, n_users, n_items):\n    # TODO: a CSR matrix of readers x books with 1.0 wherever the reader read the book\n    raise NotImplementedError\n```",
+        "expectedOutput": "`python make_data.py` prints:\n\n```text title=\"output\"\nbooks 1,200  readers 3,000  reading events 82,584\nevents per reader: median 20, max 250\ntop 10% of books get 31% of reads; 0 books never read\nnew books released in the last 60 days: 125\n```",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"data.py\"\n\"\"\"Load ShelfWise data, split it by time, and build the sparse user-item matrix.\"\"\"\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom scipy import sparse\n\nDATA = Path(\"data\")\nTEST_START = 330   # the last 35 days are the test window\nVALID_START = 295  # for tuning: train on days before 295, check on days 295 to 329\n\n\ndef load():\n    items = pd.read_csv(DATA / \"items.csv\")\n    events = pd.read_csv(DATA / \"events.csv\")\n    return items, events\n\n\ndef time_split(events, start, end=None):\n    \"\"\"Train on everything before `start`; the targets are new books read from `start` on.\"\"\"\n    train = events[events[\"day\"] < start]\n    test = events[(events[\"day\"] >= start) & ((events[\"day\"] < end) if end else True)]\n    seen = set(zip(train[\"user_id\"], train[\"item_id\"]))\n    test = test[[(u, i) not in seen for u, i in zip(test[\"user_id\"], test[\"item_id\"])]]\n    test = test[test[\"user_id\"].isin(train[\"user_id\"])]  # cold users are a separate problem\n    targets = test.groupby(\"user_id\")[\"item_id\"].apply(set).to_dict()\n    return train, targets\n\n\ndef interaction_matrix(train, n_users, n_items):\n    \"\"\"Rows are readers, columns are books, 1 where the reader read the book.\"\"\"\n    m = sparse.csr_matrix((np.ones(len(train), dtype=np.float32),\n                           (train[\"user_id\"], train[\"item_id\"])), shape=(n_users, n_items))\n    m.data[:] = 1.0  # a reader who appears twice for a book still counts once\n    return m\n```"
+      }
+    },
+    {
+      "slug": "evaluation-and-baselines",
+      "title": "Evaluation and baselines",
+      "summary": "Choose metrics that match what readers see, then set the bar every model must beat with random and popularity shelves.",
+      "objectives": [
+        "Compute recall, NDCG, coverage and popularity rank for top-10 lists",
+        "Build random, popular and recent-popular baselines that exclude books already read"
+      ],
+      "estimatedMinutes": 95,
+      "lessons": [
+        "measuring-recommendations-offline",
+        "popularity-baselines"
+      ],
+      "milestone": {
+        "title": "M2 · Metrics and a bar to beat",
+        "goal": "One metrics file used by every later model, and three baselines measured on the test window.",
+        "deliverable": "metrics.py and baselines.py.",
+        "acceptanceCriteria": [
+          "recall_at_k divides by min(number of targets, k), so a perfect shelf scores 1.0",
+          "No baseline ever recommends a book the reader already read",
+          "The baseline table shows popular 30d above popular above random on recall@10"
+        ],
+        "estimatedMinutes": 40,
+        "tasks": [
+          "Write the five functions in metrics.py.",
+          "Write top_k and recommend_all in baselines.py.",
+          "Run the three baselines.",
+          "Write down what coverage and popularity rank tell you that recall does not."
+        ],
+        "starterCode": "Start metrics.py from this outline. baselines.py is given in full in the second lesson.\n\n```python title=\"metrics.py\"\n\"\"\"Offline ranking metrics for top-k recommendation.\"\"\"\nimport numpy as np\n\n\ndef recall_at_k(recs, targets, k=10):\n    # TODO: hits in the top k divided by min(len(targets), k), averaged over readers\n    raise NotImplementedError\n\n\ndef recall_on(recs, targets, subset, k=10):\n    # TODO: hits on target books inside `subset`, divided by all target reads of those books\n    raise NotImplementedError\n\n\ndef ndcg_at_k(recs, targets, k=10):\n    # TODO: gain 1 / log2(position + 1) per hit, divided by the best possible total\n    raise NotImplementedError\n\n\ndef coverage(recs, n_items, k=10):\n    # TODO: share of the catalogue that appears in at least one top-k list\n    raise NotImplementedError\n\n\ndef mean_popularity_rank(recs, item_counts, k=10):\n    # TODO: average popularity rank of what is shown (1 = most read)\n    raise NotImplementedError\n\n\ndef report(name, recs, targets, n_items, item_counts, k=10):\n    # TODO: print the four numbers on one line\n    raise NotImplementedError\n```",
+        "expectedOutput": "`python baselines.py` prints:\n\n```text title=\"output\"\ntrain events 61,226  test readers 2,693  test targets 19,905\nrandom         recall@10 0.0084  ndcg@10 0.0070  coverage 100.0%  popularity rank 603\npopular        recall@10 0.0488  ndcg@10 0.0409  coverage 2.0%  popularity rank 6\npopular 30d    recall@10 0.0562  ndcg@10 0.0476  coverage 2.1%  popularity rank 29\n```",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"metrics.py\"\n\"\"\"Offline ranking metrics for top-k recommendation.\"\"\"\nimport numpy as np\n\n\ndef recall_at_k(recs, targets, k=10):\n    return np.mean([len(set(recs[u][:k]) & t) / min(len(t), k) for u, t in targets.items()])\n\n\ndef recall_on(recs, targets, subset, k=10):\n    \"\"\"Recall counted only over target books in `subset` (for example, cold books).\"\"\"\n    hits, total = 0, 0\n    for u, t in targets.items():\n        t = t & subset\n        if t:\n            hits += len(set(recs[u][:k]) & t); total += len(t)\n    return hits / max(total, 1)\n\n\ndef ndcg_at_k(recs, targets, k=10):\n    scores = []\n    for u, t in targets.items():\n        gains = [1.0 / np.log2(r + 2) for r, i in enumerate(recs[u][:k]) if i in t]\n        ideal = sum(1.0 / np.log2(r + 2) for r in range(min(len(t), k)))\n        scores.append(sum(gains) / ideal)\n    return np.mean(scores)\n\n\ndef coverage(recs, n_items, k=10):\n    \"\"\"Share of the catalogue that appears in at least one top-k list.\"\"\"\n    return len({i for r in recs.values() for i in r[:k]}) / n_items\n\n\ndef mean_popularity_rank(recs, item_counts, k=10):\n    \"\"\"Average popularity rank of what we show (1 = the most read book). Lower means more mainstream.\"\"\"\n    rank = {i: r + 1 for r, i in enumerate(np.argsort(-item_counts))}\n    return np.mean([rank[i] for r in recs.values() for i in r[:k]])\n\n\ndef report(name, recs, targets, n_items, item_counts, k=10):\n    print(f\"{name:<14} recall@{k} {recall_at_k(recs, targets, k):.4f}  ndcg@{k} {ndcg_at_k(recs, targets, k):.4f}  \"\n          f\"coverage {coverage(recs, n_items, k):.1%}  popularity rank {mean_popularity_rank(recs, item_counts, k):.0f}\")\n```\n\n```python title=\"baselines.py\"\n\"\"\"Popularity baselines: the bar every recommender has to clear.\"\"\"\nimport numpy as np\n\nfrom data import TEST_START, interaction_matrix, load, time_split\nfrom metrics import report\n\n\ndef top_k(scores, seen_row, k=10):\n    \"\"\"Highest scores first, skipping books the reader already has.\"\"\"\n    s = scores.copy()\n    s[seen_row] = -np.inf\n    idx = np.argpartition(-s, k)[:k]\n    return idx[np.argsort(-s[idx])].tolist()\n\n\ndef recommend_all(score_fn, users, X, k=10):\n    return {u: top_k(score_fn(u), X[u].indices, k) for u in users}\n\n\ndef main():\n    items, events = load()\n    train, targets = time_split(events, TEST_START)\n    n_users, n_items = events[\"user_id\"].max() + 1, len(items)\n    X = interaction_matrix(train, n_users, n_items)\n    counts = np.asarray(X.sum(0)).ravel()\n    print(f\"train events {len(train):,}  test readers {len(targets):,}  \"\n          f\"test targets {sum(len(t) for t in targets.values()):,}\")\n\n    rng = np.random.default_rng(0)\n    report(\"random\", recommend_all(lambda u: rng.random(n_items), targets, X), targets, n_items, counts)\n    report(\"popular\", recommend_all(lambda u: counts, targets, X), targets, n_items, counts)\n\n    recent = train[train[\"day\"] >= TEST_START - 30]\n    recent_counts = np.bincount(recent[\"item_id\"], minlength=n_items).astype(float)\n    report(\"popular 30d\", recommend_all(lambda u: recent_counts, targets, X), targets, n_items, counts)\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+      }
+    },
+    {
+      "slug": "collaborative-filtering",
+      "title": "Collaborative filtering",
+      "summary": "Recommend from what similar readers did: first with item-to-item neighbours, then with matrix factorisation trained by alternating least squares.",
+      "objectives": [
+        "Build item-kNN with cosine similarity, shrinkage and a neighbour limit",
+        "Train implicit ALS with confidence weights and tune it on a validation window"
+      ],
+      "estimatedMinutes": 110,
+      "lessons": [
+        "item-to-item-collaborative-filtering",
+        "matrix-factorisation-with-als"
+      ],
+      "milestone": {
+        "title": "M3 · Two collaborative models",
+        "goal": "Item-kNN and ALS tuned on the validation window and each more than three times better than the best popularity shelf on the test window.",
+        "deliverable": "itemknn.py and als.py, with data/als_items.npy.",
+        "acceptanceCriteria": [
+          "Both models are tuned on days 295 to 329 and scored once on the test window",
+          "Item-kNN reaches about 0.20 recall@10 and ALS about 0.21",
+          "ALS trains in seconds because F'F is computed once per half-step"
+        ],
+        "estimatedMinutes": 50,
+        "tasks": [
+          "Write item_similarity and fit_and_score in itemknn.py and run the grid.",
+          "Write solve_side and fit in als.py.",
+          "Tune ALS on the validation window and train the final model.",
+          "Compare both with the baselines on recall, coverage and popularity rank."
+        ],
+        "starterCode": "itemknn.py is given in full in the first lesson. Start als.py from this outline.\n\n```python title=\"als.py\"\n\"\"\"Implicit-feedback matrix factorisation with alternating least squares.\"\"\"\nimport time\n\nimport numpy as np\n\nfrom baselines import recommend_all\nfrom data import TEST_START, VALID_START, interaction_matrix, load, time_split\nfrom metrics import ndcg_at_k, recall_at_k, report\n\n\ndef solve_side(R, fixed, alpha, reg):\n    # TODO: for each row of R, solve (F'F + F'(C - I)F + reg * I) x = F'C p,\n    #       where C = 1 + alpha on read books, p = 1 on read books, and F'F is computed once\n    raise NotImplementedError\n\n\ndef fit(X, factors=32, alpha=20.0, reg=100.0, iterations=12, seed=0):\n    # TODO: small random item factors, then alternate solving readers and books\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: tune factors, alpha and reg on the validation window, then train once\n    #       on everything before TEST_START, report on the test window and save data/als_items.npy\n    raise NotImplementedError\n```",
+        "expectedOutput": "`python itemknn.py` and `python als.py` print:\n\n```text title=\"output\"\ntuning on the validation window (days 295 to 329):\n  neighbours  20 shrink  0.0: recall@10 0.1913  ndcg@10 0.1528\n  neighbours  20 shrink 10.0: recall@10 0.1966  ndcg@10 0.1554\n  neighbours  50 shrink  0.0: recall@10 0.1944  ndcg@10 0.1554\n  neighbours  50 shrink 10.0: recall@10 0.2023  ndcg@10 0.1613\n  neighbours 200 shrink  0.0: recall@10 0.2021  ndcg@10 0.1632\n  neighbours 200 shrink 10.0: recall@10 0.2062  ndcg@10 0.1671\nitem-kNN       recall@10 0.2007  ndcg@10 0.1694  coverage 44.9%  popularity rank 104\ntuning on the validation window:\n  factors 32 alpha 20 reg  10: recall@10 0.1752  ndcg@10 0.1393\n  factors 32 alpha 20 reg 100: recall@10 0.2125  ndcg@10 0.1710\n  factors 32 alpha 20 reg 300: recall@10 0.1716  ndcg@10 0.1362\n  factors 16 alpha 20 reg 100: recall@10 0.2109  ndcg@10 0.1721\n  factors 64 alpha 20 reg 100: recall@10 0.2078  ndcg@10 0.1684\n  factors 32 alpha 40 reg 100: recall@10 0.1958  ndcg@10 0.1549\ntrained in 1.4s\nALS            recall@10 0.2086  ndcg@10 0.1761  coverage 44.7%  popularity rank 105\n```",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"itemknn.py\"\n\"\"\"Item-to-item collaborative filtering: books read by the same people are similar.\"\"\"\nimport numpy as np\nfrom scipy import sparse\n\nfrom baselines import recommend_all\nfrom data import TEST_START, VALID_START, interaction_matrix, load, time_split\nfrom metrics import ndcg_at_k, recall_at_k, report\n\n\ndef item_similarity(X, neighbours=50, shrink=10.0):\n    \"\"\"Cosine similarity between book columns, shrunk for small overlaps, top neighbours only.\"\"\"\n    co = (X.T @ X).toarray()                      # co[i, j] = readers of both i and j\n    norms = np.sqrt(np.diag(co))\n    sim = co / (np.outer(norms, norms) + shrink + 1e-9)\n    np.fill_diagonal(sim, 0.0)\n    # keep each book's strongest neighbours and drop the rest\n    weak = np.argsort(-sim, axis=1)[:, neighbours:]\n    np.put_along_axis(sim, weak, 0.0, axis=1)\n    return sim\n\n\ndef fit_and_score(train, n_users, n_items, **params):\n    X = interaction_matrix(train, n_users, n_items)\n    sim = item_similarity(X, **params)\n    scores = X @ sim                              # sum of similarities to what each reader has read\n    return X, np.asarray(scores)\n\n\ndef main():\n    items, events = load()\n    n_users, n_items = events[\"user_id\"].max() + 1, len(items)\n\n    print(\"tuning on the validation window (days 295 to 329):\")\n    train, targets = time_split(events, VALID_START, TEST_START)\n    for neighbours in (20, 50, 200):\n        for shrink in (0.0, 10.0):\n            X, S = fit_and_score(train, n_users, n_items, neighbours=neighbours, shrink=shrink)\n            recs = recommend_all(lambda u: S[u], targets, X)\n            print(f\"  neighbours {neighbours:>3} shrink {shrink:>4}: \"\n                  f\"recall@10 {recall_at_k(recs, targets):.4f}  ndcg@10 {ndcg_at_k(recs, targets):.4f}\")\n\n    train, targets = time_split(events, TEST_START)\n    X, S = fit_and_score(train, n_users, n_items, neighbours=200, shrink=10.0)\n    counts = np.asarray(X.sum(0)).ravel()\n    report(\"item-kNN\", recommend_all(lambda u: S[u], targets, X), targets, n_items, counts)\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"als.py\"\n\"\"\"Matrix factorisation for implicit feedback with alternating least squares (Hu, Koren and Volinsky, 2008).\"\"\"\nimport time\n\nimport numpy as np\n\nfrom baselines import recommend_all\nfrom data import TEST_START, VALID_START, interaction_matrix, load, time_split\nfrom metrics import ndcg_at_k, recall_at_k, report\n\n\ndef solve_side(R, fixed, alpha, reg):\n    \"\"\"Solve every row of one side while the other side's factors stay fixed.\n\n    For row u with read books I(u): (F'F + alpha * F_I' F_I + reg * I) x = (1 + alpha) * F_I' 1\n    F'F is shared by every row, so each solve only touches the books that row has read.\n    \"\"\"\n    k = fixed.shape[1]\n    FtF = fixed.T @ fixed\n    out = np.zeros((R.shape[0], k))\n    for u in range(R.shape[0]):\n        idx = R.indices[R.indptr[u]:R.indptr[u + 1]]\n        if len(idx) == 0:\n            continue\n        F = fixed[idx]\n        A = FtF + alpha * F.T @ F + reg * np.eye(k)\n        b = (1 + alpha) * F.sum(0)\n        out[u] = np.linalg.solve(A, b)\n    return out\n\n\ndef fit(X, factors=32, alpha=20.0, reg=100.0, iterations=12, seed=0):\n    rng = np.random.default_rng(seed)\n    U = 0.01 * rng.normal(size=(X.shape[0], factors))\n    V = 0.01 * rng.normal(size=(X.shape[1], factors))\n    Xt = X.T.tocsr()\n    for _ in range(iterations):\n        U = solve_side(X, V, alpha, reg)\n        V = solve_side(Xt, U, alpha, reg)\n    return U, V\n\n\ndef main():\n    items, events = load()\n    n_users, n_items = events[\"user_id\"].max() + 1, len(items)\n\n    print(\"tuning on the validation window:\")\n    train, targets = time_split(events, VALID_START, TEST_START)\n    X = interaction_matrix(train, n_users, n_items)\n    for factors, alpha, reg in [(32, 20, 10), (32, 20, 100), (32, 20, 300), (16, 20, 100), (64, 20, 100), (32, 40, 100)]:\n        U, V = fit(X, factors, alpha, reg)\n        recs = recommend_all(lambda u: U[u] @ V.T, targets, X)\n        print(f\"  factors {factors:>2} alpha {alpha:>2} reg {reg:>3}: \"\n              f\"recall@10 {recall_at_k(recs, targets):.4f}  ndcg@10 {ndcg_at_k(recs, targets):.4f}\")\n\n    train, targets = time_split(events, TEST_START)\n    X = interaction_matrix(train, n_users, n_items)\n    t = time.perf_counter()\n    U, V = fit(X)\n    print(f\"trained in {time.perf_counter() - t:.1f}s\")\n    counts = np.asarray(X.sum(0)).ravel()\n    report(\"ALS\", recommend_all(lambda u: U[u] @ V.T, targets, X), targets, n_items, counts)\n    np.save(\"data/als_items.npy\", V)\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+      }
+    },
+    {
+      "slug": "learning-to-rank-and-retrieve",
+      "title": "Learning to rank and retrieve",
+      "summary": "Train models in PyTorch: matrix factorisation with a pairwise ranking loss, then a two-tower model that can place brand-new books.",
+      "objectives": [
+        "Train BPR with sampled negatives and tune its weight decay",
+        "Train a two-tower model with in-batch negatives, the logQ correction and id dropout"
+      ],
+      "estimatedMinutes": 115,
+      "lessons": [
+        "ranking-with-bpr-in-pytorch",
+        "two-tower-retrieval"
+      ],
+      "milestone": {
+        "title": "M4 · Models trained with PyTorch",
+        "goal": "A BPR model and a two-tower model on the test window, with the two-tower model hitting about a fifth of the reads of books it had never seen read.",
+        "deliverable": "bpr.py and two_tower.py.",
+        "acceptanceCriteria": [
+          "BPR's loss falls below 0.29 and its recall@10 is about 0.18",
+          "The two-tower model with the logQ correction reaches about 0.19 recall@10; without it, the model drifts to long-tail books and recall halves",
+          "Cold-book recall for the two-tower model is about 0.20, where ALS scores zero"
+        ],
+        "estimatedMinutes": 55,
+        "tasks": [
+          "Write the MF module and train_bpr in bpr.py.",
+          "Tune weight decay on the validation window and train for 60 epochs.",
+          "Write the two towers, the training examples and the in-batch softmax in two_tower.py.",
+          "Train with and without the logQ correction and compare."
+        ],
+        "starterCode": "bpr.py is given in full in the first lesson. Start two_tower.py from this outline.\n\n```python title=\"two_tower.py\"\n\"\"\"A two-tower retrieval model in PyTorch: a reader tower and a book tower meet in one vector space.\"\"\"\nimport numpy as np\nimport torch\nimport torch.nn.functional as F\n\nHISTORY = 20\n\n\nclass TwoTower(torch.nn.Module):\n    def __init__(self, n_items, n_genres, n_authors, dim=64, id_dropout=0.3):\n        super().__init__()\n        # TODO: a history embedding with a padding index, a small reader MLP,\n        #       and book id, genre and author embeddings\n\n    def user_vec(self, hist):\n        # TODO: masked mean of the history embeddings, through the MLP, normalised\n        raise NotImplementedError\n\n    def item_vec(self, ids, genre, author):\n        # TODO: id + genre + author embeddings, with the id part dropped at random in training, normalised\n        raise NotImplementedError\n\n\ndef training_examples(train, pad):\n    # TODO: for each read, the reader's previous HISTORY books (padded) and the book read\n    raise NotImplementedError\n\n\ndef train_model(train, items, epochs=8, batch=512, temperature=0.1, logq=True, seed=0,\n                verbose=True, id_dropout=0.3):\n    # TODO: in-batch softmax over the batch's books, masking duplicates of the positive,\n    #       minus log(popularity) when logq is True\n    raise NotImplementedError\n```",
+        "expectedOutput": "`python bpr.py` and `python two_tower.py` print (training times will differ):\n\n```text title=\"output\"\ntuning weight decay on the validation window (30 epochs):\n  weight decay 0.0001: recall@10 0.1341\n  weight decay 0.001: recall@10 0.1433\n  weight decay 0.01: recall@10 0.1809\n  weight decay 0.03: recall@10 0.1712\n  epoch  1  loss 0.6547\n  epoch 10  loss 0.3046\n  epoch 30  loss 0.2877\n  epoch 60  loss 0.2848\ntrained in 7.9s\nBPR            recall@10 0.1844  ndcg@10 0.1505  coverage 56.5%  popularity rank 135\ntraining with logQ correction: False\n  epoch 1  loss 5.9520\n  epoch 2  loss 5.5976\n  epoch 3  loss 5.5062\n  epoch 4  loss 5.4518\n  epoch 5  loss 5.4096\n  epoch 6  loss 5.3771\n  epoch 7  loss 5.3464\n  epoch 8  loss 5.3195\n  trained in 7s\ntwo-tower      recall@10 0.0955  ndcg@10 0.0743  coverage 99.5%  popularity rank 613\n               recall@10 on cold books 0.1254\ntraining with logQ correction: True\n  epoch 1  loss 6.1881\n  epoch 2  loss 5.7216\n  epoch 3  loss 5.6055\n  epoch 4  loss 5.5428\n  epoch 5  loss 5.4982\n  epoch 6  loss 5.4648\n  epoch 7  loss 5.4329\n  epoch 8  loss 5.4050\n  trained in 5s\ntwo-tower logQ recall@10 0.1927  ndcg@10 0.1541  coverage 44.6%  popularity rank 176\n               recall@10 on cold books 0.2029\n```",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"bpr.py\"\n\"\"\"Bayesian personalised ranking (Rendle et al., 2009) in PyTorch: learn to rank a read book above an unread one.\"\"\"\nimport time\n\nimport numpy as np\nimport torch\n\nfrom baselines import recommend_all\nfrom data import TEST_START, VALID_START, interaction_matrix, load, time_split\nfrom metrics import recall_at_k, report\n\ntorch.manual_seed(0)\n\n\nclass MF(torch.nn.Module):\n    def __init__(self, n_users, n_items, dim=32):\n        super().__init__()\n        self.user = torch.nn.Embedding(n_users, dim)\n        self.item = torch.nn.Embedding(n_items, dim)\n        self.bias = torch.nn.Embedding(n_items, 1)\n        for e in (self.user, self.item):\n            torch.nn.init.normal_(e.weight, std=0.1)\n        torch.nn.init.zeros_(self.bias.weight)\n\n    def score(self, u, i):\n        return (self.user(u) * self.item(i)).sum(-1) + self.bias(i).squeeze(-1)\n\n\ndef train_bpr(X, epochs=60, dim=32, lr=0.01, weight_decay=1e-2, batch=1024, seed=0, verbose=True, neg_p=None):\n    rng = np.random.default_rng(seed)\n    users, pos = X.nonzero()\n    model = MF(X.shape[0], X.shape[1], dim)\n    opt = torch.optim.Adam(model.parameters(), lr=lr)\n    for epoch in range(epochs):\n        order = rng.permutation(len(users))\n        # random negatives (a few are actually read, which BPR tolerates), or drawn with weights neg_p\n        neg = rng.integers(0, X.shape[1], len(users)) if neg_p is None else rng.choice(X.shape[1], len(users), p=neg_p)\n        total = 0.0\n        for s in range(0, len(order), batch):\n            b = order[s:s + batch]\n            u = torch.as_tensor(users[b]); i = torch.as_tensor(pos[b]); j = torch.as_tensor(neg[b])\n            diff = model.score(u, i) - model.score(u, j)\n            reg = weight_decay * (model.user(u).pow(2).sum() + model.item(i).pow(2).sum() + model.item(j).pow(2).sum())\n            loss = -torch.nn.functional.logsigmoid(diff).mean() + reg / len(b)\n            opt.zero_grad(); loss.backward(); opt.step()\n            total += loss.item() * len(b)\n        if verbose and epoch in (0, 9, 29, epochs - 1):\n            print(f\"  epoch {epoch + 1:>2}  loss {total / len(users):.4f}\")\n    return model\n\n\ndef scores(model):\n    with torch.no_grad():\n        return (model.user.weight @ model.item.weight.T + model.bias.weight.T).numpy()\n\n\ndef main():\n    items, events = load()\n    n_users, n_items = events[\"user_id\"].max() + 1, len(items)\n\n    print(\"tuning weight decay on the validation window (30 epochs):\")\n    train, targets = time_split(events, VALID_START, TEST_START)\n    X = interaction_matrix(train, n_users, n_items)\n    for wd in (1e-4, 1e-3, 1e-2, 3e-2):\n        torch.manual_seed(0)\n        S = scores(train_bpr(X, epochs=30, weight_decay=wd, verbose=False))\n        print(f\"  weight decay {wd:g}: recall@10 {recall_at_k(recommend_all(lambda u: S[u], targets, X), targets):.4f}\")\n\n    train, targets = time_split(events, TEST_START)\n    X = interaction_matrix(train, n_users, n_items)\n    t = time.perf_counter()\n    torch.manual_seed(0)\n    S = scores(train_bpr(X))\n    print(f\"trained in {time.perf_counter() - t:.1f}s\")\n    counts = np.asarray(X.sum(0)).ravel()\n    report(\"BPR\", recommend_all(lambda u: S[u], targets, X), targets, n_items, counts)\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"two_tower.py\"\n\"\"\"A two-tower retrieval model in PyTorch: a reader tower and a book tower meet in one vector space.\"\"\"\nimport time\n\nimport numpy as np\nimport torch\nimport torch.nn.functional as F\n\nfrom baselines import recommend_all\nfrom data import TEST_START, interaction_matrix, load, time_split\nfrom metrics import recall_on, report\n\nHISTORY = 20\n\n\nclass TwoTower(torch.nn.Module):\n    def __init__(self, n_items, n_genres, n_authors, dim=64, id_dropout=0.3):\n        super().__init__()\n        self.pad = n_items\n        self.history = torch.nn.Embedding(n_items + 1, dim, padding_idx=n_items)\n        self.user_mlp = torch.nn.Sequential(torch.nn.Linear(dim, dim), torch.nn.ReLU(), torch.nn.Linear(dim, dim))\n        self.item_id = torch.nn.Embedding(n_items, dim)\n        self.genre = torch.nn.Embedding(n_genres, dim)\n        self.author = torch.nn.Embedding(n_authors, dim)\n        self.id_dropout = id_dropout\n\n    def user_vec(self, hist):                      # hist: (batch, HISTORY) book ids, padded\n        mask = (hist != self.pad).float().unsqueeze(-1)\n        mean = (self.history(hist) * mask).sum(1) / mask.sum(1).clamp(min=1)\n        return F.normalize(self.user_mlp(mean), dim=-1)\n\n    def item_vec(self, ids, genre, author, use_id=None):\n        idv = self.item_id(ids)\n        if self.training:                          # sometimes hide the id, so content alone must work\n            keep = (torch.rand(len(ids), 1) > self.id_dropout).float()\n            idv = idv * keep\n        if use_id is not None:\n            idv = idv * use_id.unsqueeze(-1)\n        return F.normalize(idv + self.genre(genre) + self.author(author), dim=-1)\n\n\ndef training_examples(train, pad):\n    \"\"\"For every read after a reader's first: the previous HISTORY books and the book read next.\"\"\"\n    hist, target = [], []\n    for _, g in train.sort_values([\"user_id\", \"day\"]).groupby(\"user_id\"):\n        seq = g[\"item_id\"].tolist()\n        for t in range(1, len(seq)):\n            h = seq[max(0, t - HISTORY):t]\n            hist.append([pad] * (HISTORY - len(h)) + h)\n            target.append(seq[t])\n    return torch.tensor(hist), torch.tensor(target)\n\n\ndef last_history(train, users, pad):\n    rows = []\n    by_user = train.sort_values(\"day\").groupby(\"user_id\")[\"item_id\"].apply(list)\n    for u in users:\n        h = by_user.get(u, [])[-HISTORY:]\n        rows.append([pad] * (HISTORY - len(h)) + h)\n    return torch.tensor(rows)\n\n\ndef train_model(train, items, epochs=8, batch=512, temperature=0.1, logq=True, seed=0, verbose=True,\n                id_dropout=0.3):\n    torch.manual_seed(seed)\n    n_items = len(items)\n    genre = torch.tensor(items[\"genre\"].astype(\"category\").cat.codes.values, dtype=torch.long)\n    author = torch.tensor(items[\"author\"].astype(\"category\").cat.codes.values, dtype=torch.long)\n    model = TwoTower(n_items, int(genre.max()) + 1, int(author.max()) + 1, id_dropout=id_dropout)\n    opt = torch.optim.Adam(model.parameters(), lr=3e-3)\n    hist, target = training_examples(train, n_items)\n    freq = torch.bincount(target, minlength=n_items).float() / len(target)\n    for epoch in range(epochs):\n        model.train()\n        order = torch.randperm(len(target))\n        total = 0.0\n        for s in range(0, len(order), batch):\n            b = order[s:s + batch]\n            u = model.user_vec(hist[b])\n            t = target[b]\n            v = model.item_vec(t, genre[t], author[t])\n            logits = u @ v.T / temperature          # every other book in the batch is a negative\n            if logq:                                # popular books appear as negatives more often; correct for it\n                logits = logits - torch.log(freq[t] + 1e-9)\n            labels = torch.arange(len(b))\n            same = t.unsqueeze(0) == t.unsqueeze(1)  # a book twice in one batch is not a negative for itself\n            logits = logits.masked_fill(same & ~torch.eye(len(b), dtype=torch.bool), -1e9)\n            loss = F.cross_entropy(logits, labels)\n            opt.zero_grad(); loss.backward(); opt.step()\n            total += loss.item() * len(b)\n        if verbose:\n            print(f\"  epoch {epoch + 1}  loss {total / len(target):.4f}\")\n    return model, genre, author\n\n\ndef all_item_vectors(model, genre, author, counts):\n    model.eval()\n    ids = torch.arange(len(genre))\n    known = torch.tensor(counts > 0, dtype=torch.float)   # a cold book's id vector was never trained\n    with torch.no_grad():\n        return model.item_vec(ids, genre, author, use_id=known)\n\n\ndef main():\n    items, events = load()\n    n_users, n_items = events[\"user_id\"].max() + 1, len(items)\n    train, targets = time_split(events, TEST_START)\n    X = interaction_matrix(train, n_users, n_items)\n    counts = np.asarray(X.sum(0)).ravel()\n    cold = set(np.flatnonzero(counts == 0))\n    users = sorted(targets)\n    for logq in (False, True):\n        print(f\"training with logQ correction: {logq}\")\n        t = time.perf_counter()\n        model, genre, author = train_model(train, items, logq=logq)\n        print(f\"  trained in {time.perf_counter() - t:.0f}s\")\n        V = all_item_vectors(model, genre, author, counts)\n        with torch.no_grad():\n            Uv = model.user_vec(last_history(train, users, n_items))\n        S = (Uv @ V.T).numpy()\n        row = {u: r for r, u in enumerate(users)}\n        recs = recommend_all(lambda u: S[row[u]], targets, X)\n        report(\"two-tower\" + (\" logQ\" if logq else \"\"), recs, targets, n_items, counts)\n        print(f\"{'':<14} recall@10 on cold books {recall_on(recs, targets, cold):.4f}\")\n    torch.save({\"model\": model.state_dict()}, \"data/two_tower.pt\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+      }
+    },
+    {
+      "slug": "content-and-cold-start",
+      "title": "Content and cold start",
+      "summary": "Use what a book is, not who read it, to recommend new books, and combine that with collaborative factors in a hybrid.",
+      "objectives": [
+        "Build TF-IDF book profiles and reader profiles from them",
+        "Map content to ALS factors for cold books and measure what each model does for new books"
+      ],
+      "estimatedMinutes": 95,
+      "lessons": [
+        "content-based-recommendations",
+        "hybrids-and-the-cold-start-problem"
+      ],
+      "milestone": {
+        "title": "M5 · Recommending books nobody has read yet",
+        "goal": "A content model, ALS and a hybrid compared on all books and on the 68 books with no reads before the test window.",
+        "deliverable": "content.py.",
+        "acceptanceCriteria": [
+          "The script counts 68 cold books, which are 6.3% of the test targets",
+          "The content model hits cold books (about 0.14 recall on them) and ALS hits none",
+          "The hybrid keeps ALS-level recall overall and recommends some cold books"
+        ],
+        "estimatedMinutes": 45,
+        "tasks": [
+          "Write item_text and content_features.",
+          "Build reader profiles and the content-only shelf.",
+          "Fit Ridge from content vectors to ALS book factors and score cold books with it.",
+          "Report recall on cold books for all three models."
+        ],
+        "starterCode": "Start content.py from this outline. The full file is in the first lesson.\n\n```python title=\"content.py\"\n\"\"\"Content-based and hybrid recommendations, and what each does for brand-new books.\"\"\"\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import Ridge\nfrom sklearn.preprocessing import normalize\n\nfrom als import fit as fit_als\nfrom baselines import recommend_all\nfrom data import TEST_START, interaction_matrix, load, time_split\nfrom metrics import recall_at_k, recall_on, report\n\n\ndef item_text(items):\n    # TODO: one string per book from its title, genre and author\n    raise NotImplementedError\n\n\ndef content_features(items):\n    # TODO: TF-IDF over item_text, rows normalised to length 1\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: 1. content only: reader profile = mean of read books' vectors\n    # TODO: 2. ALS as in module 3\n    # TODO: 3. hybrid: fit Ridge from content to ALS book factors on warm books,\n    #          use its predictions for cold books, and report recall on cold books for all three\n    raise NotImplementedError\n```",
+        "expectedOutput": "`python content.py` prints:\n\n```text title=\"output\"\nbooks with no reads before day 330: 68; they are 1,252 of 19,905 test targets (6.3%)\ncontent        recall@10 0.0921  ndcg@10 0.0741  coverage 96.4%  popularity rank 581\n               recall@10 on cold books 0.1438\nALS            recall@10 0.2086  ndcg@10 0.1761  coverage 44.7%  popularity rank 105\n               recall@10 on cold books 0.0000\nhybrid         recall@10 0.2109  ndcg@10 0.1780  coverage 45.1%  popularity rank 110\n               recall@10 on cold books 0.0511\n```",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"content.py\"\n\"\"\"Content-based scores and a hybrid that can recommend books nobody has read yet.\"\"\"\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import Ridge\nfrom sklearn.preprocessing import normalize\n\nfrom als import fit as fit_als\nfrom baselines import recommend_all\nfrom data import TEST_START, interaction_matrix, load, time_split\nfrom metrics import recall_at_k, recall_on, report\n\n\ndef item_text(items):\n    \"\"\"One short document per book: title words, the genre as one token, and the author.\"\"\"\n    return (items[\"title\"].str.lower() + \" genre_\" + items[\"genre\"].str.replace(\" \", \"_\")\n            + \" \" + items[\"author\"]).tolist()\n\n\ndef content_features(items):\n    tfidf = TfidfVectorizer(token_pattern=r\"[a-z_0-9]+\", stop_words=[\"the\", \"of\"])\n    return normalize(tfidf.fit_transform(item_text(items)))\n\n\ndef main():\n    items, events = load()\n    n_users, n_items = events[\"user_id\"].max() + 1, len(items)\n    train, targets = time_split(events, TEST_START)\n    X = interaction_matrix(train, n_users, n_items)\n    counts = np.asarray(X.sum(0)).ravel()\n    cold = set(np.flatnonzero(counts == 0))\n    n_targets = sum(len(t) for t in targets.values())\n    n_cold = sum(len(t & cold) for t in targets.values())\n    print(f\"books with no reads before day {TEST_START}: {len(cold)}; \"\n          f\"they are {n_cold:,} of {n_targets:,} test targets ({n_cold / n_targets:.1%})\")\n\n    # 1. Content only: a reader's profile is the average of the books they read.\n    C = content_features(items)\n    profiles = normalize(X @ C)\n    S_content = (profiles @ C.T).toarray()\n    recs = recommend_all(lambda u: S_content[u], targets, X)\n    report(\"content\", recs, targets, n_items, counts)\n    print(f\"{'':<14} recall@10 on cold books {recall_on(recs, targets, cold):.4f}\")\n\n    # 2. Collaborative only: ALS gives cold books an all-zero vector, so it can never show them.\n    U, V = fit_als(X)\n    recs = recommend_all(lambda u: U[u] @ V.T, targets, X)\n    report(\"ALS\", recs, targets, n_items, counts)\n    print(f\"{'':<14} recall@10 on cold books {recall_on(recs, targets, cold):.4f}\")\n\n    # 3. Hybrid: learn to predict a book's ALS vector from its content, then use it for cold books.\n    warm = np.flatnonzero(counts > 0)\n    mapper = Ridge(alpha=1.0).fit(C[warm], V[warm])\n    V_hybrid = V.copy()\n    cold_idx = np.flatnonzero(counts == 0)\n    V_hybrid[cold_idx] = mapper.predict(C[cold_idx])\n    recs = recommend_all(lambda u: U[u] @ V_hybrid.T, targets, X)\n    report(\"hybrid\", recs, targets, n_items, counts)\n    print(f\"{'':<14} recall@10 on cold books {recall_on(recs, targets, cold):.4f}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+      }
+    },
+    {
+      "slug": "from-model-to-product",
+      "title": "From model to product",
+      "summary": "Combine models into one shelf, re-rank it for variety and new books, then plan and read an online test.",
+      "objectives": [
+        "Fuse candidate lists, re-rank with MMR and reserve slots for new books, measuring the cost of each rule",
+        "Plan an A/B test with a sample size and a guardrail, and read its result with a confidence interval"
+      ],
+      "estimatedMinutes": 110,
+      "lessons": [
+        "re-ranking-for-diversity-and-new-books",
+        "online-testing-and-feedback-loops"
+      ],
+      "milestone": {
+        "title": "M6 · A shelf ready to test",
+        "goal": "A two-stage shelf with variety and a new-book slot, and an A/B analysis comparing it with the popularity shelf.",
+        "deliverable": "rerank.py and ab_test.py, with data/final_recs.json.",
+        "acceptanceCriteria": [
+          "The re-ranking table shows each rule's effect on recall, cold-book recall and genres per list",
+          "The final shelf keeps recall@10 near 0.20 and hits about 14% of cold-book reads",
+          "ab_test.py prints the sample sizes, the difference with its 95% interval and p-value, and the guardrail for both shelves"
+        ],
+        "estimatedMinutes": 55,
+        "tasks": [
+          "Write fuse, mmr and with_new_book_slots in rerank.py.",
+          "Run the table and pick a lambda and a number of slots.",
+          "Write sample_size and two_proportion_test in ab_test.py.",
+          "Run the test and write two sentences on whether you would ship shelf B."
+        ],
+        "starterCode": "Start rerank.py from this outline. ab_test.py is given in full in the second lesson.\n\n```python title=\"rerank.py\"\n\"\"\"Two-stage recommendations: gather candidates from two models, fuse them, then re-rank for variety.\"\"\"\nimport numpy as np\n\nCANDIDATES = 100\n\n\ndef fuse(*ranked_lists, k=60):\n    # TODO: reciprocal rank fusion, 1 / (k + rank) summed over lists, sorted high to low\n    raise NotImplementedError\n\n\ndef mmr(ranked, sim, lam, k=10):\n    # TODO: repeatedly pick the book with the best\n    #       lam * relevance - (1 - lam) * highest similarity to the books already picked\n    raise NotImplementedError\n\n\ndef with_new_book_slots(ranked, tt_ranked, new_books, slots=2, k=10):\n    # TODO: keep the top k - slots, then add the two-tower model's best new books\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: 100 candidates each from ALS and the two-tower model, fuse, MMR on the top 50,\n    #       one new-book slot; report each step and save data/final_recs.json\n    raise NotImplementedError\n```",
+        "expectedOutput": "`python rerank.py` and `python ab_test.py` print:\n\n```text title=\"output\"\nALS only           recall@10 0.2086  ndcg@10 0.1761  cold 0.0000  coverage 44.7%  genres/list 1.80\ntwo-tower only     recall@10 0.1927  ndcg@10 0.1541  cold 0.2029  coverage 44.6%  genres/list 1.77\nfused              recall@10 0.2032  ndcg@10 0.1690  cold 0.0000  coverage 42.3%  genres/list 1.67\nfused + MMR 0.9    recall@10 0.2035  ndcg@10 0.1688  cold 0.0000  coverage 41.7%  genres/list 1.77\nfused + MMR 0.7    recall@10 0.1985  ndcg@10 0.1644  cold 0.0000  coverage 42.2%  genres/list 2.06\nfused + MMR 0.5    recall@10 0.1888  ndcg@10 0.1582  cold 0.0000  coverage 41.8%  genres/list 2.52\n+ 1 new-book slot  recall@10 0.1964  ndcg@10 0.1634  cold 0.1422  coverage 44.2%  genres/list 2.02\n+ 2 new-book slots recall@10 0.1981  ndcg@10 0.1636  cold 0.3251  coverage 43.2%  genres/list 2.01\n\nreader 15 has read 21 books; genres: mystery 10, fantasy 6, thriller 4, horror 1\nfused:\n  book 1147  The Case of the Manor        mystery               \n  book 1137  The Detective of the Murder  mystery                 <- read in the test window\n  book  631  The Secret of the Village    mystery               \n  book   37  The Secret of the Murder     mystery               \n  book  100  The Clue of the Murder       mystery               \n  book  582  The Case of the Manor        mystery               \n  book  984  The Manor of the Letter      mystery                 <- read in the test window\n  book  678  The Detective of the Letter  mystery               \n  book  574  The Clue of the Manor        mystery               \n  book  693  The Village of the Detective mystery               \nfused + MMR 0.5 + 1 new-book slot:\n  book 1147  The Case of the Manor        mystery               \n  book 1137  The Detective of the Murder  mystery                 <- read in the test window\n  book  631  The Secret of the Village    mystery               \n  book   37  The Secret of the Murder     mystery               \n  book  715  The Letter of the Clue       mystery               \n  book  984  The Manor of the Letter      mystery                 <- read in the test window\n  book  574  The Clue of the Manor        mystery               \n  book  442  The Shadow of the Sword      fantasy               \n  book  693  The Village of the Detective mystery               \n  book  318  The Case of the Village      mystery (new)\nplanning: control converts 22.9%; readers per group needed to detect\n  a lift of 1 point: 28,166\n  a lift of 2 points: 7,142\n  a lift of 5 points: 1,188\n  a lift of 10 points: 313\n\nresult: A (popular 30d) 306/1334 = 22.9%   B (two-stage shelf) 752/1359 = 55.3%\ndifference +32.4 points, 95% interval +28.9 to +35.9, z = 17.2, p below 0.001\nguardrail A: 86% of shown books are in the 50 most read\nguardrail B: 37% of shown books are in the 50 most read\n```",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"rerank.py\"\n\"\"\"Two-stage recommendations: gather candidates from two models, fuse them, then re-rank for variety.\"\"\"\nimport json\n\nimport numpy as np\nimport torch\n\nfrom als import fit as fit_als\nfrom content import content_features\nfrom data import TEST_START, interaction_matrix, load, time_split\nfrom metrics import coverage, ndcg_at_k, recall_at_k, recall_on\nfrom two_tower import all_item_vectors, last_history, train_model\n\nCANDIDATES = 100\n\n\ndef top_n(scores, seen, n):\n    s = scores.copy(); s[seen] = -np.inf\n    idx = np.argpartition(-s, n)[:n]\n    return idx[np.argsort(-s[idx])]\n\n\ndef fuse(*ranked_lists, k=60):\n    \"\"\"Reciprocal rank fusion: a book scores 1 / (k + rank) in each list it appears in.\"\"\"\n    score = {}\n    for ranked in ranked_lists:\n        for r, i in enumerate(ranked):\n            score[i] = score.get(i, 0.0) + 1.0 / (k + r + 1)\n    return sorted(score, key=score.get, reverse=True)\n\n\ndef mmr(ranked, sim, lam, k=10):\n    \"\"\"Maximal marginal relevance: trade the fused rank against similarity to what is already picked.\"\"\"\n    rel = {i: 1.0 - r / len(ranked) for r, i in enumerate(ranked)}   # 1.0 for the top, near 0 at the bottom\n    picked, pool = [], list(ranked)\n    while pool and len(picked) < k:\n        def value(i):\n            redundancy = max((sim[i, j] for j in picked), default=0.0)\n            return lam * rel[i] - (1 - lam) * redundancy\n        best = max(pool, key=value)\n        picked.append(best); pool.remove(best)\n    return picked\n\n\ndef with_new_book_slots(ranked, tt_ranked, new_books, slots=2, k=10):\n    \"\"\"Keep the top k - slots, then fill the last slots with the two-tower model's best new books.\"\"\"\n    head = [i for i in ranked if i not in new_books][:k - slots]\n    fresh = [i for i in tt_ranked if i in new_books and i not in head][:slots]\n    return head + fresh + [i for i in ranked if i not in head and i not in fresh][:k - len(head) - len(fresh)]\n\n\ndef genres_per_list(recs, genre, k=10):\n    return np.mean([len({genre[i] for i in r[:k]}) for r in recs.values()])\n\n\ndef main():\n    items, events = load()\n    n_users, n_items = events[\"user_id\"].max() + 1, len(items)\n    train, targets = time_split(events, TEST_START)\n    X = interaction_matrix(train, n_users, n_items)\n    counts = np.asarray(X.sum(0)).ravel()\n    cold = set(np.flatnonzero(counts == 0))\n    genre = items[\"genre\"].values\n    users = sorted(targets)\n\n    U, V = fit_als(X)\n    model, g, a = train_model(train, items, verbose=False)\n    TV = all_item_vectors(model, g, a, counts)\n    with torch.no_grad():\n        TU = model.user_vec(last_history(train, users, n_items))\n    S_tt = (TU @ TV.T).numpy()\n    C = content_features(items)\n    sim = (C @ C.T).toarray()\n\n    als_lists, tt_lists = {}, {}\n    for r, u in enumerate(users):\n        seen = X[u].indices\n        als_lists[u] = top_n(U[u] @ V.T, seen, CANDIDATES)\n        tt_lists[u] = top_n(S_tt[r], seen, CANDIDATES)\n    fused = {u: fuse(als_lists[u], tt_lists[u]) for u in users}\n\n    def show(name, recs):\n        print(f\"{name:<18} recall@10 {recall_at_k(recs, targets):.4f}  ndcg@10 {ndcg_at_k(recs, targets):.4f}  \"\n              f\"cold {recall_on(recs, targets, cold):.4f}  coverage {coverage(recs, n_items):.1%}  \"\n              f\"genres/list {genres_per_list(recs, genre):.2f}\")\n\n    show(\"ALS only\", {u: list(l) for u, l in als_lists.items()})\n    show(\"two-tower only\", {u: list(l) for u, l in tt_lists.items()})\n    show(\"fused\", fused)\n    for lam in (0.9, 0.7, 0.5):\n        show(f\"fused + MMR {lam}\", {u: mmr(fused[u][:50], sim, lam) for u in users})\n    diverse = {u: mmr(fused[u][:50], sim, 0.7) for u in users}\n    for slots in (1, 2):\n        show(f\"+ {slots} new-book slot\" + (\"s\" if slots > 1 else \"\"),\n             {u: with_new_book_slots(diverse[u], tt_lists[u], cold, slots) for u in users})\n\n    final = {u: with_new_book_slots(diverse[u], tt_lists[u], cold, 1) for u in users}\n    with open(\"data/final_recs.json\", \"w\") as f:\n        json.dump({str(u): [int(i) for i in r] for u, r in final.items()}, f)\n\n    # one reader whose shelf already gets two right, to see what the re-ranking changed\n    n_genres = train.merge(items, on=\"item_id\").groupby(\"user_id\")[\"genre\"].nunique()\n    u = next(u for u in users if len(set(fused[u][:10]) & targets[u]) >= 2 and n_genres[u] >= 3)\n    read = train[train[\"user_id\"] == u].merge(items, on=\"item_id\")\n    print(f\"\\nreader {u} has read {len(read)} books; genres: \"\n          + \", \".join(f\"{g} {n}\" for g, n in read[\"genre\"].value_counts().items()))\n    stronger = with_new_book_slots(mmr(fused[u][:50], sim, 0.5), tt_lists[u], cold, 1)\n    for name, recs in [(\"fused\", fused[u][:10]), (\"fused + MMR 0.5 + 1 new-book slot\", stronger)]:\n        print(f\"{name}:\")\n        for i in recs:\n            mark = \"  <- read in the test window\" if i in targets[u] else \"\"\n            new = \" (new)\" if i in cold else \"\"\n            print(f\"  book {i:>4}  {items.title[i]:<28} {genre[i] + new:<22}{mark}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"ab_test.py\"\n\"\"\"Plan and read an A/B test of two shelves, using the test window as a stand-in for live traffic.\"\"\"\nimport json\n\nimport numpy as np\nfrom scipy import stats\n\nfrom baselines import recommend_all\nfrom data import TEST_START, interaction_matrix, load, time_split\n\n\ndef sample_size(p_base, lift, alpha=0.05, power=0.8):\n    \"\"\"Readers needed per group to detect an absolute lift in a conversion rate.\"\"\"\n    p_new = p_base + lift\n    z_a, z_b = stats.norm.ppf(1 - alpha / 2), stats.norm.ppf(power)\n    var = p_base * (1 - p_base) + p_new * (1 - p_new)\n    return int(np.ceil((z_a + z_b) ** 2 * var / lift ** 2))\n\n\ndef two_proportion_test(conv_a, n_a, conv_b, n_b):\n    pa, pb = conv_a / n_a, conv_b / n_b\n    pooled = (conv_a + conv_b) / (n_a + n_b)\n    z = (pb - pa) / np.sqrt(pooled * (1 - pooled) * (1 / n_a + 1 / n_b))\n    p_value = 2 * (1 - stats.norm.cdf(abs(z)))\n    se = np.sqrt(pa * (1 - pa) / n_a + pb * (1 - pb) / n_b)\n    return pa, pb, z, p_value, (pb - pa - 1.96 * se, pb - pa + 1.96 * se)\n\n\ndef main():\n    items, events = load()\n    n_users, n_items = events[\"user_id\"].max() + 1, len(items)\n    train, targets = time_split(events, TEST_START)\n    X = interaction_matrix(train, n_users, n_items)\n\n    recent = train[train[\"day\"] >= TEST_START - 30]\n    recent_counts = np.bincount(recent[\"item_id\"], minlength=n_items).astype(float)\n    shelf_a = recommend_all(lambda u: recent_counts, targets, X)\n    with open(\"data/final_recs.json\") as f:\n        shelf_b = {int(u): r for u, r in json.load(f).items()}\n\n    # A reader \"converts\" if they go on to start at least one book from the shelf they were shown.\n    converted = lambda shelf, u: bool(set(shelf[u][:10]) & targets[u])\n    rng = np.random.default_rng(42)\n    users = np.array(sorted(targets))\n    in_b = rng.random(len(users)) < 0.5\n    a_users, b_users = users[~in_b], users[in_b]\n\n    base = np.mean([converted(shelf_a, u) for u in a_users])\n    print(f\"planning: control converts {base:.1%}; readers per group needed to detect\")\n    for lift in (0.01, 0.02, 0.05, 0.10):\n        print(f\"  a lift of {lift * 100:.0f} point{'s' if lift > 0.01 else ''}: {sample_size(base, lift):,}\")\n\n    ca = sum(converted(shelf_a, u) for u in a_users)\n    cb = sum(converted(shelf_b, u) for u in b_users)\n    pa, pb, z, p, (lo, hi) = two_proportion_test(ca, len(a_users), cb, len(b_users))\n    print(f\"\\nresult: A (popular 30d) {ca}/{len(a_users)} = {pa:.1%}   B (two-stage shelf) {cb}/{len(b_users)} = {pb:.1%}\")\n    p_text = \"below 0.001\" if p < 0.001 else f\"{p:.3f}\"\n    print(f\"difference {(pb - pa) * 100:+.1f} points, 95% interval {lo * 100:+.1f} to {hi * 100:+.1f}, \"\n          f\"z = {z:.1f}, p {p_text}\")\n\n    # A guardrail: are we narrowing what people read? Share of shown books from the 50 most read.\n    top50 = set(np.argsort(-np.asarray(X.sum(0)).ravel())[:50])\n    for name, shelf, group in ((\"A\", shelf_a, a_users), (\"B\", shelf_b, b_users)):\n        share = np.mean([i in top50 for u in group for i in shelf[u][:10]])\n        print(f\"guardrail {name}: {share:.0%} of shown books are in the 50 most read\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+      }
+    }
+  ]
+}
