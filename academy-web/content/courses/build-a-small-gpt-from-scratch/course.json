@@ -1,0 +1,340 @@
+{
+  "slug": "build-a-small-gpt-from-scratch",
+  "title": "Build a Small GPT from Scratch in PyTorch",
+  "tagline": "Write every line of a transformer language model, train it on Shakespeare on your laptop, and understand how LLMs really work.",
+  "level": "intermediate",
+  "track": "ai",
+  "language": "English",
+  "publishedOn": "2026-12-17",
+  "estimatedHours": 20,
+  "primaryTopic": "Large language models",
+  "topics": [
+    "Language modelling",
+    "Transformers",
+    "Self-attention",
+    "PyTorch",
+    "Training deep networks",
+    "Tokenization"
+  ],
+  "skills": [
+    "Implementing self-attention and transformer blocks from scratch",
+    "Training a neural network with AdamW, schedules and checkpoints",
+    "Reading loss curves and running controlled experiments",
+    "Sampling text with temperature and top-k",
+    "Building a byte-pair encoding tokenizer"
+  ],
+  "technologies": [
+    {
+      "title": "Python",
+      "category": "language",
+      "url": "https://www.python.org"
+    },
+    {
+      "title": "PyTorch",
+      "category": "library",
+      "url": "https://pytorch.org"
+    },
+    {
+      "title": "uv",
+      "category": "tool",
+      "url": "https://docs.astral.sh/uv/"
+    },
+    {
+      "title": "Matplotlib",
+      "category": "library",
+      "url": "https://matplotlib.org"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Agentic Academy",
+      "role": "Instructor"
+    }
+  ],
+  "learningObjectives": [
+    "Explain how a GPT turns a context into a probability for every next token, and what its loss measures",
+    "Prepare text as tokens and batches and train a bigram baseline with a PyTorch training loop",
+    "Implement multi-head causal self-attention and test that it never sees the future",
+    "Assemble embeddings, transformer blocks and a tied output head into a complete GPT",
+    "Train the model with AdamW, a learning-rate schedule and checkpoints, and diagnose the loss curves",
+    "Generate text with temperature and top-k, and compare character and BPE tokenization"
+  ],
+  "prerequisites": [
+    "Comfortable with Python: classes, functions and the command line",
+    "Basic NumPy or array thinking helps; no PyTorch experience needed",
+    "School-level algebra; the course explains the derivatives and probabilities it uses",
+    "Any recent laptop; a GPU or Apple-silicon Mac is optional and makes training faster"
+  ],
+  "description": "Build MiniBard, a character-level GPT of about 820,000 parameters, from an empty folder to a model that writes Shakespeare-style dialogue. Each module adds one working, tested piece: tokens and batches, a bigram baseline, causal self-attention, the transformer block, a proper training run and a text generator, ending with a byte-pair encoding tokenizer. Everything trains on a laptop CPU in about 15 minutes.\n\nThe code was tested with Python 3.13 and PyTorch 2.15 on a CPU. It also runs on PyTorch 2.1 or newer, and uses a CUDA GPU or an Apple-silicon GPU automatically when one is present.",
+  "resources": [
+    {
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "type": "paper",
+      "source": "Vaswani et al., 2017",
+      "note": "The transformer paper. Read it after module 4; every part will be familiar."
+    },
+    {
+      "title": "nanoGPT",
+      "url": "https://github.com/karpathy/nanoGPT",
+      "type": "repository",
+      "source": "Andrej Karpathy",
+      "note": "A compact, fast GPT implementation and the natural next step after this course."
+    },
+    {
+      "title": "PyTorch tutorials",
+      "url": "https://docs.pytorch.org/tutorials/",
+      "type": "documentation",
+      "source": "PyTorch",
+      "note": "Official tutorials for everything beyond what the course uses."
+    },
+    {
+      "title": "The Illustrated Transformer",
+      "url": "https://jalammar.github.io/illustrated-transformer/",
+      "type": "article",
+      "source": "Jay Alammar",
+      "note": "Diagrams of the whole architecture, good for review."
+    },
+    {
+      "title": "Project Gutenberg",
+      "url": "https://www.gutenberg.org",
+      "type": "dataset",
+      "source": "Project Gutenberg",
+      "note": "Free public-domain books, a source of text for the capstone."
+    }
+  ],
+  "capstone": {
+    "title": "Your own small language model",
+    "tagline": "Train MiniBard on text you choose, improve it with one change you can prove, and ship a generator.",
+    "problemStatement": "Pick a body of text of at least one million characters that interests you: a public-domain author from Project Gutenberg, a collection of recipes, song lyrics you have the right to use, or your own notes. Prepare it, train a GPT on it, improve the validation loss with at least one controlled experiment, and present a generator with sample output. Switch to a BPE tokenizer if your text needs it, and report loss in bits per character so runs with different tokenizers can be compared.",
+    "overview": "Module 1 gives you the data pipeline; module 2 the baseline; modules 3 and 4 the model; module 5 the training and experiment method; module 6 the generator and the tokenizer.",
+    "successCriteria": [
+      "A data card: the source, its licence or public-domain status, size in characters, the train/validation split and any cleaning you did",
+      "A bigram baseline and a GPT, with validation losses for both, the GPT clearly below the baseline",
+      "At least one controlled experiment (dropout, size, context length, tokenizer or learning rate) with plotted curves and a written conclusion",
+      "Loss reported in bits per character if you compare different tokenizers",
+      "A generator script with three samples at different settings and a short note on what the model has and has not learned"
+    ],
+    "finalDeliverable": "A repository with the data preparation script, model, training and sampling code, the logs and plots of each run, the best checkpoint (or instructions to reproduce it) and a README that explains the results."
+  },
+  "project": {
+    "title": "MiniBard: a small GPT that writes like Shakespeare",
+    "summary": "You build one project, MiniBard, piece by piece. It starts as a tokenizer and a bigram table and grows into an 820,000-parameter transformer that you train yourself and sample from on the command line.",
+    "whatYouBuild": [
+      "prepare.py and data.py: a character tokenizer, a train/validation split and a batch sampler",
+      "bigram.py: a bigram language model, a loss estimate and the first training loop",
+      "attention.py: multi-head causal self-attention with a no-look-ahead test",
+      "model.py: transformer blocks and a complete GPT with weight tying and generation",
+      "train.py and plot_log.py: a training script with AdamW, a schedule and checkpoints, and loss plots",
+      "sample.py and bpe.py: a command-line generator with temperature and top-k, and a BPE tokenizer"
+    ],
+    "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nuv init minibard && cd minibard\nuv add torch matplotlib\nmkdir data\n```\n\nThen download and encode the text with `prepare.py` from the second lesson. Each milestone adds one or two files; later files import from earlier ones, so keep the names as given.",
+    "finalResult": "A MiniBard folder that prepares its own data, trains a GPT to a validation loss of about 1.68 in about 15 minutes on a laptop CPU, and generates Shakespeare-style dialogue from any prompt, plus a BPE tokenizer ready for your capstone."
+  },
+  "modules": [
+    {
+      "slug": "from-text-to-tokens",
+      "title": "From text to tokens",
+      "summary": "See what a language model computes, then turn Shakespeare into integer tokens and random training batches.",
+      "objectives": [
+        "Describe next-token prediction and read cross-entropy loss",
+        "Build a character tokenizer, a train/validation split and a batch sampler"
+      ],
+      "estimatedMinutes": 95,
+      "lessons": [
+        "how-language-models-predict-text",
+        "characters-tokens-and-batches"
+      ],
+      "milestone": {
+        "title": "M1 · Data ready for training",
+        "goal": "Have the corpus encoded, split and saved, and a function that returns batches of inputs and targets.",
+        "deliverable": "prepare.py and data.py in a uv project, with data/train.pt, data/val.pt and data/vocab.json created.",
+        "acceptanceCriteria": [
+          "prepare.py reports 1,115,394 characters, a vocabulary of 65, and a 1,003,854 / 111,540 split",
+          "decode(encode(s)) returns s for any string of known characters",
+          "get_batch returns x and y of shape (batch_size, block_size) with y equal to x shifted by one"
+        ],
+        "estimatedMinutes": 45,
+        "tasks": [
+          "Create the minibard project with uv and add torch.",
+          "Write the CharTokenizer and the 90/10 split, and save both tensors and the vocabulary.",
+          "Write get_batch and print one decoded batch to check the shift.",
+          "Write down the loss of a uniform guess over your vocabulary: ln(65)."
+        ],
+        "starterCode": "Start from this outline. The lesson splits it into `prepare.py` (tokenizer and saving) and `data.py` (loading and batches); you can keep it in one file for now.\n\n```python title=\"prepare.py\"\n\"\"\"Milestone 1: tokenize Tiny Shakespeare and draw training batches.\"\"\"\nfrom pathlib import Path\n\nimport torch\n\nDATA = Path(\"data\")\n\n\nclass CharTokenizer:\n    def __init__(self, text: str):\n        # TODO: self.chars = the sorted distinct characters of text,\n        #       plus stoi (char -> id) and itos (id -> char) dictionaries\n        raise NotImplementedError\n\n    def encode(self, s: str) -> list[int]:\n        raise NotImplementedError  # TODO\n\n    def decode(self, ids) -> str:\n        raise NotImplementedError  # TODO\n\n\ndef get_batch(ids: torch.Tensor, block_size: int, batch_size: int):\n    # TODO: pick batch_size random start positions, stack the slices of length block_size\n    #       into x, and the same slices shifted one token to the right into y\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    text = (DATA / \"input.txt\").read_text(encoding=\"utf-8\")\n    tok = CharTokenizer(text)\n    ids = torch.tensor(tok.encode(text), dtype=torch.long)\n    # TODO: split 90/10 by position, save train.pt, val.pt and vocab.json,\n    #       print the sizes and decode one batch to check it\n```",
+        "expectedOutput": "`uv run prepare.py` prints 1,115,394 characters, a vocabulary of 65, 1,003,854 training and 111,540 validation tokens, and encodes 'hii there' as [46, 47, 47, 1, 58, 46, 43, 56, 43]. `uv run data.py` prints two rows of x and y and four context/target pairs starting with 'L' -> 'e'.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"prepare.py\"\n\"\"\"Download Tiny Shakespeare and turn it into integer token ids.\"\"\"\nimport json\nimport urllib.request\nfrom pathlib import Path\n\nimport torch\n\nURL = \"https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt\"\nDATA = Path(\"data\")\n\n\nclass CharTokenizer:\n    \"\"\"Maps each distinct character to an integer and back.\"\"\"\n\n    def __init__(self, text: str):\n        self.chars = sorted(set(text))\n        self.stoi = {ch: i for i, ch in enumerate(self.chars)}\n        self.itos = {i: ch for ch, i in self.stoi.items()}\n\n    @property\n    def vocab_size(self) -> int:\n        return len(self.chars)\n\n    def encode(self, s: str) -> list[int]:\n        return [self.stoi[c] for c in s]\n\n    def decode(self, ids) -> str:\n        return \"\".join(self.itos[int(i)] for i in ids)\n\n    def save(self, path: Path) -> None:\n        path.write_text(json.dumps(self.chars))\n\n    @classmethod\n    def load(cls, path: Path) -> \"CharTokenizer\":\n        tok = cls(\"\")\n        tok.chars = json.loads(path.read_text())\n        tok.stoi = {ch: i for i, ch in enumerate(tok.chars)}\n        tok.itos = {i: ch for ch, i in tok.stoi.items()}\n        return tok\n\n\ndef main() -> None:\n    DATA.mkdir(exist_ok=True)\n    raw = DATA / \"input.txt\"\n    if not raw.exists():\n        urllib.request.urlretrieve(URL, raw)\n    text = raw.read_text(encoding=\"utf-8\")\n    tok = CharTokenizer(text)\n    ids = torch.tensor(tok.encode(text), dtype=torch.long)\n    n = int(0.9 * len(ids))\n    torch.save(ids[:n], DATA / \"train.pt\")\n    torch.save(ids[n:], DATA / \"val.pt\")\n    tok.save(DATA / \"vocab.json\")\n    print(f\"characters: {len(text):,}  vocab: {tok.vocab_size}\")\n    print(f\"train tokens: {n:,}  val tokens: {len(ids) - n:,}\")\n    print(\"vocab:\", repr(\"\".join(tok.chars)))\n    print(\"encode('hii there') ->\", tok.encode(\"hii there\"))\n    print(\"decode back       ->\", tok.decode(tok.encode(\"hii there\")))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"data.py\"\n\"\"\"Load the prepared token ids and draw random training batches.\"\"\"\nfrom pathlib import Path\n\nimport torch\n\nfrom prepare import CharTokenizer\n\nDATA = Path(\"data\")\n\n\ndef load_splits() -> tuple[torch.Tensor, torch.Tensor, CharTokenizer]:\n    train = torch.load(DATA / \"train.pt\")\n    val = torch.load(DATA / \"val.pt\")\n    tok = CharTokenizer.load(DATA / \"vocab.json\")\n    return train, val, tok\n\n\ndef get_batch(ids: torch.Tensor, block_size: int, batch_size: int,\n              generator: torch.Generator | None = None) -> tuple[torch.Tensor, torch.Tensor]:\n    \"\"\"Return inputs x and targets y, each of shape (batch_size, block_size).\n\n    y is x shifted one position to the left: y[b, t] is the token that follows x[b, :t+1].\n    \"\"\"\n    starts = torch.randint(len(ids) - block_size, (batch_size,), generator=generator)\n    x = torch.stack([ids[s:s + block_size] for s in starts])\n    y = torch.stack([ids[s + 1:s + block_size + 1] for s in starts])\n    return x, y\n\n\nif __name__ == \"__main__\":\n    train, val, tok = load_splits()\n    g = torch.Generator().manual_seed(1337)\n    x, y = get_batch(train, block_size=8, batch_size=2, generator=g)\n    print(\"x:\", x.tolist())\n    print(\"y:\", y.tolist())\n    for t in range(4):\n        context, target = x[0, :t + 1], y[0, t]\n        print(f\"when the context is {tok.decode(context)!r:12} the next character is {tok.decode([target])!r}\")\n```"
+      }
+    },
+    {
+      "slug": "a-first-language-model",
+      "title": "A first language model",
+      "summary": "Learn just enough PyTorch, then train a bigram model end to end and set the loss every later model must beat.",
+      "objectives": [
+        "Use tensors, autograd, nn.Module and an optimizer",
+        "Train, evaluate and sample from a bigram language model"
+      ],
+      "estimatedMinutes": 115,
+      "lessons": [
+        "pytorch-tensors-and-autograd",
+        "a-bigram-model-and-its-loss"
+      ],
+      "milestone": {
+        "title": "M2 · A bigram baseline",
+        "goal": "A trained bigram model with a reliable loss estimate and a generate method.",
+        "deliverable": "bigram.py with BigramLM, estimate_loss and a training script, plus its validation loss written down.",
+        "acceptanceCriteria": [
+          "Validation loss falls from about 4.7 to about 2.48 in 3,000 steps",
+          "Train and validation loss end within 0.05 of each other",
+          "generate returns text with play-like structure: capitalised names and short lines"
+        ],
+        "estimatedMinutes": 40,
+        "tasks": [
+          "Fill in forward with the reshape for cross-entropy.",
+          "Fill in generate and estimate_loss.",
+          "Train for 3,000 steps with AdamW and print the losses before and after.",
+          "Generate 200 characters from a newline and note what the model has and has not learned."
+        ],
+        "starterCode": "Start from this outline of `bigram.py`. `autograd_demo.py` from the first lesson is optional practice.\n\n```python title=\"bigram.py\"\n\"\"\"Milestone 2: a bigram language model, a loss estimate and a training loop.\"\"\"\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nfrom data import get_batch, load_splits\n\n\nclass BigramLM(nn.Module):\n    def __init__(self, vocab_size: int):\n        super().__init__()\n        self.table = nn.Embedding(vocab_size, vocab_size)\n\n    def forward(self, idx, targets=None):\n        # TODO: look up logits (B, T, V); if targets is given, flatten to (B*T, V) and\n        #       (B*T,) and compute F.cross_entropy\n        raise NotImplementedError\n\n    @torch.no_grad()\n    def generate(self, idx, max_new_tokens: int):\n        # TODO: repeat: logits at the last position -> softmax -> torch.multinomial -> append\n        raise NotImplementedError\n\n\n@torch.no_grad()\ndef estimate_loss(model, splits: dict, block_size: int, batch_size: int, iters: int = 50) -> dict:\n    # TODO: model.eval(), average the loss over iters random batches per split, model.train()\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    torch.manual_seed(1337)\n    train, val, tok = load_splits()\n    model = BigramLM(tok.vocab_size)\n    # TODO: AdamW with lr 1e-2, 3,000 steps of batch 32 and block 8,\n    #       then print both losses and 200 generated characters\n```",
+        "expectedOutput": "`uv run bigram.py` prints a uniform guess loss of 4.174, losses of about 4.73 before training, batch losses near 2.5 during training, about 2.49 train and 2.48 validation afterwards, and 200 characters of play-shaped nonsense.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"bigram.py\"\n\"\"\"A bigram language model: the next character depends only on the current one.\"\"\"\nimport math\n\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nfrom data import get_batch, load_splits\n\n\nclass BigramLM(nn.Module):\n    def __init__(self, vocab_size: int):\n        super().__init__()\n        # Row i holds the logits (unnormalised scores) for the character after character i.\n        self.table = nn.Embedding(vocab_size, vocab_size)\n\n    def forward(self, idx, targets=None):\n        logits = self.table(idx)                      # (B, T, vocab)\n        loss = None\n        if targets is not None:\n            B, T, V = logits.shape\n            loss = F.cross_entropy(logits.view(B * T, V), targets.view(B * T))\n        return logits, loss\n\n    @torch.no_grad()\n    def generate(self, idx, max_new_tokens: int):\n        for _ in range(max_new_tokens):\n            logits, _ = self(idx)\n            probs = F.softmax(logits[:, -1, :], dim=-1)\n            nxt = torch.multinomial(probs, num_samples=1)\n            idx = torch.cat([idx, nxt], dim=1)\n        return idx\n\n\n@torch.no_grad()\ndef estimate_loss(model, splits: dict, block_size: int, batch_size: int, iters: int = 50) -> dict:\n    \"\"\"Average the loss over several random batches so the number is not noisy.\"\"\"\n    model.eval()\n    out = {}\n    for name, ids in splits.items():\n        losses = torch.zeros(iters)\n        for k in range(iters):\n            x, y = get_batch(ids, block_size, batch_size)\n            x, y = x.to(next(model.parameters()).device), y.to(next(model.parameters()).device)\n            _, loss = model(x, y)\n            losses[k] = loss.item()\n        out[name] = losses.mean().item()\n    model.train()\n    return out\n\n\ndef main() -> None:\n    torch.manual_seed(1337)\n    train, val, tok = load_splits()\n    model = BigramLM(tok.vocab_size)\n    print(f\"uniform guess loss: {math.log(tok.vocab_size):.3f}\")\n    print(\"before training:\", {k: round(v, 3) for k, v in estimate_loss(model, {\"train\": train, \"val\": val}, 8, 32).items()})\n\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-2)\n    for step in range(3000):\n        x, y = get_batch(train, block_size=8, batch_size=32)\n        _, loss = model(x, y)\n        optimizer.zero_grad(set_to_none=True)\n        loss.backward()\n        optimizer.step()\n        if step % 1000 == 0:\n            print(f\"step {step:4d}  batch loss {loss.item():.3f}\")\n\n    losses = estimate_loss(model, {\"train\": train, \"val\": val}, 8, 32)\n    print(\"after training:\", {k: round(v, 3) for k, v in losses.items()})\n    start = torch.zeros((1, 1), dtype=torch.long)     # token 0 is the newline character\n    print(tok.decode(model.generate(start, 200)[0]))\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+      }
+    },
+    {
+      "slug": "self-attention",
+      "title": "Self-attention",
+      "summary": "Build attention from a running average to multi-head causal self-attention, and prove it never looks ahead.",
+      "objectives": [
+        "Explain queries, keys, values, the causal mask and the square-root scaling",
+        "Implement and test multi-head causal self-attention"
+      ],
+      "estimatedMinutes": 120,
+      "lessons": [
+        "attention-as-weighted-averages",
+        "multi-head-causal-attention"
+      ],
+      "milestone": {
+        "title": "M3 · An attention layer you can trust",
+        "goal": "A CausalSelfAttention module with a demo that checks its maths and its mask.",
+        "deliverable": "attention.py with CausalSelfAttention and a demo that prints the three checks.",
+        "acceptanceCriteria": [
+          "The running-mean check prints [1.0, 1.5, 2.0, 2.5]",
+          "The masked-softmax check prints True",
+          "The output keeps the input shape and positions 0 to 4 are unchanged when only positions 5 to 7 change"
+        ],
+        "estimatedMinutes": 50,
+        "tasks": [
+          "Register the causal mask as a buffer.",
+          "Write forward: split into heads, scaled scores, mask, softmax, weighted values, merge heads, project.",
+          "Write the demo with the running mean, the masked softmax and the no-look-ahead test.",
+          "Delete the masked_fill line once and confirm the test catches it, then put it back."
+        ],
+        "starterCode": "Start from this outline of `attention.py`.\n\n```python title=\"attention.py\"\n\"\"\"Milestone 3: multi-head causal self-attention, with a test that it never looks ahead.\"\"\"\nimport math\n\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\n\nclass CausalSelfAttention(nn.Module):\n    def __init__(self, n_embd: int, n_head: int, block_size: int, dropout: float = 0.0):\n        super().__init__()\n        assert n_embd % n_head == 0\n        self.n_head = n_head\n        self.qkv = nn.Linear(n_embd, 3 * n_embd)\n        self.proj = nn.Linear(n_embd, n_embd)\n        self.attn_drop = nn.Dropout(dropout)\n        self.resid_drop = nn.Dropout(dropout)\n        # TODO: register a lower-triangular boolean mask of shape (1, 1, block_size, block_size)\n\n    def forward(self, x):\n        B, T, C = x.shape\n        # TODO: split qkv into q, k, v; reshape each to (B, n_head, T, head_size);\n        #       scores = q @ k^T / sqrt(head_size); mask the future with -inf; softmax;\n        #       dropout; weights @ v; put the heads back side by side; project\n        raise NotImplementedError\n\n\ndef demo() -> None:\n    torch.manual_seed(1337)\n    # TODO: show that a normalised tril matrix computes a running mean, that a masked\n    #       softmax of zeros gives the same weights, and that changing positions 5-7 of the\n    #       input leaves outputs 0-4 unchanged\n\n\nif __name__ == \"__main__\":\n    demo()\n```",
+        "expectedOutput": "`uv run attention.py` prints the averaging weights, a running mean of [1.0, 1.5, 2.0, 2.5], True for the masked softmax, an output shape of (2, 8, 16), and True for 'positions 0-4 unchanged when the future changes'.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"attention.py\"\n\"\"\"Causal self-attention, written out step by step and then as a module.\"\"\"\nimport math\n\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\n\nclass CausalSelfAttention(nn.Module):\n    \"\"\"Multi-head self-attention where each position may only look at itself and earlier positions.\"\"\"\n\n    def __init__(self, n_embd: int, n_head: int, block_size: int, dropout: float = 0.0):\n        super().__init__()\n        assert n_embd % n_head == 0, \"n_embd must divide evenly between the heads\"\n        self.n_head = n_head\n        self.qkv = nn.Linear(n_embd, 3 * n_embd)      # queries, keys and values in one matrix multiply\n        self.proj = nn.Linear(n_embd, n_embd)         # mixes the heads back together\n        self.attn_drop = nn.Dropout(dropout)\n        self.resid_drop = nn.Dropout(dropout)\n        mask = torch.tril(torch.ones(block_size, block_size, dtype=torch.bool))\n        self.register_buffer(\"mask\", mask.view(1, 1, block_size, block_size))\n\n    def forward(self, x):\n        B, T, C = x.shape\n        q, k, v = self.qkv(x).split(C, dim=2)\n        # (B, T, C) -> (B, n_head, T, head_size): every head attends independently\n        hs = C // self.n_head\n        q = q.view(B, T, self.n_head, hs).transpose(1, 2)\n        k = k.view(B, T, self.n_head, hs).transpose(1, 2)\n        v = v.view(B, T, self.n_head, hs).transpose(1, 2)\n\n        att = (q @ k.transpose(-2, -1)) / math.sqrt(hs)          # (B, nh, T, T) affinities\n        att = att.masked_fill(~self.mask[:, :, :T, :T], float(\"-inf\"))\n        att = F.softmax(att, dim=-1)\n        att = self.attn_drop(att)\n        y = att @ v                                               # weighted sum of values\n        y = y.transpose(1, 2).contiguous().view(B, T, C)          # put the heads side by side\n        return self.resid_drop(self.proj(y))\n\n\ndef demo() -> None:\n    torch.manual_seed(1337)\n    T = 4\n    # 1. Averaging the past with a lower-triangular matrix\n    x = torch.tensor([[1.0], [2.0], [3.0], [4.0]])\n    weights = torch.tril(torch.ones(T, T))\n    weights = weights / weights.sum(dim=1, keepdim=True)\n    print(\"averaging weights:\\n\", weights)\n    print(\"running mean of x:\", (weights @ x).squeeze().tolist())\n\n    # 2. The same weights from a masked softmax\n    scores = torch.zeros(T, T).masked_fill(torch.tril(torch.ones(T, T)) == 0, float(\"-inf\"))\n    print(\"softmax of masked zeros equals the averaging weights:\",\n          torch.allclose(F.softmax(scores, dim=-1), weights))\n\n    # 3. A real attention layer keeps the shape and never looks ahead\n    attn = CausalSelfAttention(n_embd=16, n_head=4, block_size=8)\n    x = torch.randn(2, 8, 16)\n    y = attn(x)\n    x2 = x.clone()\n    x2[:, 5:, :] = torch.randn(2, 3, 16)                          # change only the future\n    y2 = attn(x2)\n    print(\"output shape:\", tuple(y.shape))\n    print(\"positions 0-4 unchanged when the future changes:\", torch.allclose(y[:, :5], y2[:, :5]))\n\n\nif __name__ == \"__main__\":\n    demo()\n```"
+      }
+    },
+    {
+      "slug": "the-transformer",
+      "title": "The transformer",
+      "summary": "Add residual connections, LayerNorm and the feed-forward layer, then assemble a complete GPT.",
+      "objectives": [
+        "Explain why residual connections and pre-norm make deep stacks trainable",
+        "Build a GPT with embeddings, blocks, weight tying and generation"
+      ],
+      "estimatedMinutes": 120,
+      "lessons": [
+        "residuals-layernorm-and-the-mlp",
+        "assembling-the-gpt"
+      ],
+      "milestone": {
+        "title": "M4 · A complete GPT",
+        "goal": "A GPT model that produces logits and a loss for any batch and can generate text.",
+        "deliverable": "model.py with GPTConfig, MLP, Block and GPT, and block_demo.py with its printed results.",
+        "acceptanceCriteria": [
+          "The default GPT has 818,048 parameters",
+          "The loss at initialisation on random targets is about 4.2, close to ln(65)",
+          "Logits have shape (B, T, 65) and generate never feeds more than block_size tokens to the model"
+        ],
+        "estimatedMinutes": 55,
+        "tasks": [
+          "Write MLP and the pre-norm Block.",
+          "Write GPT: embeddings, blocks, final LayerNorm, tied head and the 0.02 initialisation.",
+          "Write generate with cropping, temperature and top-k.",
+          "Run model.py and block_demo.py and check the numbers against the criteria."
+        ],
+        "starterCode": "Start from this outline of `model.py`. `block_demo.py` is given in full in the first lesson.\n\n```python title=\"model.py\"\n\"\"\"Milestone 4: the GPT model.\"\"\"\nfrom dataclasses import dataclass\n\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nfrom attention import CausalSelfAttention\n\n\n@dataclass\nclass GPTConfig:\n    vocab_size: int = 65\n    block_size: int = 128\n    n_layer: int = 4\n    n_head: int = 4\n    n_embd: int = 128\n    dropout: float = 0.1\n\n\nclass MLP(nn.Module):\n    # TODO: Linear(n_embd, 4*n_embd) -> GELU -> Linear(4*n_embd, n_embd) -> Dropout\n    ...\n\n\nclass Block(nn.Module):\n    # TODO: ln1, attn, ln2, mlp; forward: x = x + attn(ln1(x)); x = x + mlp(ln2(x))\n    ...\n\n\nclass GPT(nn.Module):\n    def __init__(self, cfg: GPTConfig):\n        super().__init__()\n        self.cfg = cfg\n        # TODO: token and position embeddings, dropout, n_layer blocks, final LayerNorm,\n        #       a bias-free head tied to the token embedding, and normal(0, 0.02) init\n\n    def forward(self, idx, targets=None):\n        # TODO: embeddings -> blocks -> ln_f -> head; cross-entropy when targets is given\n        raise NotImplementedError\n\n    @torch.no_grad()\n    def generate(self, idx, max_new_tokens: int, temperature: float = 1.0, top_k: int | None = None):\n        # TODO: crop to block_size, scale by temperature, optional top-k, sample, append\n        raise NotImplementedError\n```",
+        "expectedOutput": "`uv run model.py` prints 818,048 parameters, a logits shape of (2, 16, 65) and a loss at initialisation of 4.207. `uv run block_demo.py` shows LayerNorm output with mean 0.00 and std 1.00, a first-layer gradient of about 6e-21 for the plain stack against about 1.05 for the residual stack, and 198,272 parameters per block.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"model.py\"\n\"\"\"A small GPT: token and position embeddings, a stack of transformer blocks, and a language-model head.\"\"\"\nfrom dataclasses import dataclass\n\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nfrom attention import CausalSelfAttention\n\n\n@dataclass\nclass GPTConfig:\n    vocab_size: int = 65\n    block_size: int = 128     # longest context the model can see\n    n_layer: int = 4\n    n_head: int = 4\n    n_embd: int = 128\n    dropout: float = 0.1\n\n\nclass MLP(nn.Module):\n    \"\"\"A per-position feed-forward network: widen four times, apply GELU, project back.\"\"\"\n\n    def __init__(self, cfg: GPTConfig):\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.Linear(cfg.n_embd, 4 * cfg.n_embd),\n            nn.GELU(),\n            nn.Linear(4 * cfg.n_embd, cfg.n_embd),\n            nn.Dropout(cfg.dropout),\n        )\n\n    def forward(self, x):\n        return self.net(x)\n\n\nclass Block(nn.Module):\n    \"\"\"Communication (attention) followed by computation (MLP), each wrapped in a residual connection.\"\"\"\n\n    def __init__(self, cfg: GPTConfig):\n        super().__init__()\n        self.ln1 = nn.LayerNorm(cfg.n_embd)\n        self.attn = CausalSelfAttention(cfg.n_embd, cfg.n_head, cfg.block_size, cfg.dropout)\n        self.ln2 = nn.LayerNorm(cfg.n_embd)\n        self.mlp = MLP(cfg)\n\n    def forward(self, x):\n        x = x + self.attn(self.ln1(x))   # pre-norm: normalise the input to each sub-layer\n        x = x + self.mlp(self.ln2(x))\n        return x\n\n\nclass GPT(nn.Module):\n    def __init__(self, cfg: GPTConfig):\n        super().__init__()\n        self.cfg = cfg\n        self.tok_emb = nn.Embedding(cfg.vocab_size, cfg.n_embd)\n        self.pos_emb = nn.Embedding(cfg.block_size, cfg.n_embd)\n        self.drop = nn.Dropout(cfg.dropout)\n        self.blocks = nn.Sequential(*[Block(cfg) for _ in range(cfg.n_layer)])\n        self.ln_f = nn.LayerNorm(cfg.n_embd)\n        self.head = nn.Linear(cfg.n_embd, cfg.vocab_size, bias=False)\n        self.head.weight = self.tok_emb.weight          # weight tying: one matrix to read and write tokens\n        self.apply(self._init_weights)\n\n    @staticmethod\n    def _init_weights(module):\n        if isinstance(module, (nn.Linear, nn.Embedding)):\n            nn.init.normal_(module.weight, mean=0.0, std=0.02)\n        if isinstance(module, nn.Linear) and module.bias is not None:\n            nn.init.zeros_(module.bias)\n\n    def num_params(self) -> int:\n        return sum(p.numel() for p in self.parameters())\n\n    def forward(self, idx, targets=None):\n        B, T = idx.shape\n        assert T <= self.cfg.block_size, f\"context of {T} is longer than block_size {self.cfg.block_size}\"\n        pos = torch.arange(T, device=idx.device)\n        x = self.drop(self.tok_emb(idx) + self.pos_emb(pos))   # (B, T, C)\n        x = self.blocks(x)\n        logits = self.head(self.ln_f(x))                      # (B, T, vocab)\n        loss = None\n        if targets is not None:\n            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1))\n        return logits, loss\n\n    @torch.no_grad()\n    def generate(self, idx, max_new_tokens: int, temperature: float = 1.0, top_k: int | None = None):\n        for _ in range(max_new_tokens):\n            context = idx[:, -self.cfg.block_size:]            # crop to the last block_size tokens\n            logits, _ = self(context)\n            logits = logits[:, -1, :] / temperature\n            if top_k is not None:\n                kth = torch.topk(logits, min(top_k, logits.size(-1))).values[:, [-1]]\n                logits = logits.masked_fill(logits < kth, float(\"-inf\"))\n            probs = F.softmax(logits, dim=-1)\n            idx = torch.cat([idx, torch.multinomial(probs, num_samples=1)], dim=1)\n        return idx\n\n\nif __name__ == \"__main__\":\n    torch.manual_seed(1337)\n    model = GPT(GPTConfig())\n    x = torch.randint(0, 65, (2, 16))\n    y = torch.randint(0, 65, (2, 16))\n    logits, loss = model(x, y)\n    print(f\"parameters: {model.num_params():,}\")\n    print(\"logits shape:\", tuple(logits.shape))\n    print(f\"loss at initialisation: {loss.item():.3f} (uniform guess is 4.174)\")\n```\n\n```python title=\"block_demo.py\"\n\"\"\"Why transformer blocks use residual connections and LayerNorm.\"\"\"\nimport torch\nimport torch.nn as nn\n\nfrom model import Block, GPTConfig\n\ntorch.manual_seed(0)\n\n# 1. LayerNorm: each position's vector gets mean 0 and standard deviation 1\nx = 5 + 3 * torch.randn(2, 4, 128)\nln = nn.LayerNorm(128)\ny = ln(x)\nprint(f\"before LayerNorm: mean {x.mean():.2f}  std {x.std():.2f}\")\nprint(f\"after  LayerNorm: mean {y.mean():.2f}  std {y.std():.2f}\")\n\n\n# 2. Gradient reaching the first layer of a deep stack, with and without residuals\ndef first_layer_grad(residual: bool, depth: int = 24) -> float:\n    layers = nn.ModuleList(nn.Sequential(nn.Linear(64, 64), nn.Tanh()) for _ in range(depth))\n    for layer in layers:\n        nn.init.normal_(layer[0].weight, std=0.02)\n    h = torch.randn(32, 64)\n    for layer in layers:\n        h = h + layer(h) if residual else layer(h)\n    h.pow(2).mean().backward()\n    return layers[0][0].weight.grad.norm().item()\n\n\nprint(f\"first-layer gradient, plain stack:    {first_layer_grad(False):.2e}\")\nprint(f\"first-layer gradient, residual stack: {first_layer_grad(True):.2e}\")\n\n# 3. One transformer block keeps the shape and holds about 198k parameters\nblock = Block(GPTConfig())\nx = torch.randn(2, 16, 128)\nprint(\"block output shape:\", tuple(block(x).shape))\nprint(f\"parameters in one block: {sum(p.numel() for p in block.parameters()):,}\")\n```"
+      }
+    },
+    {
+      "slug": "training-it-well",
+      "title": "Training it well",
+      "summary": "Train the GPT with AdamW, a learning-rate schedule, clipping and checkpoints, then read the loss curves.",
+      "objectives": [
+        "Write a robust training script and train MiniBard",
+        "Diagnose underfitting and overfitting and run a controlled experiment"
+      ],
+      "estimatedMinutes": 125,
+      "lessons": [
+        "training-the-gpt",
+        "reading-loss-curves-and-overfitting"
+      ],
+      "milestone": {
+        "title": "M5 · A trained MiniBard",
+        "goal": "A checkpoint that beats the bigram model by a wide margin, and evidence about what helps.",
+        "deliverable": "train.py, plot_log.py, the saved ckpt.pt, two logs (with and without dropout) and loss.png, plus a three-line note on what the comparison shows.",
+        "acceptanceCriteria": [
+          "The validation loss is below 1.75 after 3,000 steps (the reference run reaches 1.677)",
+          "ckpt.pt contains the config and the best-validation weights",
+          "The note compares the two runs on final validation loss and train-validation gap"
+        ],
+        "estimatedMinutes": 60,
+        "tasks": [
+          "Fill in lr_at with warm-up and cosine decay.",
+          "Build the AdamW parameter groups and the training loop with evaluation, checkpointing and clipping.",
+          "Train the default model and save the log.",
+          "Train again with --dropout 0.0, plot both logs and write the note."
+        ],
+        "starterCode": "Start from this outline of `train.py`. `plot_log.py` is given in full in the second lesson.\n\n```python title=\"train.py\"\n\"\"\"Milestone 5: train the GPT and keep the best checkpoint.\"\"\"\nimport argparse\nimport math\n\nimport torch\n\nfrom bigram import estimate_loss\nfrom data import get_batch, load_splits\nfrom model import GPT, GPTConfig\n\n\ndef lr_at(step: int, max_steps: int, peak: float, warmup: int) -> float:\n    # TODO: linear warm-up to peak over `warmup` steps, then cosine decay to peak / 10\n    raise NotImplementedError\n\n\ndef main() -> None:\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--steps\", type=int, default=3000)\n    # TODO: --batch-size, --lr, --warmup, --eval-every, model sizes, --dropout, --out\n    args = p.parse_args()\n    torch.manual_seed(1337)\n    # TODO: pick cuda / mps / cpu; build the model from the data's vocab size\n    # TODO: AdamW with weight decay 0.1 on 2-D parameters and 0 on the rest, betas (0.9, 0.99)\n    # TODO: loop: evaluate every eval_every steps and save {config, model, step, val_loss}\n    #       when val improves; set the lr; get a batch; forward; zero_grad; backward;\n    #       clip gradients to 1.0; step\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+        "expectedOutput": "`uv run train.py` prints a line every 250 steps, starting near 4.23 and ending around train 1.48 and validation 1.68, with 'saved' on each improvement, and finishes with 'best val loss 1.677 -> ckpt.pt' on the reference machine. Training takes about 15 minutes on a laptop CPU.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"train.py\"\n\"\"\"Train the small GPT on Tiny Shakespeare and save the best checkpoint.\"\"\"\nimport argparse\nimport math\nimport time\n\nimport torch\n\nfrom bigram import estimate_loss\nfrom data import get_batch, load_splits\nfrom model import GPT, GPTConfig\n\n\ndef lr_at(step: int, max_steps: int, peak: float, warmup: int) -> float:\n    \"\"\"Linear warm-up, then cosine decay to a tenth of the peak.\"\"\"\n    if step < warmup:\n        return peak * (step + 1) / warmup\n    progress = (step - warmup) / max(1, max_steps - warmup)\n    return peak * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * progress)))\n\n\ndef main() -> None:\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--steps\", type=int, default=3000)\n    p.add_argument(\"--batch-size\", type=int, default=32)\n    p.add_argument(\"--lr\", type=float, default=1e-3)\n    p.add_argument(\"--warmup\", type=int, default=100)\n    p.add_argument(\"--eval-every\", type=int, default=250)\n    p.add_argument(\"--n-layer\", type=int, default=4)\n    p.add_argument(\"--n-head\", type=int, default=4)\n    p.add_argument(\"--n-embd\", type=int, default=128)\n    p.add_argument(\"--block-size\", type=int, default=128)\n    p.add_argument(\"--dropout\", type=float, default=0.1)\n    p.add_argument(\"--out\", default=\"ckpt.pt\")\n    args = p.parse_args()\n\n    torch.manual_seed(1337)\n    device = \"cuda\" if torch.cuda.is_available() else (\"mps\" if torch.backends.mps.is_available() else \"cpu\")\n    train, val, tok = load_splits()\n    cfg = GPTConfig(vocab_size=tok.vocab_size, block_size=args.block_size, n_layer=args.n_layer,\n                    n_head=args.n_head, n_embd=args.n_embd, dropout=args.dropout)\n    model = GPT(cfg).to(device)\n    print(f\"device {device}  parameters {model.num_params():,}\")\n\n    # Weight decay on matrices only; biases and LayerNorm gains are left alone.\n    decay = [p for p in model.parameters() if p.dim() >= 2]\n    no_decay = [p for p in model.parameters() if p.dim() < 2]\n    optimizer = torch.optim.AdamW([{\"params\": decay, \"weight_decay\": 0.1},\n                                   {\"params\": no_decay, \"weight_decay\": 0.0}],\n                                  lr=args.lr, betas=(0.9, 0.99))\n\n    splits = {\"train\": train, \"val\": val}\n    best_val, t0 = float(\"inf\"), time.time()\n    for step in range(args.steps + 1):\n        if step % args.eval_every == 0 or step == args.steps:\n            losses = estimate_loss(model, splits, cfg.block_size, args.batch_size, iters=20)\n            mark = \"\"\n            if losses[\"val\"] < best_val:\n                best_val = losses[\"val\"]\n                torch.save({\"config\": cfg.__dict__, \"model\": model.state_dict(), \"step\": step,\n                            \"val_loss\": best_val}, args.out)\n                mark = \"  saved\"\n            print(f\"step {step:5d}  train {losses['train']:.3f}  val {losses['val']:.3f}  \"\n                  f\"lr {lr_at(step, args.steps, args.lr, args.warmup):.2e}  {time.time() - t0:5.0f}s{mark}\", flush=True)\n        if step == args.steps:\n            break\n        for group in optimizer.param_groups:\n            group[\"lr\"] = lr_at(step, args.steps, args.lr, args.warmup)\n        x, y = get_batch(train, cfg.block_size, args.batch_size)\n        x, y = x.to(device), y.to(device)\n        _, loss = model(x, y)\n        optimizer.zero_grad(set_to_none=True)\n        loss.backward()\n        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n        optimizer.step()\n    print(f\"best val loss {best_val:.3f} -> {args.out}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"plot_log.py\"\n\"\"\"Plot train and validation loss from one or more train.py logs.\"\"\"\nimport re\nimport sys\n\nimport matplotlib.pyplot as plt\n\nLINE = re.compile(r\"step\\s+(\\d+)\\s+train ([\\d.]+)\\s+val ([\\d.]+)\")\n\n\ndef read(path: str) -> tuple[list[int], list[float], list[float]]:\n    steps, train, val = [], [], []\n    for line in open(path):\n        if m := LINE.search(line):\n            steps.append(int(m[1]))\n            train.append(float(m[2]))\n            val.append(float(m[3]))\n    return steps, train, val\n\n\nif __name__ == \"__main__\":\n    for path in sys.argv[1:]:\n        steps, train, val = read(path)\n        line, = plt.plot(steps, val, label=f\"{path} val\")\n        plt.plot(steps, train, \"--\", color=line.get_color(), label=f\"{path} train\")\n        gap = val[-1] - train[-1]\n        print(f\"{path}: final train {train[-1]:.3f}  val {val[-1]:.3f}  gap {gap:.3f}  best val {min(val):.3f}\")\n    plt.axhline(2.48, color=\"gray\", lw=0.8, label=\"bigram val\")\n    plt.ylim(1.3, 2.6)\n    plt.xlabel(\"step\")\n    plt.ylabel(\"loss\")\n    plt.legend()\n    plt.savefig(\"loss.png\", dpi=120)\n    print(\"saved loss.png\")\n```"
+      }
+    },
+    {
+      "slug": "generating-and-going-further",
+      "title": "Generating and going further",
+      "summary": "Turn the checkpoint into a text generator with temperature and top-k, then train a BPE tokenizer and plan the next step.",
+      "objectives": [
+        "Generate text with controlled temperature and top-k",
+        "Train a byte-pair encoding tokenizer and compare it with characters"
+      ],
+      "estimatedMinutes": 105,
+      "lessons": [
+        "sampling-temperature-and-top-k",
+        "from-characters-to-bpe-tokens"
+      ],
+      "milestone": {
+        "title": "M6 · MiniBard speaks",
+        "goal": "A command-line generator and a BPE tokenizer, with a note on how the model would change with subword tokens.",
+        "deliverable": "sample.py, sampling_demo.py and bpe.py, plus a short README with three samples at different settings and your BPE numbers.",
+        "acceptanceCriteria": [
+          "sample.py generates from any prompt of known characters and refuses unknown ones with a clear message",
+          "sampling_demo.py shows the probability of 'e' after 'To be, or not to b' rising as temperature falls",
+          "bpe.py round-trips held-out text exactly and reports characters per token"
+        ],
+        "estimatedMinutes": 50,
+        "tasks": [
+          "Write load and the argument handling in sample.py.",
+          "Run sampling_demo.py and generate at temperatures 0.5, 0.8 and 1.2 with the same seed.",
+          "Write bpe.py with train, encode and decode, train 500 merges and check the round trip.",
+          "Write the README with your samples, your settings and what BPE would change."
+        ],
+        "starterCode": "Start from this outline of `sample.py`. `sampling_demo.py` and `bpe.py` are given in full in the lessons; try writing bpe.py yourself first from the algorithm description.\n\n```python title=\"sample.py\"\n\"\"\"Milestone 6: generate text from a checkpoint.\"\"\"\nimport argparse\n\nimport torch\n\nfrom data import DATA\nfrom model import GPT, GPTConfig\nfrom prepare import CharTokenizer\n\n\ndef load(path: str = \"ckpt.pt\"):\n    # TODO: torch.load the checkpoint, rebuild GPT(GPTConfig(**config)), load the weights,\n    #       switch to eval mode, and load the tokenizer from data/vocab.json\n    raise NotImplementedError\n\n\ndef main() -> None:\n    p = argparse.ArgumentParser()\n    # TODO: --prompt, --tokens, --temperature, --top-k, --seed, --ckpt\n    args = p.parse_args()\n    # TODO: refuse unknown characters, encode the prompt, generate, decode and print\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+        "expectedOutput": "`uv run sample.py` prints about 300 characters starting with 'ROMEO:' in the shape of a play. `uv run sampling_demo.py` shows 'e' at 0.938, 0.738, 0.611 and 0.405 for temperatures 0.5, 0.8, 1.0 and 1.5. `uv run bpe.py` turns 20,000 held-out characters into 8,736 tokens (2.29 characters per token) and prints 'round trip ok: True'.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"sample.py\"\n\"\"\"Load a trained checkpoint and generate text from a prompt.\"\"\"\nimport argparse\n\nimport torch\n\nfrom model import GPT, GPTConfig\nfrom prepare import CharTokenizer\nfrom data import DATA\n\n\ndef load(path: str = \"ckpt.pt\") -> tuple[GPT, CharTokenizer]:\n    ckpt = torch.load(path, map_location=\"cpu\")\n    model = GPT(GPTConfig(**ckpt[\"config\"]))\n    model.load_state_dict(ckpt[\"model\"])\n    model.eval()\n    return model, CharTokenizer.load(DATA / \"vocab.json\")\n\n\ndef main() -> None:\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--prompt\", default=\"ROMEO:\\n\")\n    p.add_argument(\"--tokens\", type=int, default=300)\n    p.add_argument(\"--temperature\", type=float, default=0.8)\n    p.add_argument(\"--top-k\", type=int, default=None)\n    p.add_argument(\"--seed\", type=int, default=42)\n    p.add_argument(\"--ckpt\", default=\"ckpt.pt\")\n    args = p.parse_args()\n\n    torch.manual_seed(args.seed)\n    model, tok = load(args.ckpt)\n    unknown = sorted(set(args.prompt) - set(tok.chars))\n    if unknown:\n        raise SystemExit(f\"the prompt uses characters the model has never seen: {unknown}\")\n    idx = torch.tensor([tok.encode(args.prompt)], dtype=torch.long)\n    out = model.generate(idx, args.tokens, temperature=args.temperature, top_k=args.top_k)\n    print(tok.decode(out[0]))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"sampling_demo.py\"\n\"\"\"How temperature and top-k reshape the next-character distribution.\"\"\"\nimport torch\nimport torch.nn.functional as F\n\nfrom sample import load\n\nmodel, tok = load(\"ckpt.pt\")\nprompt = \"To be, or not to b\"\nidx = torch.tensor([tok.encode(prompt)])\nwith torch.no_grad():\n    logits, _ = model(idx)\nlogits = logits[0, -1]\n\n\ndef show(name: str, probs: torch.Tensor) -> None:\n    top = torch.topk(probs, 4)\n    cells = \"  \".join(f\"{tok.decode([i])!r} {p:.3f}\" for p, i in zip(top.values, top.indices))\n    print(f\"{name:<18} {cells}   (characters with p > 0.001: {(probs > 0.001).sum().item()})\")\n\n\nprint(f\"next character after {prompt!r}:\")\nfor t in (0.5, 0.8, 1.0, 1.5):\n    show(f\"temperature {t}\", F.softmax(logits / t, dim=-1))\nkth = torch.topk(logits, 3).values[-1]\nshow(\"top-k 3\", F.softmax(logits.masked_fill(logits < kth, float(\"-inf\")), dim=-1))\n```\n\n```python title=\"bpe.py\"\n\"\"\"A tiny byte-pair encoding (BPE) tokenizer, trained from scratch, to compare with characters.\"\"\"\nfrom collections import Counter\nfrom pathlib import Path\n\n\ndef pair_counts(ids: list[int]) -> Counter:\n    return Counter(zip(ids, ids[1:]))\n\n\ndef merge(ids: list[int], pair: tuple[int, int], new_id: int) -> list[int]:\n    out, i = [], 0\n    while i < len(ids):\n        if i < len(ids) - 1 and (ids[i], ids[i + 1]) == pair:\n            out.append(new_id)\n            i += 2\n        else:\n            out.append(ids[i])\n            i += 1\n    return out\n\n\nclass BPETokenizer:\n    def __init__(self):\n        self.merges: dict[tuple[int, int], int] = {}\n        self.vocab: dict[int, bytes] = {i: bytes([i]) for i in range(256)}\n\n    def train(self, text: str, num_merges: int) -> None:\n        ids = list(text.encode(\"utf-8\"))\n        for k in range(num_merges):\n            counts = pair_counts(ids)\n            pair = max(counts, key=counts.get)\n            new_id = 256 + k\n            ids = merge(ids, pair, new_id)\n            self.merges[pair] = new_id\n            self.vocab[new_id] = self.vocab[pair[0]] + self.vocab[pair[1]]\n\n    def encode(self, text: str) -> list[int]:\n        ids = list(text.encode(\"utf-8\"))\n        while len(ids) > 1:\n            counts = pair_counts(ids)\n            # apply the earliest-learned merge that appears in the text\n            pair = min(counts, key=lambda p: self.merges.get(p, float(\"inf\")))\n            if pair not in self.merges:\n                break\n            ids = merge(ids, pair, self.merges[pair])\n        return ids\n\n    def decode(self, ids: list[int]) -> str:\n        return b\"\".join(self.vocab[i] for i in ids).decode(\"utf-8\", errors=\"replace\")\n\n\nif __name__ == \"__main__\":\n    text = Path(\"data/input.txt\").read_text(encoding=\"utf-8\")\n    sample = text[:200_000]\n    tok = BPETokenizer()\n    tok.train(sample, num_merges=500)\n    learned = [tok.vocab[256 + k].decode(\"utf-8\", errors=\"replace\") for k in range(500)]\n    print(\"first 10 merges:\", learned[:10])\n    print(\"some later tokens:\", learned[490:500])\n    check = text[200_000:220_000]\n    ids = tok.encode(check)\n    print(f\"held-out text: {len(check):,} characters -> {len(ids):,} BPE tokens \"\n          f\"({len(check) / len(ids):.2f} characters per token)\")\n    print(\"round trip ok:\", tok.decode(ids) == check)\n```"
+      }
+    }
+  ]
+}
