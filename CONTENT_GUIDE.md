@@ -47,7 +47,7 @@ Pages built from these files:
 
 - **All dates are Asia/Dhaka dates** (UTC+6), written `YYYY-MM-DD`. A run that starts at
   11:07 PM Dhaka on 14 December uses `2026-12-14`, even though it is still the 14th
-  in UTC too; a run after midnight Dhaka uses the new Dhaka date.
+  in UTC too; a manual run after midnight Dhaka uses the new Dhaka date (a late scheduled run keeps the night it was scheduled for; see "Nightly publish").
 - The validator rejects dates later than today in Dhaka, except for queued courses,
   whose `publishedOn` is the night they are planned for.
 - Slugs (course folders, module slugs, lesson file names) are `lowercase-kebab-case`,
@@ -358,9 +358,12 @@ error. Fix every error. Warnings are worth fixing but do not block.
 
 ## Nightly publish
 
-`.github/workflows/nightly-publish.yml` runs at 11:07 PM Asia/Dhaka (17:07 UTC; GitHub
-can start scheduled runs a few minutes late) and whenever someone presses **Run
-workflow** on the Actions tab, optionally with a Dhaka date. It uses only the
+`.github/workflows/nightly-publish.yml` runs at 11:07 PM Asia/Dhaka (17:07 UTC), with
+two backup times (12:37 AM and 3:07 AM Dhaka), and whenever someone presses **Run
+workflow** on the Actions tab, optionally with a Dhaka date. GitHub can start scheduled
+runs hours late, so a scheduled run publishes the Dhaka date of 12 hours before it
+started: a run that starts at 4 AM still publishes the night before. Scheduled runs
+always publish; only a manual run with **Publish** unticked is a test run. It uses only the
 repository's built-in `GITHUB_TOKEN`: no API key and no LLM.
 
 1. If `digest/<date>.md` already exists, it stops and changes nothing.

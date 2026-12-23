@@ -8,7 +8,8 @@
 //    and skills picks from the GitHub search API, a repo of the day and two
 //    tools. Every pick becomes a catalog entry in content/workflows/<slug>.md.
 //
-// Env: PUBLISH_DATE (YYYY-MM-DD, default today in Asia/Dhaka), GITHUB_TOKEN
+// Env: PUBLISH_DATE (YYYY-MM-DD, default today in Asia/Dhaka; with
+// NIGHTLY_SCHEDULED=1 the Dhaka date 12 hours ago), GITHUB_TOKEN
 // (for the GitHub API), GITHUB_OUTPUT / GITHUB_STEP_SUMMARY (set by Actions),
 // DRY_RUN=1 to print what would be written without writing.
 import fs from 'node:fs'
@@ -26,7 +27,11 @@ const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ''
 const UA = 'agentic-academy-nightly'
 
 const todayDhaka = new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10)
-const DATE = (process.env.PUBLISH_DATE || '').trim() || todayDhaka
+// Scheduled runs are meant for 11:07 PM Dhaka but GitHub can start them hours
+// late, after midnight. Counting back 12 hours keeps a late run on the night it
+// was scheduled for (11:07 PM -> same day, 5 AM next day -> the night before).
+const scheduledNight = new Date(Date.now() + (6 - 12) * 3600 * 1000).toISOString().slice(0, 10)
+const DATE = (process.env.PUBLISH_DATE || '').trim() || (process.env.NIGHTLY_SCHEDULED === '1' ? scheduledNight : todayDhaka)
 if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE)) fail(`PUBLISH_DATE must be YYYY-MM-DD, got "${DATE}"`)
 if (DATE > todayDhaka) fail(`${DATE} is in the future (today in Dhaka is ${todayDhaka})`)
 const DAY = Math.floor(Date.parse(DATE + 'T00:00:00Z') / 86400000)

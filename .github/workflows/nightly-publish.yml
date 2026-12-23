@@ -11,7 +11,12 @@ name: Nightly publish
 
 on:
   schedule:
+    # GitHub often starts scheduled runs hours late (Dec 2026 runs started
+    # between 2 and 5:30 AM Dhaka) and sometimes drops one. The two later times
+    # are backups: a run finds that night's digest already there and stops.
     - cron: '7 17 * * *'
+    - cron: '37 18 * * *'
+    - cron: '7 21 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -22,6 +27,10 @@ on:
         description: 'Publish the result. Untick for a test run that checks everything but commits nothing.'
         type: boolean
         default: true
+
+# Scheduled runs have no inputs, so inputs.publish is empty there. GitHub's
+# expressions treat an empty value as equal to false, which used to skip the
+# publish step on every scheduled night. Only a manual run can be a test run.
 
 permissions:
   contents: write
@@ -59,6 +68,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PUBLISH_DATE: ${{ inputs.date }}
+          # A late scheduled run still publishes the night it was meant for.
+          NIGHTLY_SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '' }}
 
       - name: Validate content
         id: validate
@@ -76,11 +87,11 @@ jobs:
         run: node scripts/check-export.mjs
 
       - name: Show tonight's digest (test runs)
-        if: steps.gen.outputs.status == 'ready' && inputs.publish == false
+        if: steps.gen.outputs.status == 'ready' && github.event_name == 'workflow_dispatch' && !inputs.publish
         run: cat "content/digest/${{ steps.gen.outputs.date }}.md" && git status --short
 
       - name: Commit, open a pull request and merge it
-        if: steps.gen.outputs.status == 'ready' && inputs.publish != false
+        if: steps.gen.outputs.status == 'ready' && (github.event_name != 'workflow_dispatch' || inputs.publish)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -90,7 +101,7 @@ jobs:
         run: bash scripts/nightly-merge.sh merge
 
       - name: Keep a failed night as an open pull request
-        if: failure() && steps.gen.outputs.status == 'ready' && inputs.publish != false
+        if: failure() && steps.gen.outputs.status == 'ready' && (github.event_name != 'workflow_dispatch' || inputs.publish)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
