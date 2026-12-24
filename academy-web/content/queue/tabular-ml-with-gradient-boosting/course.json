@@ -1,0 +1,399 @@
+{
+ "slug": "tabular-ml-with-gradient-boosting",
+ "title": "Tabular Machine Learning with Gradient Boosting and SHAP",
+ "tagline": "Build a loan-default model from boosting written by hand to a tuned, calibrated, explained and fairness-checked LightGBM scorer with a model card.",
+ "level": "intermediate",
+ "track": "data-science",
+ "language": "English",
+ "publishedOn": "2026-12-28",
+ "estimatedHours": 12,
+ "primaryTopic": "Gradient boosting",
+ "topics": [
+  "Gradient boosting",
+  "XGBoost",
+  "LightGBM",
+  "CatBoost",
+  "Categorical features",
+  "Target leakage",
+  "Cross-validation",
+  "Hyperparameter tuning",
+  "Calibration",
+  "SHAP",
+  "Fairness",
+  "Model cards"
+ ],
+ "skills": [
+  "Writing gradient boosting for log loss from scratch",
+  "Training XGBoost, LightGBM and CatBoost with current APIs and early stopping",
+  "Encoding high-cardinality categorical features without target leakage",
+  "Cross-validating dated data and tuning with Optuna",
+  "Calibrating probabilities and setting cost-based thresholds",
+  "Explaining models with SHAP and checking fairness by segment",
+  "Packaging a model for batch scoring with a model card"
+ ],
+ "technologies": [
+  {
+   "title": "Python",
+   "category": "language",
+   "url": "https://www.python.org"
+  },
+  {
+   "title": "pandas",
+   "category": "library",
+   "url": "https://pandas.pydata.org"
+  },
+  {
+   "title": "scikit-learn",
+   "category": "library",
+   "url": "https://scikit-learn.org"
+  },
+  {
+   "title": "XGBoost",
+   "category": "library",
+   "url": "https://xgboost.readthedocs.io"
+  },
+  {
+   "title": "LightGBM",
+   "category": "library",
+   "url": "https://lightgbm.readthedocs.io"
+  },
+  {
+   "title": "CatBoost",
+   "category": "library",
+   "url": "https://catboost.ai"
+  },
+  {
+   "title": "Optuna",
+   "category": "library",
+   "url": "https://optuna.org"
+  },
+  {
+   "title": "SHAP",
+   "category": "library",
+   "url": "https://shap.readthedocs.io"
+  }
+ ],
+ "authors": [
+  {
+   "name": "Agentic Academy",
+   "role": "Instructor"
+  }
+ ],
+ "learningObjectives": [
+  "Explain why boosted trees lead on tabular data and where they fail, such as extrapolation under drift",
+  "Implement gradient boosting for log loss with residuals and Newton leaf values, and relate every library parameter to it",
+  "Train XGBoost, LightGBM and CatBoost with native categorical handling and early stopping using current APIs",
+  "Encode high-cardinality categorical features without target leakage, and cross-validate dated data without leaks",
+  "Tune with Optuna, calibrate probabilities, and turn costs into a decision threshold",
+  "Explain models globally and per applicant with SHAP, check fairness by segment, and ship a batch scorer with a model card"
+ ],
+ "prerequisites": [
+  "Comfortable with Python and pandas",
+  "Know train-test splits, cross-validation and classification metrics, for example from the Machine Learning Foundations with scikit-learn course",
+  "Have trained a scikit-learn model before",
+  "A laptop is enough: every script runs on a CPU, most in under a minute"
+ ],
+ "description": "Build CreditLens, a model that estimates the probability that a personal loan defaults, and learn the methods that win most tabular machine learning problems in practice. You start with 40,000 generated loans over three years, a deliberate leak and an out-of-time split, then write gradient boosting yourself in NumPy so every library parameter means something.\n\nThe middle of the course compares XGBoost 3, LightGBM 4.7 and CatBoost 1.2 on the same budget and finds that one 400-level branch column decides their ranking, which leads to target leakage, out-of-fold encoding and CatBoost's ordered statistics. You then build time-ordered cross-validation that cannot flatter a model and tune with Optuna.\n\nThe last modules make the model usable: class weights and calibration, a threshold derived from costs, SHAP explanations and reason codes, fairness checks by age and region, and a versioned batch scorer with a model card generated from the bundle. It goes deeper than the scikit-learn foundations course and does not repeat its basics. Every script was run and its real output is shown, with Python 3.13, scikit-learn 1.10, XGBoost 3.5, LightGBM 4.7, CatBoost 1.2, Optuna 5.1 and SHAP 0.54.",
+ "resources": [
+  {
+   "title": "Why do tree-based models still outperform deep learning on tabular data?",
+   "url": "https://arxiv.org/abs/2207.08815",
+   "type": "paper",
+   "source": "Grinsztajn, Oyallon and Varoquaux, 2022",
+   "note": "The benchmark and the inductive biases that favour trees."
+  },
+  {
+   "title": "XGBoost: A Scalable Tree Boosting System",
+   "url": "https://arxiv.org/abs/1603.02754",
+   "type": "paper",
+   "source": "Chen and Guestrin, KDD 2016",
+   "note": "The regularised second-order objective behind every modern library."
+  },
+  {
+   "title": "CatBoost: unbiased boosting with categorical features",
+   "url": "https://arxiv.org/abs/1706.09516",
+   "type": "paper",
+   "source": "Prokhorenkova et al., NeurIPS 2018",
+   "note": "Target leakage, prediction shift and ordered statistics."
+  },
+  {
+   "title": "Parameters Tuning",
+   "url": "https://lightgbm.readthedocs.io/en/stable/Parameters-Tuning.html",
+   "type": "documentation",
+   "source": "LightGBM",
+   "note": "The official guide to leaf-wise trees and over-fitting controls."
+  },
+  {
+   "title": "Categorical Data",
+   "url": "https://xgboost.readthedocs.io/en/stable/tutorials/categorical.html",
+   "type": "documentation",
+   "source": "XGBoost",
+   "note": "Native categorical support and partition-based splits."
+  },
+  {
+   "title": "Probability calibration",
+   "url": "https://scikit-learn.org/stable/modules/calibration.html",
+   "type": "documentation",
+   "source": "scikit-learn",
+   "note": "Reliability curves, Platt scaling, isotonic regression and FrozenEstimator."
+  },
+  {
+   "title": "SHAP documentation",
+   "url": "https://shap.readthedocs.io/en/latest/",
+   "type": "documentation",
+   "source": "SHAP",
+   "note": "TreeExplainer, Explanation objects and plots."
+  },
+  {
+   "title": "Model Cards for Model Reporting",
+   "url": "https://arxiv.org/abs/1810.03993",
+   "type": "paper",
+   "source": "Mitchell et al., 2019",
+   "note": "What a model card contains and why evaluation is broken down by group."
+  }
+ ],
+ "capstone": {
+  "title": "A risk model for a public dataset",
+  "tagline": "Take a real tabular dataset from raw file to a calibrated, explained, fairness-checked scorer with a model card.",
+  "problemStatement": "Pick a public tabular dataset with a binary outcome and at least 10,000 rows, such as a credit-default, churn or insurance-claims dataset, ideally with a date column and a high-cardinality categorical column. Find and remove any feature recorded after the outcome, split by time if you can, set a logistic-regression baseline, and train at least two of XGBoost, LightGBM and CatBoost with early stopping. Handle categorical columns without target leakage, tune one model with Optuna on leak-free cross-validation, check and if needed repair calibration, derive a decision threshold from stated costs, explain the model with SHAP, report results by at least two segments, and ship a batch scorer with a generated model card.",
+  "overview": "Module 1 gives you the split and baselines; module 2 the understanding to set parameters; module 3 the libraries and the categorical encoding; module 4 the cross-validation and tuning; module 5 calibration, the threshold and SHAP; module 6 the segment report, the bundle, the scorer and the card.",
+  "successCriteria": [
+   "Every feature is known at prediction time, and the write-up names any column removed as a leak and why",
+   "The final model beats the logistic baseline on a hold-out that played no part in tuning, on both AUC and log loss",
+   "Cross-validation early-stops on data other than the scored fold, and any target-derived feature is fitted inside each fold",
+   "A reliability table on unseen data shows the probabilities are calibrated, or how they were repaired",
+   "The segment report covers at least two segments with counts, calibration, AUC and decision rates, and discusses the largest gap",
+   "A batch scorer validates its input, outputs probabilities, decisions and reason codes, and a model card is generated from the saved bundle"
+  ],
+  "finalDeliverable": "A repository with the data preparation, baselines, models, cross-validation and tuning scripts, calibration and SHAP analysis, the segment report, the saved bundle, a batch scoring script and MODEL_CARD.md, plus a README with the results."
+ },
+ "project": {
+  "title": "CreditLens: a loan-default risk model from first principles to a shipped scorer",
+  "summary": "You build one project across the course: a model that estimates the probability that a personal loan defaults. It starts as a logistic baseline and a booster you write yourself, and ends as a tuned, calibrated, explained and fairness-checked LightGBM scorer with a model card.",
+  "whatYouBuild": [
+   "make_data.py, data.py, metrics.py and baseline.py: 40,000 loans, an out-of-time split, four metrics and baselines",
+   "boost.py and experiments.py: gradient boosting from scratch and controlled experiments",
+   "models.py and encoding.py: XGBoost, LightGBM and CatBoost, and five ways to encode 400 branches",
+   "cv.py and tune.py: time-ordered cross-validation and an Optuna study that saves best_params.json",
+   "calibrate.py and explain.py: class weights, calibration, a cost-based threshold, SHAP and reason codes",
+   "fairness.py and score.py: a segment report, a versioned bundle, a batch scorer and MODEL_CARD.md"
+  ],
+  "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nmkdir creditlens && cd creditlens\npython -m venv .venv && source .venv/bin/activate\npip install -r requirements.txt\npython make_data.py\n```\n\nrequirements.txt and make_data.py are given in the second lesson. The data is generated with a fixed seed, so your numbers will match the lessons, up to the last digit where the number of CPU threads matters. Every script imports from the same folder, so run them from there.",
+  "finalResult": "A CreditLens folder with a leak-free out-of-time split, a booster you wrote, three libraries compared fairly, a tuned LightGBM model at validation AUC 0.826, calibrated probabilities and a cost-based threshold, SHAP reason codes, a segment report, a versioned bundle that scores new applications from a CSV, and a model card that reports the drift found in the test window."
+ },
+ "modules": [
+  {
+   "slug": "foundations",
+   "title": "Foundations",
+   "summary": "See why boosted trees dominate tabular problems, then build the CreditLens data, an out-of-time split and the baselines every model must beat.",
+   "objectives": [
+    "Explain which properties of tabular data favour boosted trees and where they fail",
+    "Generate the loan data, split it by time and measure honest baselines"
+   ],
+   "estimatedMinutes": 100,
+   "lessons": [
+    "why-boosted-trees-win-on-tabular-data",
+    "the-creditlens-data-and-an-honest-split"
+   ],
+   "milestone": {
+    "title": "M1 · Data, split and baselines",
+    "goal": "The CreditLens data on disk, an out-of-time split shared by every later script, four metrics and a baseline table.",
+    "deliverable": "make_data.py, data.py, metrics.py and baseline.py, with data/loans.csv and data/new_applications.csv.",
+    "acceptanceCriteria": [
+     "make_data.py writes 40,000 loans and 2,000 new applications every time it runs",
+     "split_by_time gives train 2022-2023, valid January to June 2024 and test July to December 2024, with no overlap",
+     "recovery_amount is listed in LEAKY and is never part of FEATURES",
+     "baseline.py prints the base rate, logistic regression and the leaky model on the validation window"
+    ],
+    "estimatedMinutes": 45,
+    "tasks": [
+     "Create the project folder and virtual environment and install requirements.txt.",
+     "Run make_data.py and read the first rows of data/loans.csv.",
+     "Write load, split_by_time, xy and to_matrix in data.py.",
+     "Write evaluate and report in metrics.py.",
+     "Run baseline.py and explain why the leaky model's score is worthless."
+    ],
+    "starterCode": "make_data.py and requirements.txt are given in full in the second lesson. Start data.py and metrics.py from these outlines.\n\n```python title=\"data.py\"\n\"\"\"Load the CreditLens loans, fix the column types and split them by application date.\"\"\"\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nDATA = Path(\"data\")\nTARGET = \"default\"\nNUMERIC = [\"age\", \"income\", \"employment_years\", \"loan_amount\", \"term_months\", \"interest_rate\",\n           \"credit_score\", \"credit_utilisation\", \"debt_to_income\", \"open_accounts\",\n           \"delinquencies_2y\", \"inquiries_6m\"]\nCATEGORICAL = [\"home_ownership\", \"purpose\", \"region\", \"branch_id\"]\nFEATURES = NUMERIC + CATEGORICAL\nLEAKY = [\"recovery_amount\"]          # recorded after the outcome: never a feature\nVALID_START = \"2024-01-01\"\nTEST_START = \"2024-07-01\"\n\n\ndef load(path=DATA / \"loans.csv\"):\n    # TODO: read the CSV with application_date parsed as a date\n    # TODO: turn every CATEGORICAL column into pandas \"category\" dtype, once, on the whole frame\n    raise NotImplementedError\n\n\ndef split_by_time(df):\n    # TODO: train = before VALID_START, valid = VALID_START to TEST_START, test = from TEST_START\n    raise NotImplementedError\n\n\ndef xy(df, features=FEATURES):\n    # TODO: return the feature frame and the target as a NumPy array\n    raise NotImplementedError\n\n\ndef to_matrix(df):\n    # TODO: a float matrix: NUMERIC columns as they are, CATEGORICAL columns as integer codes\n    raise NotImplementedError\n```\n\n```python title=\"metrics.py\"\n\"\"\"The four numbers every CreditLens model is judged on.\"\"\"\nfrom sklearn.metrics import average_precision_score, brier_score_loss, log_loss, roc_auc_score\n\n\ndef evaluate(y, p):\n    # TODO: return a dict with auc, pr_auc, log_loss and brier\n    raise NotImplementedError\n\n\ndef report(name, y, p):\n    # TODO: print the four metrics on one line after the name, and return the dict\n    raise NotImplementedError\n```",
+    "expectedOutput": "`python baseline.py` prints:\n\n```text title=\"output\"\ntrain 26,532 loans, valid 6,721 loans\nbase rate              AUC 0.5000  PR-AUC 0.0716  log loss 0.2577  Brier 0.0664\nlogistic regression    AUC 0.8082  PR-AUC 0.3514  log loss 0.2079  Brier 0.0558\nlogistic + leak        AUC 0.9666  PR-AUC 0.9158  log loss 0.0582  Brier 0.0125\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"data.py\"\n\"\"\"Load the CreditLens loans, fix the column types and split them by application date.\"\"\"\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nDATA = Path(\"data\")\nTARGET = \"default\"\nNUMERIC = [\"age\", \"income\", \"employment_years\", \"loan_amount\", \"term_months\", \"interest_rate\",\n           \"credit_score\", \"credit_utilisation\", \"debt_to_income\", \"open_accounts\",\n           \"delinquencies_2y\", \"inquiries_6m\"]\nCATEGORICAL = [\"home_ownership\", \"purpose\", \"region\", \"branch_id\"]\nFEATURES = NUMERIC + CATEGORICAL\nLEAKY = [\"recovery_amount\"]          # recorded after the outcome: never a feature\nVALID_START = \"2024-01-01\"           # train: 2022-2023, valid: Jan-Jun 2024\nTEST_START = \"2024-07-01\"            # test: Jul-Dec 2024, scored once at the end\n\n\ndef load(path=DATA / \"loans.csv\"):\n    df = pd.read_csv(path, parse_dates=[\"application_date\"])\n    for col in CATEGORICAL:\n        df[col] = df[col].astype(\"category\")   # one set of categories shared by every split\n    return df\n\n\ndef split_by_time(df):\n    \"\"\"Out-of-time split: the model is always judged on loans made after the ones it learned from.\"\"\"\n    date = df[\"application_date\"]\n    train = df[date < VALID_START]\n    valid = df[(date >= VALID_START) & (date < TEST_START)]\n    test = df[date >= TEST_START]\n    return train, valid, test\n\n\ndef xy(df, features=FEATURES):\n    return df[features], df[TARGET].to_numpy()\n\n\ndef to_matrix(df):\n    \"\"\"A plain float matrix for scikit-learn trees: numbers as they are, categories as integer codes.\"\"\"\n    cols = [df[c].to_numpy(dtype=float) for c in NUMERIC]\n    cols += [df[c].cat.codes.to_numpy(dtype=float) for c in CATEGORICAL]\n    return np.column_stack(cols)\n\n\nif __name__ == \"__main__\":\n    df = load()\n    for name, part in zip([\"train\", \"valid\", \"test\"], split_by_time(df)):\n        print(f\"{name:<6} {len(part):>6,} loans  {part.application_date.min():%Y-%m-%d} to \"\n              f\"{part.application_date.max():%Y-%m-%d}  default rate {part[TARGET].mean():.1%}\")\n```\n\n```python title=\"metrics.py\"\n\"\"\"The four numbers every CreditLens model is judged on.\"\"\"\nfrom sklearn.metrics import average_precision_score, brier_score_loss, log_loss, roc_auc_score\n\n\ndef evaluate(y, p):\n    return {\"auc\": roc_auc_score(y, p), \"pr_auc\": average_precision_score(y, p),\n            \"log_loss\": log_loss(y, p), \"brier\": brier_score_loss(y, p)}\n\n\ndef report(name, y, p):\n    m = evaluate(y, p)\n    print(f\"{name:<22} AUC {m['auc']:.4f}  PR-AUC {m['pr_auc']:.4f}  \"\n          f\"log loss {m['log_loss']:.4f}  Brier {m['brier']:.4f}\")\n    return m\n```\n\n```python title=\"baseline.py\"\n\"\"\"Two baselines every boosted model has to beat, and one model that cheats.\"\"\"\nimport numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\nfrom data import CATEGORICAL, FEATURES, LEAKY, NUMERIC, TARGET, load, split_by_time, xy\nfrom metrics import report\n\n\ndef logistic_baseline(numeric=NUMERIC):\n    prep = ColumnTransformer([\n        (\"num\", make_pipeline(SimpleImputer(strategy=\"median\", add_indicator=True), StandardScaler()), numeric),\n        (\"cat\", OneHotEncoder(handle_unknown=\"infrequent_if_exist\", min_frequency=30), CATEGORICAL),\n    ])\n    return make_pipeline(prep, LogisticRegression(max_iter=2000))\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    X_train, y_train = xy(train)\n    X_valid, y_valid = xy(valid)\n    print(f\"train {len(train):,} loans, valid {len(valid):,} loans\")\n\n    report(\"base rate\", y_valid, np.full(len(y_valid), y_train.mean()))\n    model = logistic_baseline().fit(X_train, y_train)\n    report(\"logistic regression\", y_valid, model.predict_proba(X_valid)[:, 1])\n\n    leaky = logistic_baseline(NUMERIC + LEAKY)\n    leaky.fit(train[FEATURES + LEAKY], train[TARGET])\n    report(\"logistic + leak\", y_valid, leaky.predict_proba(valid[FEATURES + LEAKY])[:, 1])\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  },
+  {
+   "slug": "boosting-from-scratch",
+   "title": "Gradient boosting from the inside",
+   "summary": "Write gradient boosting for log loss yourself, then use it to see what learning rate, depth, leaf size, subsampling and early stopping really do.",
+   "objectives": [
+    "Implement boosting with residuals and Newton leaf values on scikit-learn trees",
+    "Choose learning rate, depth and the number of trees with early stopping"
+   ],
+   "estimatedMinutes": 110,
+   "lessons": [
+    "gradient-boosting-from-scratch",
+    "shrinkage-depth-and-early-stopping"
+   ],
+   "milestone": {
+    "title": "M2 · A booster you wrote",
+    "goal": "A from-scratch gradient-boosted classifier that beats logistic regression, with early stopping, and a set of controlled experiments.",
+    "deliverable": "boost.py and experiments.py.",
+    "acceptanceCriteria": [
+     "GradientBoostedTrees starts from the log-odds of the training default rate and fits each tree to y - p",
+     "Leaf values are the Newton step sum(y - p) / (sum(p(1 - p)) + l2)",
+     "With early stopping, the model keeps only the trees up to the best validation round",
+     "The from-scratch model beats logistic regression's validation log loss of 0.2079"
+    ],
+    "estimatedMinutes": 60,
+    "tasks": [
+     "Write log_loss, fit and decision_function in boost.py.",
+     "Run boost.py and compare with HistGradientBoostingClassifier.",
+     "Write experiments.py and run the learning-rate, depth and subsampling experiments.",
+     "Write down which depth works best and what that says about the data."
+    ],
+    "starterCode": "Start boost.py from this outline. experiments.py is given in full in the second lesson of the module.\n\n```python title=\"boost.py\"\n\"\"\"Gradient boosting for default prediction, written from scratch on top of scikit-learn trees.\"\"\"\nimport numpy as np\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.tree import DecisionTreeRegressor\n\nfrom data import load, split_by_time, to_matrix\nfrom metrics import report\n\n\ndef sigmoid(f):\n    return 1.0 / (1.0 + np.exp(-f))\n\n\ndef log_loss(y, f):\n    # TODO: log loss of labels y for raw scores f (clip probabilities away from 0 and 1)\n    raise NotImplementedError\n\n\nclass GradientBoostedTrees:\n    def __init__(self, n_trees=300, learning_rate=0.1, max_depth=3, min_samples_leaf=50,\n                 subsample=1.0, l2=1.0, random_state=0):\n        self.n_trees, self.learning_rate, self.max_depth = n_trees, learning_rate, max_depth\n        self.min_samples_leaf, self.subsample, self.l2 = min_samples_leaf, subsample, l2\n        self.random_state = random_state\n\n    def fit(self, X, y, X_valid=None, y_valid=None, early_stopping_rounds=None):\n        # TODO: start every score at the log-odds of the training default rate (base_score_)\n        # TODO: for each round: residuals y - p and hessians p(1 - p); sample rows if subsample < 1\n        # TODO: fit a DecisionTreeRegressor to the residuals\n        # TODO: leaf value = sum of residuals / (sum of hessians + l2), per leaf id from tree.apply\n        # TODO: add learning_rate * leaf value to the scores; track validation log loss in valid_loss_\n        # TODO: stop after early_stopping_rounds without improvement and keep trees up to the best round\n        raise NotImplementedError\n\n    def decision_function(self, X):\n        # TODO: base_score_ plus the scaled leaf values of every tree\n        raise NotImplementedError\n\n    def predict_proba(self, X):\n        p = sigmoid(self.decision_function(X))\n        return np.column_stack([1 - p, p])\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    # TODO: train for 300 trees at learning rate 0.1, depth 3; print the valid loss after 1, 10, 50, 100, 200, 300 trees\n    # TODO: report it, then a HistGradientBoostingClassifier with the same settings\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python boost.py` prints:\n\n```text title=\"output\"\nafter   1 trees: valid log loss 0.2467\n  after  10 trees: valid log loss 0.2213\n  after  50 trees: valid log loss 0.2047\n  after 100 trees: valid log loss 0.2008\n  after 200 trees: valid log loss 0.2003\n  after 300 trees: valid log loss 0.2007\nfrom scratch           AUC 0.8201  PR-AUC 0.3802  log loss 0.2007  Brier 0.0539\nscikit-learn HGB       AUC 0.8174  PR-AUC 0.3881  log loss 0.2010  Brier 0.0538\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"boost.py\"\n\"\"\"Gradient boosting for default prediction, written from scratch on top of scikit-learn trees.\"\"\"\nimport numpy as np\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.tree import DecisionTreeRegressor\n\nfrom data import load, split_by_time, to_matrix\nfrom metrics import report\n\n\ndef sigmoid(f):\n    return 1.0 / (1.0 + np.exp(-f))\n\n\ndef log_loss(y, f):\n    p = np.clip(sigmoid(f), 1e-12, 1 - 1e-12)\n    return -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))\n\n\nclass GradientBoostedTrees:\n    \"\"\"Each tree fits the residuals y - p; each leaf then takes one Newton step on the log loss.\"\"\"\n\n    def __init__(self, n_trees=300, learning_rate=0.1, max_depth=3, min_samples_leaf=50,\n                 subsample=1.0, l2=1.0, random_state=0):\n        self.n_trees, self.learning_rate, self.max_depth = n_trees, learning_rate, max_depth\n        self.min_samples_leaf, self.subsample, self.l2 = min_samples_leaf, subsample, l2\n        self.random_state = random_state\n\n    def fit(self, X, y, X_valid=None, y_valid=None, early_stopping_rounds=None):\n        rng = np.random.default_rng(self.random_state)\n        y = np.asarray(y, dtype=float)\n        self.base_score_ = np.log(y.mean() / (1 - y.mean()))      # start from the base rate, in log-odds\n        f = np.full(len(y), self.base_score_)\n        f_valid = None if X_valid is None else np.full(len(X_valid), self.base_score_)\n        self.trees_, self.valid_loss_ = [], []\n        best, best_round = np.inf, 0\n        for m in range(self.n_trees):\n            p = sigmoid(f)\n            grad, hess = y - p, p * (1 - p)                          # residual and its curvature\n            rows = rng.random(len(y)) < self.subsample              # stochastic boosting\n            tree = DecisionTreeRegressor(max_depth=self.max_depth, min_samples_leaf=self.min_samples_leaf,\n                                         random_state=self.random_state).fit(X[rows], grad[rows])\n            leaf = tree.apply(X[rows])\n            values = np.zeros(tree.tree_.node_count)\n            # Newton step per leaf: sum of residuals / (sum of p(1-p) + l2)\n            np.add.at(values, leaf, grad[rows])\n            denom = np.full(tree.tree_.node_count, self.l2)\n            np.add.at(denom, leaf, hess[rows])\n            values = np.divide(values, denom, out=np.zeros_like(values), where=denom > 0)\n            self.trees_.append((tree, values))\n            f += self.learning_rate * values[tree.apply(X)]\n            if f_valid is not None:\n                f_valid += self.learning_rate * values[tree.apply(X_valid)]\n                self.valid_loss_.append(log_loss(y_valid, f_valid))\n                if self.valid_loss_[-1] < best:\n                    best, best_round = self.valid_loss_[-1], m + 1\n                elif early_stopping_rounds and m + 1 - best_round >= early_stopping_rounds:\n                    break\n        if early_stopping_rounds and f_valid is not None:\n            self.trees_ = self.trees_[:best_round]                  # keep the best round only\n        self.best_iteration_ = len(self.trees_)\n        return self\n\n    def decision_function(self, X):\n        f = np.full(len(X), self.base_score_)\n        for tree, values in self.trees_:\n            f += self.learning_rate * values[tree.apply(X)]\n        return f\n\n    def predict_proba(self, X):\n        p = sigmoid(self.decision_function(X))\n        return np.column_stack([1 - p, p])\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    X_train, y_train = to_matrix(train), train[\"default\"].to_numpy()\n    X_valid, y_valid = to_matrix(valid), valid[\"default\"].to_numpy()\n\n    model = GradientBoostedTrees(n_trees=300, learning_rate=0.1, max_depth=3)\n    model.fit(X_train, y_train, X_valid, y_valid)\n    for m in (1, 10, 50, 100, 200, 300):\n        print(f\"  after {m:>3} trees: valid log loss {model.valid_loss_[m - 1]:.4f}\")\n    report(\"from scratch\", y_valid, model.predict_proba(X_valid)[:, 1])\n\n    hgb = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_depth=3,\n                                         min_samples_leaf=50, l2_regularization=1.0,\n                                         early_stopping=False, random_state=0)\n    hgb.fit(X_train, y_train)\n    report(\"scikit-learn HGB\", y_valid, hgb.predict_proba(X_valid)[:, 1])\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"experiments.py\"\n\"\"\"How learning rate, depth and row sampling change the from-scratch booster, with early stopping.\"\"\"\nfrom boost import GradientBoostedTrees\nfrom data import load, split_by_time, to_matrix\n\n\ndef run(X_train, y_train, X_valid, y_valid, **params):\n    model = GradientBoostedTrees(n_trees=1500, **params)\n    model.fit(X_train, y_train, X_valid, y_valid, early_stopping_rounds=50)\n    best = min(model.valid_loss_)\n    print(f\"  {str(params):<58} best round {model.best_iteration_:>4}  valid log loss {best:.4f}\")\n    return model\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    X_train, y_train = to_matrix(train), train[\"default\"].to_numpy()\n    X_valid, y_valid = to_matrix(valid), valid[\"default\"].to_numpy()\n\n    print(\"learning rate (depth 3):\")\n    for lr in (0.3, 0.1, 0.03):\n        run(X_train, y_train, X_valid, y_valid, learning_rate=lr, max_depth=3)\n    print(\"tree depth (learning rate 0.1):\")\n    for depth in (1, 2, 5, 8):\n        run(X_train, y_train, X_valid, y_valid, learning_rate=0.1, max_depth=depth)\n    print(\"row subsampling (learning rate 0.1, depth 3):\")\n    run(X_train, y_train, X_valid, y_valid, learning_rate=0.1, max_depth=3, subsample=0.5)\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  },
+  {
+   "slug": "the-big-three-libraries",
+   "title": "XGBoost, LightGBM and CatBoost",
+   "summary": "Train the three main libraries with current APIs on the same budget, then fix the 400-level branch column that decides their ranking.",
+   "objectives": [
+    "Use native categorical and missing-value handling and early stopping in all three libraries",
+    "Encode a high-cardinality categorical column without leaking the target"
+   ],
+   "estimatedMinutes": 120,
+   "lessons": [
+    "xgboost-and-lightgbm-in-practice",
+    "catboost-categorical-features-and-target-leakage"
+   ],
+   "milestone": {
+    "title": "M3 · Three libraries and a leak-free encoding",
+    "goal": "One training function per library and a comparison of five ways to handle branch_id, ending in the settings the rest of the project uses.",
+    "deliverable": "models.py and encoding.py.",
+    "acceptanceCriteria": [
+     "All three libraries use the same learning rate, tree budget and early-stopping patience",
+     "train_lightgbm uses eval_X and eval_y and can also train a fixed number of trees without a validation set",
+     "The naive target encoding is computed on the training rows and scores below the out-of-fold encoding",
+     "The out-of-fold encoding uses TargetEncoder.fit_transform on train and transform on validation"
+    ],
+    "estimatedMinutes": 60,
+    "tasks": [
+     "Write train_xgboost, train_lightgbm, train_catboost and best_rounds in models.py.",
+     "Run models.py and note how many trees each library keeps.",
+     "Write encoding.py and run the five branch_id variants.",
+     "Pick the encoding for the project and write one sentence on why."
+    ],
+    "starterCode": "Start models.py from this outline. encoding.py is given in full in the second lesson of the module.\n\n```python title=\"models.py\"\n\"\"\"XGBoost, LightGBM and CatBoost on the same split, each with early stopping on the validation set.\"\"\"\nimport lightgbm as lgb\nimport xgboost as xgb\nfrom catboost import CatBoostClassifier\n\nfrom data import CATEGORICAL, load, split_by_time, xy\nfrom metrics import report\n\n\ndef train_xgboost(X_train, y_train, X_valid, y_valid, **params):\n    # TODO: XGBClassifier with hist, enable_categorical, learning rate 0.05, depth 4, 0.8 sampling,\n    #       early_stopping_rounds=100 and eval_metric=\"logloss\" in the constructor\n    raise NotImplementedError\n\n\ndef train_lightgbm(X_train, y_train, X_valid=None, y_valid=None, **params):\n    # TODO: LGBMClassifier with 15 leaves, 50 rows per leaf, 0.8 sampling (subsample_freq=1)\n    # TODO: without a validation set, fit exactly n_estimators trees\n    # TODO: otherwise fit with eval_X, eval_y and the lgb.early_stopping(100) callback\n    raise NotImplementedError\n\n\ndef train_catboost(X_train, y_train, X_valid, y_valid, **params):\n    # TODO: CatBoostClassifier, depth 6, early_stopping_rounds=100, cat_features=CATEGORICAL at fit\n    raise NotImplementedError\n\n\ndef best_rounds(model):\n    # TODO: trees kept by early stopping for each library (mind which ones count from 0)\n    raise NotImplementedError\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    # TODO: train the three models and report each on the validation window\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python models.py` prints the following. CatBoost's tree count can differ slightly with the number of CPU threads.\n\n```text title=\"output\"\nXGBoost (61 trees)     AUC 0.7775  PR-AUC 0.2979  log loss 0.2157  Brier 0.0578\nLightGBM (121 trees)   AUC 0.8069  PR-AUC 0.3692  log loss 0.2049  Brier 0.0548\nCatBoost (397 trees)   AUC 0.8276  PR-AUC 0.3844  log loss 0.1990  Brier 0.0538\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"models.py\"\n\"\"\"XGBoost, LightGBM and CatBoost on the same split, each with early stopping on the validation set.\"\"\"\nimport lightgbm as lgb\nimport xgboost as xgb\nfrom catboost import CatBoostClassifier\n\nfrom data import CATEGORICAL, load, split_by_time, xy\nfrom metrics import report\n\n\ndef train_xgboost(X_train, y_train, X_valid, y_valid, **params):\n    model = xgb.XGBClassifier(\n        n_estimators=3000, learning_rate=0.05, max_depth=4, min_child_weight=5,\n        subsample=0.8, colsample_bytree=0.8, reg_lambda=1.0,\n        tree_method=\"hist\", enable_categorical=True, max_cat_to_onehot=8,\n        eval_metric=\"logloss\", early_stopping_rounds=100, random_state=0, **params)\n    model.fit(X_train, y_train, eval_set=[(X_valid, y_valid)], verbose=False)\n    return model\n\n\ndef train_lightgbm(X_train, y_train, X_valid=None, y_valid=None, **params):\n    \"\"\"Early stopping on (X_valid, y_valid) when given; otherwise exactly n_estimators trees.\"\"\"\n    settings = dict(n_estimators=3000, learning_rate=0.05, num_leaves=15, min_child_samples=50,\n                    subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0,\n                    random_state=0, verbose=-1)\n    model = lgb.LGBMClassifier(**(settings | params))\n    if X_valid is None:\n        return model.fit(X_train, y_train)\n    model.fit(X_train, y_train, eval_X=X_valid, eval_y=y_valid, eval_metric=\"binary_logloss\",\n              callbacks=[lgb.early_stopping(100, verbose=False)])\n    return model\n\n\ndef train_catboost(X_train, y_train, X_valid, y_valid, **params):\n    model = CatBoostClassifier(\n        iterations=3000, learning_rate=0.05, depth=6, l2_leaf_reg=3.0,\n        loss_function=\"Logloss\", early_stopping_rounds=100, random_seed=0, verbose=False,\n        allow_writing_files=False, **params)\n    model.fit(X_train, y_train, cat_features=CATEGORICAL, eval_set=(X_valid, y_valid))\n    return model\n\n\ndef best_rounds(model):\n    if isinstance(model, xgb.XGBClassifier):\n        return model.best_iteration + 1\n    if isinstance(model, lgb.LGBMClassifier):\n        return model.best_iteration_\n    return model.get_best_iteration() + 1\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    X_train, y_train = xy(train)\n    X_valid, y_valid = xy(valid)\n    for name, fit in [(\"XGBoost\", train_xgboost), (\"LightGBM\", train_lightgbm), (\"CatBoost\", train_catboost)]:\n        model = fit(X_train, y_train, X_valid, y_valid)\n        report(f\"{name} ({best_rounds(model)} trees)\", y_valid, model.predict_proba(X_valid)[:, 1])\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"encoding.py\"\n\"\"\"Four ways to feed 400 branches to LightGBM, and the one that leaks.\"\"\"\nfrom sklearn.metrics import roc_auc_score\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.preprocessing import TargetEncoder\n\nfrom data import load, split_by_time, xy\nfrom metrics import evaluate\nfrom models import train_lightgbm\n\n\ndef naive_target_encode(X_train, y_train, X_valid, col=\"branch_id\"):\n    \"\"\"Default rate per branch, computed on the same rows the model then trains on. Leaks.\"\"\"\n    rates = y_train.groupby(X_train[col], observed=False).mean()\n    X_train, X_valid = X_train.copy(), X_valid.copy()\n    X_train[col] = X_train[col].map(rates).astype(float)\n    X_valid[col] = X_valid[col].map(rates).astype(float).fillna(y_train.mean())\n    return X_train, X_valid\n\n\ndef oof_target_encode(X_train, y_train, X_valid, col=\"branch_id\"):\n    \"\"\"Cross-fitted encoding: each training row gets a rate computed without its own fold.\"\"\"\n    folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\n    enc = TargetEncoder(target_type=\"binary\", smooth=\"auto\", cv=folds)\n    X_train, X_valid = X_train.copy(), X_valid.copy()\n    X_train[col] = enc.fit_transform(X_train[[col]], y_train).ravel()\n    X_valid[col] = enc.transform(X_valid[[col]]).ravel()\n    return X_train, X_valid, enc\n\n\ndef fit_and_report(name, X_train, y_train, X_valid, y_valid, **params):\n    model = train_lightgbm(X_train, y_train, X_valid, y_valid, **params)\n    p_valid = model.predict_proba(X_valid)[:, 1]\n    m = evaluate(y_valid, p_valid)\n    print(f\"{name:<28} trees {model.best_iteration_:>4}  \"\n          f\"train AUC {roc_auc_score(y_train, model.predict_proba(X_train)[:, 1]):.4f}  \"\n          f\"valid AUC {m['auc']:.4f}  valid log loss {m['log_loss']:.4f}\")\n    return model\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    X_train, y_train = xy(train)\n    X_valid, y_valid = xy(valid)\n    y_train_s = train[\"default\"]\n\n    fit_and_report(\"native categorical\", X_train, y_train, X_valid, y_valid)\n    fit_and_report(\"native, regularised\", X_train, y_train, X_valid, y_valid,\n                   cat_smooth=50, min_data_per_group=200, cat_l2=10, max_cat_threshold=16)\n    fit_and_report(\"branch dropped\", X_train.drop(columns=\"branch_id\"), y_train,\n                   X_valid.drop(columns=\"branch_id\"), y_valid)\n    a, b = naive_target_encode(X_train, y_train_s, X_valid)\n    fit_and_report(\"naive target encoding\", a, y_train, b, y_valid)\n    a, b, _ = oof_target_encode(X_train, y_train, X_valid)\n    fit_and_report(\"out-of-fold target encoding\", a, y_train, b, y_valid)\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  },
+  {
+   "slug": "validation-and-tuning",
+   "title": "Validation and tuning",
+   "summary": "Build time-ordered cross-validation that early-stops away from the scored fold, then tune LightGBM with Optuna and confirm the gain on untouched data.",
+   "objectives": [
+    "Cross-validate dated rows with expanding-window folds and inner early stopping",
+    "Tune with Optuna, prune weak trials and save the best parameters"
+   ],
+   "estimatedMinutes": 115,
+   "lessons": [
+    "cross-validation-without-leaks",
+    "tuning-with-optuna"
+   ],
+   "milestone": {
+    "title": "M4 · Honest CV and a tuned model",
+    "goal": "A cross-validation function that cannot flatter a model, an Optuna study on it, and best_params.json that every later script loads.",
+    "deliverable": "cv.py, tune.py and best_params.json.",
+    "acceptanceCriteria": [
+     "time_folds only ever scores loans made after the last loan each fold was fitted on",
+     "With stop_on=\"inner\", early stopping uses the latest 15% of the fold's training rows and never the scored fold",
+     "The study's trial 0 is the module 3 settings, so the gain from tuning is visible",
+     "The tuned model is checked once on the validation window, which the search never used"
+    ],
+    "estimatedMinutes": 60,
+    "tasks": [
+     "Write time_folds, random_folds and cv_lightgbm in cv.py and run the four comparisons.",
+     "Write train_tuned and objective in tune.py, with per-fold pruning.",
+     "Run tune.py and read the best parameters.",
+     "Check that best_params.json exists and that train_tuned reproduces the validation score."
+    ],
+    "starterCode": "cv.py is given in full in the first lesson of the module. Start tune.py from this outline.\n\n```python title=\"tune.py\"\n\"\"\"Tune LightGBM with Optuna on time-ordered folds, pruning trials that start badly.\"\"\"\nimport json\n\nimport optuna\n\nfrom cv import BASE_PARAMS, cv_lightgbm, time_folds\nfrom data import FEATURES, load, split_by_time, xy\nfrom metrics import report\nfrom models import train_lightgbm\n\nN_TRIALS = 40\nPARAMS_FILE = \"best_params.json\"\n\n\ndef train_tuned(train, valid=None, features=FEATURES, **overrides):\n    # TODO: read PARAMS_FILE and train LightGBM, early-stopped on valid when it is given\n    raise NotImplementedError\n\n\ndef objective(trial, train):\n    # TODO: sample learning_rate, num_leaves, min_child_samples, subsample, colsample_bytree,\n    #       reg_lambda, cat_smooth and min_data_per_group (log scale where it fits)\n    # TODO: a report_fold(k, mean_loss) hook that calls trial.report and raises TrialPruned\n    # TODO: run cv_lightgbm on time_folds(train); store AUC and trees as user attributes\n    raise NotImplementedError\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    # TODO: a TPE study (seed 0) with a MedianPruner(n_startup_trials=8, n_warmup_steps=1)\n    # TODO: enqueue the module 3 settings as trial 0, optimise N_TRIALS\n    # TODO: print the best trial, save BASE_PARAMS | best.params to PARAMS_FILE, report train_tuned on valid\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python tune.py` prints the following. With more CPU threads the best trial can differ a little; the validation log loss should land near 0.199.\n\n```text title=\"output\"\n40 trials, 6 pruned\ntrial 0 (current settings): cv log loss 0.2049\nbest trial 32: cv log loss 0.2019  AUC 0.8237\n  learning_rate        0.03534\n  num_leaves           4\n  min_child_samples    116\n  subsample            0.6679\n  colsample_bytree     0.5248\n  reg_lambda           0.0307\n  cat_smooth           106\n  min_data_per_group   34\ntuned LightGBM, valid  AUC 0.8256  PR-AUC 0.3973  log loss 0.1988  Brier 0.0535\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"cv.py\"\n\"\"\"Cross-validation for the loan model: time-ordered folds, and early stopping that never sees the scored fold.\"\"\"\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import StratifiedKFold\n\nfrom data import load, split_by_time, xy\nfrom metrics import evaluate\nfrom models import train_lightgbm\n\nBASE_PARAMS = dict(cat_smooth=50, min_data_per_group=200, cat_l2=10, max_cat_threshold=16)\n\n\ndef time_folds(df, first=\"2023-01-01\", months=3, n_folds=4):\n    \"\"\"Expanding window: train on every loan before a cut-off, score the next `months` months.\"\"\"\n    date = df[\"application_date\"]\n    for k in range(n_folds):\n        start = pd.Timestamp(first) + pd.DateOffset(months=k * months)\n        end = start + pd.DateOffset(months=months)\n        yield np.flatnonzero(date < start), np.flatnonzero((date >= start) & (date < end))\n\n\ndef random_folds(df, n_folds=4):\n    folds = StratifiedKFold(n_splits=n_folds, shuffle=True, random_state=0)\n    yield from folds.split(df, df[\"default\"])\n\n\ndef cv_lightgbm(df, folds, params=None, stop_on=\"inner\", report=None):\n    \"\"\"Mean valid log loss and AUC over the folds, and the number of trees each fold chose.\n\n    stop_on=\"inner\": early stopping uses the latest 15% of the fold's training rows.\n    stop_on=\"scored\": early stopping uses the scored fold itself (optimistic, for comparison).\n    report: optional callback(fold_index, mean_log_loss_so_far) used by Optuna pruning.\n    \"\"\"\n    params = BASE_PARAMS | (params or {})\n    losses, aucs, rounds = [], [], []\n    for k, (fit_idx, score_idx) in enumerate(folds):\n        fit_part, score_part = df.iloc[fit_idx], df.iloc[score_idx]\n        if stop_on == \"inner\":\n            cut = fit_part[\"application_date\"].quantile(0.85)\n            stop_part, fit_part = fit_part[fit_part[\"application_date\"] >= cut], fit_part[fit_part[\"application_date\"] < cut]\n        else:\n            stop_part = score_part\n        model = train_lightgbm(*xy(fit_part), *xy(stop_part), **params)\n        X_score, y_score = xy(score_part)\n        m = evaluate(y_score, model.predict_proba(X_score)[:, 1])\n        losses.append(m[\"log_loss\"]); aucs.append(m[\"auc\"]); rounds.append(model.best_iteration_)\n        if report:\n            report(k, float(np.mean(losses)))\n    return float(np.mean(losses)), float(np.mean(aucs)), rounds\n\n\ndef main():\n    df = load()\n    train, valid, _ = split_by_time(df)\n    for name, folds, stop_on in [(\"random folds, stop on scored fold\", random_folds(train), \"scored\"),\n                                 (\"random folds, inner stop\", random_folds(train), \"inner\"),\n                                 (\"time folds, stop on scored fold\", time_folds(train), \"scored\"),\n                                 (\"time folds, inner stop\", time_folds(train), \"inner\")]:\n        loss, auc, rounds = cv_lightgbm(train, folds, stop_on=stop_on)\n        print(f\"{name:<34} log loss {loss:.4f}  AUC {auc:.4f}  trees per fold {rounds}\")\n\n    model = train_lightgbm(*xy(train), *xy(valid), **BASE_PARAMS)\n    m = evaluate(valid[\"default\"], model.predict_proba(xy(valid)[0])[:, 1])\n    print(f\"{'hold-out: Jan-Jun 2024':<34} log loss {m['log_loss']:.4f}  AUC {m['auc']:.4f}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"tune.py\"\n\"\"\"Tune LightGBM with Optuna on time-ordered folds, pruning trials that start badly.\"\"\"\nimport json\n\nimport optuna\n\nfrom cv import BASE_PARAMS, cv_lightgbm, time_folds\nfrom data import FEATURES, load, split_by_time, xy\nfrom metrics import report\nfrom models import train_lightgbm\n\nN_TRIALS = 40\nPARAMS_FILE = \"best_params.json\"\n\n\ndef train_tuned(train, valid=None, features=FEATURES, **overrides):\n    \"\"\"The tuned LightGBM, early-stopped on `valid` (or a fixed n_estimators when valid is None).\"\"\"\n    with open(PARAMS_FILE) as f:\n        params = json.load(f)\n    stop = xy(valid, features) if valid is not None else (None, None)\n    return train_lightgbm(*xy(train, features), *stop, **(params | overrides))\n\n\ndef objective(trial, train):\n    params = {\n        \"learning_rate\": trial.suggest_float(\"learning_rate\", 0.01, 0.2, log=True),\n        \"num_leaves\": trial.suggest_int(\"num_leaves\", 4, 64, log=True),\n        \"min_child_samples\": trial.suggest_int(\"min_child_samples\", 20, 400, log=True),\n        \"subsample\": trial.suggest_float(\"subsample\", 0.5, 1.0),\n        \"colsample_bytree\": trial.suggest_float(\"colsample_bytree\", 0.4, 1.0),\n        \"reg_lambda\": trial.suggest_float(\"reg_lambda\", 1e-3, 30.0, log=True),\n        \"cat_smooth\": trial.suggest_float(\"cat_smooth\", 1.0, 200.0, log=True),\n        \"min_data_per_group\": trial.suggest_int(\"min_data_per_group\", 20, 500, log=True),\n    }\n\n    def report_fold(k, mean_loss):\n        trial.report(mean_loss, k)\n        if trial.should_prune():\n            raise optuna.TrialPruned()\n\n    loss, auc, rounds = cv_lightgbm(train, time_folds(train), params, report=report_fold)\n    trial.set_user_attr(\"auc\", auc)\n    trial.set_user_attr(\"trees\", rounds)\n    return loss\n\n\ndef main():\n    df = load()\n    train, valid, _ = split_by_time(df)\n    optuna.logging.set_verbosity(optuna.logging.WARNING)\n    study = optuna.create_study(direction=\"minimize\",\n                                sampler=optuna.samplers.TPESampler(seed=0),\n                                pruner=optuna.pruners.MedianPruner(n_startup_trials=8, n_warmup_steps=1))\n    study.enqueue_trial({\"learning_rate\": 0.05, \"num_leaves\": 15, \"min_child_samples\": 50,\n                         \"subsample\": 0.8, \"colsample_bytree\": 0.8, \"reg_lambda\": 1.0,\n                         \"cat_smooth\": 50.0, \"min_data_per_group\": 200})   # today's settings as trial 0\n    study.optimize(lambda t: objective(t, train), n_trials=N_TRIALS)\n\n    pruned = sum(t.state == optuna.trial.TrialState.PRUNED for t in study.trials)\n    print(f\"{len(study.trials)} trials, {pruned} pruned\")\n    print(f\"trial 0 (current settings): cv log loss {study.trials[0].value:.4f}\")\n    best = study.best_trial\n    print(f\"best trial {best.number}: cv log loss {best.value:.4f}  AUC {best.user_attrs['auc']:.4f}\")\n    for key, value in best.params.items():\n        print(f\"  {key:<20} {value:.4g}\" if isinstance(value, float) else f\"  {key:<20} {value}\")\n\n    with open(PARAMS_FILE, \"w\") as f:\n        json.dump(BASE_PARAMS | best.params, f, indent=2)\n    model = train_tuned(train, valid)\n    report(\"tuned LightGBM, valid\", valid[\"default\"], model.predict_proba(xy(valid)[0])[:, 1])\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  },
+  {
+   "slug": "probabilities-and-explanations",
+   "title": "Calibration and explanations",
+   "summary": "See what class weights do to probabilities, calibrate, set a cost-based threshold, and explain the model globally and per applicant with SHAP.",
+   "objectives": [
+    "Check and repair calibration and turn costs into an approve-or-refer threshold",
+    "Explain the model with SHAP and produce reason codes"
+   ],
+   "estimatedMinutes": 115,
+   "lessons": [
+    "imbalanced-classes-and-calibration",
+    "explaining-models-with-shap"
+   ],
+   "milestone": {
+    "title": "M5 · Trustworthy probabilities and reasons",
+    "goal": "Evidence that the model's probabilities are calibrated, a threshold derived from costs, and SHAP explanations that recover the known effects.",
+    "deliverable": "calibrate.py and explain.py.",
+    "acceptanceCriteria": [
+     "The weighted model is trained with a fixed tree count, and the script shows its inflated reliability table",
+     "The calibrator is fitted on January to March 2024 and judged on April to June 2024",
+     "decision_threshold returns margin / (margin + loss given default), 0.167 with the defaults",
+     "explain.py checks that base value plus SHAP values equals the raw log-odds",
+     "The SHAP dependence summary shows the jump in risk above 0.8 utilisation"
+    ],
+    "estimatedMinutes": 60,
+    "tasks": [
+     "Write decision_threshold, reliability_table and decisions in calibrate.py.",
+     "Train the unweighted, weighted and Platt-scaled models and compare them on April to June.",
+     "Write explain.py: additivity check, global importance, utilisation dependence and reason codes.",
+     "Compare SHAP importance with split gain and explain any difference."
+    ],
+    "starterCode": "Start calibrate.py from this outline. explain.py is given in full in the second lesson of the module.\n\n```python title=\"calibrate.py\"\n\"\"\"Class weights, calibration and the approve/decline threshold for the tuned loan model.\"\"\"\nimport numpy as np\nimport pandas as pd\nfrom sklearn.calibration import CalibratedClassifierCV\nfrom sklearn.frozen import FrozenEstimator\n\nfrom data import load, split_by_time, xy\nfrom metrics import report\nfrom tune import train_tuned\n\nLOSS_GIVEN_DEFAULT = 0.60\nMARGIN_IF_REPAID = 0.12\nCAL_END = \"2024-04-01\"      # calibrate on Jan-Mar 2024, check on Apr-Jun 2024\n\n\ndef decision_threshold(lgd=LOSS_GIVEN_DEFAULT, margin=MARGIN_IF_REPAID):\n    # TODO: the probability at which expected profit is zero\n    raise NotImplementedError\n\n\ndef reliability_table(y, p, bins=5):\n    # TODO: equal-size groups by p (pd.qcut); loans, mean predicted and observed rate per group\n    raise NotImplementedError\n\n\ndef decisions(name, y, p, threshold):\n    # TODO: print the approval rate and the default rate among approved loans\n    raise NotImplementedError\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    # TODO: split valid at CAL_END into a calibration and a check slice\n    # TODO: an unweighted model (train_tuned) and a weighted one with scale_pos_weight = negatives / positives,\n    #       trained with the unweighted model's number of trees and no early stopping\n    # TODO: Platt-scale the weighted model with CalibratedClassifierCV(FrozenEstimator(...), method=\"sigmoid\")\n    # TODO: report all three on the check slice, print both reliability tables and the decisions\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python calibrate.py` prints the metrics, two reliability tables (shown in full in the lesson) and the decisions:\n\n```text title=\"output\"\ndefaults in train: 7.3%, so a balancing weight is 12.6\nApr-Jun 2024:\nunweighted             AUC 0.8362  PR-AUC 0.4053  log loss 0.2028  Brier 0.0555\nweighted               AUC 0.8354  PR-AUC 0.3951  log loss 0.4648  Brier 0.1489\nweighted + Platt       AUC 0.8354  PR-AUC 0.3951  log loss 0.2041  Brier 0.0560\n...\napprove when predicted default < 0.167:\n  unweighted           approves 89.9%  default rate among approved 4.32%\n  weighted             approves 27.9%  default rate among approved 0.98%\n  weighted + Platt     approves 89.1%  default rate among approved 4.15%\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"calibrate.py\"\n\"\"\"Class weights, calibration and the approve/decline threshold for the tuned loan model.\"\"\"\nimport numpy as np\nimport pandas as pd\nfrom sklearn.calibration import CalibratedClassifierCV\nfrom sklearn.frozen import FrozenEstimator\n\nfrom data import load, split_by_time, xy\nfrom metrics import report\nfrom tune import train_tuned\n\nLOSS_GIVEN_DEFAULT = 0.60   # share of the loan lost when a borrower defaults\nMARGIN_IF_REPAID = 0.12     # share of the loan earned when it is repaid\nCAL_END = \"2024-04-01\"      # calibrate on Jan-Mar 2024, check on Apr-Jun 2024\n\n\ndef decision_threshold(lgd=LOSS_GIVEN_DEFAULT, margin=MARGIN_IF_REPAID):\n    \"\"\"Approve when expected profit is positive: (1 - p) * margin > p * lgd.\"\"\"\n    return margin / (margin + lgd)\n\n\ndef reliability_table(y, p, bins=5):\n    \"\"\"Mean predicted and observed default rate in equal-size groups of predicted risk.\"\"\"\n    groups = pd.qcut(p, bins, labels=False, duplicates=\"drop\")\n    t = pd.DataFrame({\"group\": groups, \"predicted\": p, \"observed\": y}).groupby(\"group\")\n    return t.agg(loans=(\"observed\", \"size\"), predicted=(\"predicted\", \"mean\"), observed=(\"observed\", \"mean\"))\n\n\ndef decisions(name, y, p, threshold):\n    approve = p < threshold\n    print(f\"  {name:<20} approves {approve.mean():.1%}  default rate among approved {y[approve].mean():.2%}\")\n\n\ndef main():\n    df = load()\n    train, valid, _ = split_by_time(df)\n    cal, check = valid[valid[\"application_date\"] < CAL_END], valid[valid[\"application_date\"] >= CAL_END]\n    X_cal, y_cal = xy(cal)\n    X_check, y_check = xy(check)\n    pos_weight = (train[\"default\"] == 0).sum() / (train[\"default\"] == 1).sum()\n    print(f\"defaults in train: {train['default'].mean():.1%}, so a balancing weight is {pos_weight:.1f}\")\n\n    plain = train_tuned(train, valid)\n    # Same trees, same count: early stopping on log loss would halt a weighted model almost at once\n    weighted = train_tuned(train, n_estimators=plain.best_iteration_, scale_pos_weight=pos_weight)\n    # Platt scaling (a logistic fit on the scores) maps them back to probabilities, using Jan-Mar only\n    fixed = CalibratedClassifierCV(FrozenEstimator(weighted), method=\"sigmoid\").fit(X_cal, y_cal)\n\n    scores = {\"unweighted\": plain.predict_proba(X_check)[:, 1],\n              \"weighted\": weighted.predict_proba(X_check)[:, 1],\n              \"weighted + Platt\": fixed.predict_proba(X_check)[:, 1]}\n    print(\"Apr-Jun 2024:\")\n    for name, p in scores.items():\n        report(name, y_check, p)\n\n    for name in (\"unweighted\", \"weighted\"):\n        print(f\"reliability, {name}:\")\n        print(reliability_table(y_check, scores[name]).round(3).to_string())\n\n    t = decision_threshold()\n    print(f\"approve when predicted default < {t:.3f}:\")\n    for name, p in scores.items():\n        decisions(name, y_check, p, t)\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"explain.py\"\n\"\"\"Explain the tuned loan model with SHAP: what drives risk overall, and why one applicant was declined.\"\"\"\nimport numpy as np\nimport pandas as pd\nimport shap\n\nfrom calibrate import decision_threshold\nfrom data import FEATURES, load, split_by_time, xy\nfrom tune import train_tuned\n\n\ndef shap_values(model, X):\n    \"\"\"Exact TreeSHAP values in log-odds, one column per feature, plus the model's base value.\"\"\"\n    explainer = shap.TreeExplainer(model)\n    explanation = explainer(X)\n    return explanation\n\n\ndef global_importance(explanation):\n    return (pd.DataFrame(np.abs(explanation.values), columns=explanation.feature_names)\n            .mean().sort_values(ascending=False))\n\n\ndef reason_codes(explanation, row, top=4):\n    \"\"\"The features that pushed one applicant's risk up the most, with their values.\"\"\"\n    contrib = pd.Series(explanation.values[row], index=explanation.feature_names)\n    data = pd.Series(explanation.data[row], index=explanation.feature_names)\n    up = contrib.sort_values(ascending=False).head(top)\n    return [(name, data[name], value) for name, value in up.items() if value > 0]\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    model = train_tuned(train, valid)\n    X_valid, y_valid = xy(valid)\n    ex = shap_values(model, X_valid)\n\n    # Additivity: base value + sum of SHAP values = the model's raw log-odds output\n    raw = model.predict_proba(X_valid, raw_score=True)\n    gap = np.abs(ex.base_values + ex.values.sum(axis=1) - raw).max()\n    print(f\"base value {ex.base_values[0]:.3f} log-odds  (= {1 / (1 + np.exp(-ex.base_values[0])):.1%})\"\n          f\"  max additivity gap {gap:.1e}\")\n\n    print(\"mean |SHAP| (log-odds), top 8:\")\n    print(global_importance(ex).head(8).round(3).to_string())\n\n    gain = pd.Series(model.booster_.feature_importance(\"gain\"), index=FEATURES)\n    print(\"rank by split gain, top 8:\", \", \".join(gain.sort_values(ascending=False).index[:8]))\n\n    util = pd.cut(X_valid[\"credit_utilisation\"], [0, 0.5, 0.7, 0.8, 0.9, 1.0], include_lowest=True)\n    col = FEATURES.index(\"credit_utilisation\")\n    print(\"mean SHAP of credit_utilisation by its value:\")\n    print(pd.Series(ex.values[:, col]).groupby(util.to_numpy(), observed=True).mean().round(3).to_string())\n\n    p = model.predict_proba(X_valid)[:, 1]\n    row = int(np.flatnonzero(p >= decision_threshold())[0])\n    print(f\"applicant {valid['application_id'].iloc[row]}: predicted default {p[row]:.1%}, referred. Main reasons:\")\n    for name, value, contribution in reason_codes(ex, row):\n        print(f\"  {name:<20} {value!s:<12} +{contribution:.2f} log-odds\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  },
+  {
+   "slug": "fairness-and-shipping",
+   "title": "Fairness and shipping",
+   "summary": "Check the model segment by segment, then score the test window once, package the model, score new applications in batch and write the model card.",
+   "objectives": [
+    "Report calibration, ranking and decision rates by segment and judge the gaps",
+    "Ship a validated batch scorer with reason codes and a generated model card"
+   ],
+   "estimatedMinutes": 115,
+   "lessons": [
+    "fairness-checks-by-segment",
+    "batch-scoring-and-the-model-card"
+   ],
+   "milestone": {
+    "title": "M6 · A model others can use",
+    "goal": "A segment report, a versioned model bundle, a batch scorer for new applications and a model card generated from the bundle.",
+    "deliverable": "fairness.py, score.py, model/creditlens.joblib, scores.csv and MODEL_CARD.md.",
+    "acceptanceCriteria": [
+     "segment_report prints counts, default rate, mean prediction, AUC, approval rate, good_declined, bad_approved and the approval ratio",
+     "The test window is scored exactly once, inside build_bundle",
+     "score.py refuses input with missing columns and warns about unseen categories",
+     "Every scored row has a probability, a decision, three reason codes and the model version",
+     "MODEL_CARD.md is generated from the bundle and includes the segment table and the drift"
+    ],
+    "estimatedMinutes": 60,
+    "tasks": [
+     "Write add_segments, segment_report and show in fairness.py and run it.",
+     "Write build_bundle, prepare and score_frame in score.py.",
+     "Run python score.py, then score data/new_applications.csv into scores.csv.",
+     "Write write_model_card and read the card as if you had never seen the project."
+    ],
+    "starterCode": "fairness.py is given in full in the first lesson of the module. Start score.py from this outline.\n\n```python title=\"score.py\"\n\"\"\"Train the final CreditLens model, test it once, save one bundle, score new applications in batch.\"\"\"\nimport sys\nfrom datetime import date\nfrom pathlib import Path\n\nimport joblib\nimport numpy as np\nimport pandas as pd\n\nfrom calibrate import decision_threshold\nfrom data import CATEGORICAL, FEATURES, NUMERIC, load, split_by_time, xy\nfrom fairness import add_segments, segment_report\nfrom metrics import evaluate\nfrom tune import train_tuned\n\nMODEL_PATH = Path(\"model\") / \"creditlens.joblib\"\nVERSION = \"1.0.0\"\n\n\ndef build_bundle():\n    # TODO: train_tuned on train with valid; score the test window once\n    # TODO: a dict with the model, version, features, numeric columns, training categories,\n    #       threshold, trees, periods, test metrics, test rates and the age-band segment table\n    # TODO: joblib.dump it to MODEL_PATH\n    raise NotImplementedError\n\n\ndef prepare(df, bundle):\n    # TODO: refuse missing columns; convert numerics strictly\n    # TODO: rebuild each categorical column with the training categories; warn about unseen values\n    raise NotImplementedError\n\n\ndef score_frame(df, bundle, reasons=3):\n    # TODO: probability, approve/refer decision, top positive pred_contrib features as reasons, version\n    raise NotImplementedError\n\n\ndef write_model_card(bundle, path=\"MODEL_CARD.md\"):\n    # TODO: model details, intended use, data, test performance, segment table, limitations\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: with two arguments, score a CSV into another CSV; otherwise build the bundle and the card\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python score.py` and then `python score.py data/new_applications.csv scores.csv` print:\n\n```text title=\"output\"\nsaved model/creditlens.joblib (636 trees)\ntest: AUC 0.8017  log loss 0.2426  observed 8.9%  predicted 7.3%\nwrote MODEL_CARD.md\nscored 2,000 applications: 89.6% approve\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"fairness.py\"\n\"\"\"Check the loan model segment by segment: is it as accurate, as calibrated and as fair for each group?\"\"\"\nimport pandas as pd\nfrom sklearn.metrics import roc_auc_score\n\nfrom calibrate import decision_threshold\nfrom data import FEATURES, load, split_by_time, xy\nfrom tune import train_tuned\n\nAGE_BANDS = [20, 29, 44, 59, 120]\nAGE_LABELS = [\"21-29\", \"30-44\", \"45-59\", \"60+\"]\n\n\ndef add_segments(df):\n    df = df.copy()\n    df[\"age_band\"] = pd.cut(df[\"age\"], AGE_BANDS, labels=AGE_LABELS)\n    return df\n\n\ndef segment_report(df, p, by, threshold):\n    \"\"\"One row per segment: size, real and predicted default rate, AUC and what the decision does.\"\"\"\n    d = pd.DataFrame({\"segment\": df[by].to_numpy(), \"y\": df[\"default\"].to_numpy(), \"p\": p})\n    d[\"approved\"] = d[\"p\"] < threshold\n    rows = {}\n    for seg, g in d.groupby(\"segment\", observed=True):\n        good, bad = g[g[\"y\"] == 0], g[g[\"y\"] == 1]\n        rows[seg] = {\n            \"loans\": len(g),\n            \"default_rate\": g[\"y\"].mean(),\n            \"predicted\": g[\"p\"].mean(),\n            \"auc\": roc_auc_score(g[\"y\"], g[\"p\"]) if g[\"y\"].nunique() == 2 else float(\"nan\"),\n            \"approval_rate\": g[\"approved\"].mean(),\n            \"good_declined\": 1 - good[\"approved\"].mean(),     # repaid loans we would have refused\n            \"bad_approved\": bad[\"approved\"].mean(),           # defaults we would have let through\n        }\n    out = pd.DataFrame(rows).T\n    out[\"approval_ratio\"] = out[\"approval_rate\"] / out[\"approval_rate\"].max()   # the four-fifths check\n    return out\n\n\ndef show(title, table):\n    print(title)\n    fmt = {\"loans\": \"{:,.0f}\", \"auc\": \"{:.3f}\", \"approval_ratio\": \"{:.2f}\"}\n    print(table.apply(lambda col: col.map((fmt.get(col.name) or \"{:.1%}\").format)).to_string())\n\n\ndef main():\n    train, valid, _ = split_by_time(load())\n    valid = add_segments(valid)\n    t = decision_threshold()\n\n    model = train_tuned(train, valid)\n    p = model.predict_proba(xy(valid)[0])[:, 1]\n    show(\"by age band:\", segment_report(valid, p, \"age_band\", t))\n    show(\"by region:\", segment_report(valid, p, \"region\", t))\n\n    without_age = [f for f in FEATURES if f != \"age\"]\n    no_age = train_tuned(train, valid, features=without_age)\n    p2 = no_age.predict_proba(valid[without_age])[:, 1]\n    print(f\"without age: AUC {roc_auc_score(valid['default'], p2):.4f} \"\n          f\"(with age {roc_auc_score(valid['default'], p):.4f})\")\n    show(\"by age band, model without age:\", segment_report(valid, p2, \"age_band\", t))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"score.py\"\n\"\"\"Train the final CreditLens model, test it once, save one bundle, score new applications in batch.\"\"\"\nimport sys\nfrom datetime import date\nfrom pathlib import Path\n\nimport joblib\nimport numpy as np\nimport pandas as pd\n\nfrom calibrate import decision_threshold\nfrom data import CATEGORICAL, FEATURES, NUMERIC, load, split_by_time, xy\nfrom fairness import add_segments, segment_report\nfrom metrics import evaluate\nfrom tune import train_tuned\n\nMODEL_PATH = Path(\"model\") / \"creditlens.joblib\"\nVERSION = \"1.0.0\"\n\n\ndef build_bundle():\n    train, valid, test = split_by_time(load())\n    model = train_tuned(train, valid)\n    p_test = model.predict_proba(xy(test)[0])[:, 1]       # the one and only look at the test window\n    threshold = decision_threshold()\n    bundle = {\n        \"model\": model, \"version\": VERSION, \"built_on\": date.today().isoformat(),\n        \"features\": FEATURES, \"numeric\": NUMERIC,\n        \"categories\": {c: list(train[c].cat.categories) for c in CATEGORICAL},\n        \"threshold\": threshold, \"trees\": model.best_iteration_,\n        \"periods\": {\"train\": \"2022-01 to 2023-12\", \"valid\": \"2024-01 to 2024-06\", \"test\": \"2024-07 to 2024-12\"},\n        \"test_metrics\": evaluate(test[\"default\"], p_test),\n        \"test_rates\": {\"observed\": float(test[\"default\"].mean()), \"predicted\": float(p_test.mean()),\n                       \"approval\": float((p_test < threshold).mean())},\n        \"segments\": segment_report(add_segments(test), p_test, \"age_band\", threshold),\n    }\n    MODEL_PATH.parent.mkdir(exist_ok=True)\n    joblib.dump(bundle, MODEL_PATH)\n    return bundle\n\n\ndef prepare(df, bundle):\n    \"\"\"Check the columns and rebuild the exact dtypes the model was trained with.\"\"\"\n    missing = [c for c in bundle[\"features\"] if c not in df.columns]\n    if missing:\n        raise ValueError(f\"input is missing columns: {missing}\")\n    X = df[bundle[\"features\"]].copy()\n    for c in bundle[\"numeric\"]:\n        X[c] = pd.to_numeric(X[c], errors=\"raise\")\n    for c, cats in bundle[\"categories\"].items():\n        unseen = ~X[c].isin(cats) & X[c].notna()\n        if unseen.any():\n            print(f\"warning: {unseen.sum()} rows have a {c} the model never saw; treated as missing\")\n        X[c] = pd.Categorical(X[c], categories=cats)\n    return X\n\n\ndef score_frame(df, bundle, reasons=3):\n    model = bundle[\"model\"]\n    X = prepare(df, bundle)\n    p = model.predict_proba(X)[:, 1]\n    contrib = model.predict(X, pred_contrib=True)[:, :-1]  # LightGBM's own TreeSHAP; last column is the base\n    top = np.argsort(-contrib, axis=1)[:, :reasons]\n    out = pd.DataFrame({\"application_id\": df[\"application_id\"], \"default_probability\": p.round(4),\n                        \"decision\": np.where(p < bundle[\"threshold\"], \"approve\", \"refer\")})\n    for k in range(reasons):\n        out[f\"reason_{k + 1}\"] = [bundle[\"features\"][j] if contrib[i, j] > 0 else \"\"\n                                  for i, j in enumerate(top[:, k])]\n    out[\"model_version\"] = bundle[\"version\"]\n    return out\n\n\ndef write_model_card(bundle, path=\"MODEL_CARD.md\"):\n    m, r = bundle[\"test_metrics\"], bundle[\"test_rates\"]\n    seg = bundle[\"segments\"]\n    seg_lines = \"\\n\".join(\n        f\"| {s} | {row.loans:,.0f} | {row.default_rate:.1%} | {row.predicted:.1%} | {row.auc:.3f} | \"\n        f\"{row.approval_rate:.1%} | {row.approval_ratio:.2f} |\" for s, row in seg.iterrows())\n    text = f\"\"\"# Model card: CreditLens default-risk model v{bundle['version']}\n\n## Model details\n- LightGBM gradient-boosted trees, {bundle['trees']} trees, tuned with Optuna on time-ordered folds.\n- Output: probability that a funded personal loan defaults. Built {bundle['built_on']}.\n\n## Intended use\n- Ranks and prices applications for personal loans of 1,000 to 40,000; loans scoring at or above\n  {bundle['threshold']:.3f} are referred to an underwriter, never declined automatically.\n- Not for other products, business lending or applicants outside the regions in the training data.\n\n## Data\n- Synthetic loans generated by make_data.py. Train {bundle['periods']['train']},\n  validation {bundle['periods']['valid']}, test {bundle['periods']['test']} (scored once).\n- {len(bundle['features'])} features; recovery_amount is excluded because it is known only after default.\n\n## Performance on the test window\n| AUC | PR-AUC | log loss | Brier | observed default rate | mean predicted | approval rate |\n|---|---|---|---|---|---|---|\n| {m['auc']:.3f} | {m['pr_auc']:.3f} | {m['log_loss']:.4f} | {m['brier']:.4f} | {r['observed']:.1%} | {r['predicted']:.1%} | {r['approval']:.1%} |\n\n## Segments (test window, by age band)\n| age band | loans | default rate | mean predicted | AUC | approval rate | approval ratio |\n|---|---|---|---|---|---|---|\n{seg_lines}\n\n## Limitations and risks\n- In the test window {r['observed']:.1%} of loans defaulted against {r['predicted']:.1%} predicted: credit\n  conditions worsened after training. Track this gap monthly and retrain or recalibrate when it grows.\n- Age is a feature. Check with your legal team whether that is allowed for your product and market.\n- branch_id carries location; review it for proxy discrimination before use.\n\"\"\"\n    Path(path).write_text(text)\n\n\ndef main():\n    if len(sys.argv) == 3:                                 # python score.py input.csv output.csv\n        bundle = joblib.load(MODEL_PATH)\n        scores = score_frame(pd.read_csv(sys.argv[1]), bundle)\n        scores.to_csv(sys.argv[2], index=False)\n        print(f\"scored {len(scores):,} applications: {(scores.decision == 'approve').mean():.1%} approve\")\n        return\n    bundle = build_bundle()\n    m = bundle[\"test_metrics\"]\n    print(f\"saved {MODEL_PATH} ({bundle['trees']} trees)\")\n    print(f\"test: AUC {m['auc']:.4f}  log loss {m['log_loss']:.4f}  observed {bundle['test_rates']['observed']:.1%}\"\n          f\"  predicted {bundle['test_rates']['predicted']:.1%}\")\n    write_model_card(bundle)\n    print(\"wrote MODEL_CARD.md\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   }
+  }
+ ]
+}
