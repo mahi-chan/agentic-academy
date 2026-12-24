@@ -1,0 +1,384 @@
+{
+  "slug": "vision-language-models-in-practice",
+  "title": "Vision-Language Models in Practice: CLIP, VLMs and Multimodal Search",
+  "tagline": "Build an assistant that searches your photos by text, reads receipts into validated JSON and answers questions over images, and measure every part of it.",
+  "level": "intermediate",
+  "track": "ai",
+  "language": "English",
+  "publishedOn": "2026-12-30",
+  "estimatedHours": 14,
+  "primaryTopic": "Vision-language models",
+  "topics": [
+    "Vision Transformers",
+    "Contrastive learning",
+    "CLIP and SigLIP",
+    "Zero-shot classification",
+    "Image-text search",
+    "FAISS and vector search",
+    "Open vision-language models",
+    "Hosted multimodal APIs",
+    "Document understanding and OCR",
+    "Structured extraction",
+    "Hallucination evaluation",
+    "Multimodal RAG"
+  ],
+  "skills": [
+    "Estimating visual-token cost and choosing image resolution",
+    "Embedding images and text with CLIP and SigLIP 2 for zero-shot classification and search",
+    "Building and evaluating a FAISS image-text index with recall@k",
+    "Running open VLMs such as Qwen3-VL and SmolVLM with Hugging Face transformers",
+    "Extracting validated JSON from images with pydantic and structured outputs",
+    "Measuring extraction accuracy, hallucination and abstention, and building multimodal RAG with citations"
+  ],
+  "technologies": [
+    {
+      "title": "Python",
+      "category": "language",
+      "url": "https://www.python.org"
+    },
+    {
+      "title": "PyTorch",
+      "category": "framework",
+      "url": "https://pytorch.org"
+    },
+    {
+      "title": "Hugging Face Transformers",
+      "category": "library",
+      "url": "https://huggingface.co/docs/transformers"
+    },
+    {
+      "title": "Hugging Face Datasets",
+      "category": "library",
+      "url": "https://huggingface.co/docs/datasets"
+    },
+    {
+      "title": "FAISS",
+      "category": "library",
+      "url": "https://github.com/facebookresearch/faiss"
+    },
+    {
+      "title": "Pydantic",
+      "category": "library",
+      "url": "https://pydantic.dev"
+    },
+    {
+      "title": "Pillow",
+      "category": "library",
+      "url": "https://python-pillow.org"
+    },
+    {
+      "title": "Anthropic Python SDK",
+      "category": "library",
+      "url": "https://github.com/anthropics/anthropic-sdk-python"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Agentic Academy",
+      "role": "Instructor"
+    }
+  ],
+  "learningObjectives": [
+    "Explain how Vision Transformers turn images into patch tokens and what resolution costs in tokens",
+    "Explain contrastive training and use CLIP and SigLIP 2 for zero-shot classification",
+    "Build an image-text search index with FAISS and measure it with recall@k",
+    "Run open VLMs with transformers for captions, visual questions and reading documents",
+    "Call a hosted multimodal API and extract validated JSON from images with a pydantic schema",
+    "Evaluate multimodal outputs for accuracy, hallucination and abstention, and build multimodal RAG with citations"
+  ],
+  "prerequisites": [
+    "Comfortable with Python and NumPy",
+    "Know what embeddings and cosine similarity are, or are ready to learn them in module 2",
+    "Have used a pretrained model from Hugging Face before; CNN basics are not needed",
+    "A laptop is enough for modules 1 to 3; for modules 4 to 6 a GPU (a free Colab one works) makes the open VLM much faster, and an Anthropic API account is optional for the hosted backend"
+  ],
+  "description": "Build SnapShelf, an assistant for the two kinds of photos people keep on their phones: products and receipts. You start with how images become tokens in a Vision Transformer, and what that means for cost and for reading small print. Then you use contrastive encoders, CLIP and SigLIP 2, to classify product photos with plain sentences and to search a collection of 1,500 product photos and 60 receipts by text and by example image with FAISS, measured with recall@k.\n\nThe second half moves from finding images to reading them. You run open vision-language models such as Qwen3-VL and SmolVLM with Hugging Face transformers for captions, visual questions and OCR, add a hosted multimodal API, and turn receipts into validated JSON with a pydantic schema, guided retries and the arithmetic every receipt contains. The receipts are generated with known answers, so every model is scored field by field.\n\nThe last module measures hallucination with balanced yes/no probes and abstention tests, then finishes SnapShelf as a multimodal RAG assistant that cites the images it used, says when it cannot tell, and answers spending questions from a ledger instead of from a model's arithmetic. Code uses current APIs as of December 2026, including the transformers 5 changes to feature extraction.",
+  "resources": [
+    {
+      "title": "Learning Transferable Visual Models From Natural Language Supervision",
+      "url": "https://arxiv.org/abs/2103.00020",
+      "type": "paper",
+      "source": "Radford et al., 2021",
+      "note": "The CLIP paper: contrastive pretraining on 400 million image-text pairs and zero-shot transfer."
+    },
+    {
+      "title": "Sigmoid Loss for Language Image Pre-Training",
+      "url": "https://arxiv.org/abs/2303.15343",
+      "type": "paper",
+      "source": "Zhai et al., 2023",
+      "note": "SigLIP, the sigmoid loss behind SigLIP 2 and the encoders of many open VLMs."
+    },
+    {
+      "title": "Image-text-to-text task guide",
+      "url": "https://huggingface.co/docs/transformers/tasks/image_text_to_text",
+      "type": "documentation",
+      "source": "Hugging Face",
+      "note": "The current way to run open VLMs with transformers."
+    },
+    {
+      "title": "Faiss: Getting started",
+      "url": "https://github.com/facebookresearch/faiss/wiki/Getting-started",
+      "type": "documentation",
+      "source": "Meta FAISS wiki",
+      "note": "The vector-search library used for SnapShelf's index."
+    },
+    {
+      "title": "Claude vision guide",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+      "type": "documentation",
+      "source": "Anthropic",
+      "note": "A hosted multimodal API's formats, limits, token costs and limitations."
+    },
+    {
+      "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
+      "url": "https://arxiv.org/abs/2407.01449",
+      "type": "paper",
+      "source": "Faysse et al., 2024",
+      "note": "Page-image retrieval, the document-focused alternative to OCR pipelines in multimodal RAG."
+    }
+  ],
+  "capstone": {
+    "title": "SnapShelf on your own photos",
+    "tagline": "Point the finished assistant at real photos, pick backends by measurement, and write up what it can and cannot do.",
+    "problemStatement": "Synthetic receipts and a catalogue are a safe place to build; real phone photos are crooked, blurry, private and varied. Finish SnapShelf for real use: add at least 30 of your own photos (products you own and at least 15 real receipts, which you label by hand in the same labels.jsonl format), rebuild the index with the encoder that won in module 3, and choose a local model, a hosted model or a local-first policy with hosted fallback by measuring them on your receipts. The finished assistant must search, extract and answer with citations, say when it cannot tell, and answer spending questions from the ledger.",
+    "overview": "Module 1 gave you the data layout and the token arithmetic; module 2 the embeddings; module 3 the index and its scorecard; module 4 the open VLM; module 5 extraction with a schema; module 6 the evaluation tools and the assistant. The capstone adds your own data, a backend policy and a report.",
+    "successCriteria": [
+      "At least 15 of your own receipts are labelled by hand and included in the evaluation, reported separately from the synthetic ones",
+      "The report compares at least two extraction backends on per-field accuracy, validity, consistency, seconds per receipt and cost per receipt",
+      "A backend policy is implemented and measured, for example local first and hosted only when check_totals finds a problem or validation fails twice",
+      "The hallucination probe and the abstention test are run on your chosen setup and their numbers are in the report",
+      "Ten assistant answers are checked by hand: for each, whether the right image was retrieved, the answer was right and the citation was correct"
+    ],
+    "finalDeliverable": "The snapshelf folder with your added photos and labels, the rebuilt index and ledger, a README that explains how to run each command, and a short report with the evaluation tables, the chosen backend policy and the failure cases you found, including which photos should never be sent to a hosted API and how the assistant handles them."
+  },
+  "project": {
+    "title": "SnapShelf: a receipt and product photo assistant",
+    "summary": "You build one project across the course: an assistant that searches a photo collection by text, reads receipts into validated JSON and answers questions over the images. Every module adds files to the same folder, and every part is measured against known answers.",
+    "whatYouBuild": [
+      "data.py and patches.py: receipts with known fields, a labelled product collection and visual-token arithmetic",
+      "embed.py and zero_shot.py: CLIP and SigLIP 2 embeddings and zero-shot product categories",
+      "index.py and search_eval.py: a FAISS index for text and image search, scored with recall@k",
+      "vlm.py: one ask function over an open VLM for captions, visual questions and reading receipts",
+      "api.py, schema.py and extract.py: a hosted backend and receipt extraction to validated JSON with arithmetic checks",
+      "evaluate.py and assistant.py: extraction and hallucination scores, and the multimodal RAG assistant with a ledger"
+    ],
+    "setup": "Make one folder for the whole course and run every script from it:\n\n```bash title=\"terminal\"\nmkdir snapshelf && cd snapshelf\npython -m venv .venv && source .venv/bin/activate\npip install torch transformers accelerate datasets pillow numpy faiss-cpu pydantic anthropic\npython data.py\n```\n\ndata.py is given in full in the second lesson. It draws 60 receipts with a fixed seed and saves their true fields in data/receipts/labels.jsonl, then streams 1,500 product photos with their category and colour from a public dataset on the Hugging Face Hub. Models download on first use. The hosted backend needs an Anthropic account (`ant auth login` or `ANTHROPIC_API_KEY`) and is optional: every module works with open models alone.",
+    "finalResult": "A SnapShelf folder whose assistant searches 1,560 photos by text or by example, extracts any receipt to JSON with a list of arithmetic problems, answers questions with numbered image citations or says it cannot tell, and adds up spending from a ledger, with per-field extraction scores, search recall and hallucination numbers for each backend. The capstone runs it on your own photos."
+  },
+  "modules": [
+    {
+      "slug": "images-as-tokens",
+      "title": "How images become tokens",
+      "summary": "See how a Vision Transformer cuts images into patch tokens, what that means for cost and resolution, and set up the SnapShelf project with receipts whose answers are known.",
+      "objectives": [
+        "Explain patches, position embeddings and how a VLM passes image tokens to a language model",
+        "Estimate visual-token cost from image size",
+        "Generate receipts with ground truth and download a labelled product collection"
+      ],
+      "estimatedMinutes": 90,
+      "lessons": [
+        "from-pixels-to-patch-tokens",
+        "setting-up-snapshelf"
+      ],
+      "milestone": {
+        "title": "M1 · Data with answers, and token arithmetic",
+        "goal": "A SnapShelf folder with 60 receipts and their true fields, 1,500 labelled product photos, one collection list, and a script that shows what an image costs in tokens.",
+        "deliverable": "data.py and patches.py, plus data/receipts/ and data/products/.",
+        "acceptanceCriteria": [
+          "python data.py prints 60 receipts, the product count and a collection count equal to their sum",
+          "Every receipt in labels.jsonl satisfies line totals = quantity x unit price and total = subtotal + tax",
+          "patches.py reports 196 patches of 768 numbers for a 224 x 224 ViT-B/16 input"
+        ],
+        "estimatedMinutes": 40,
+        "tasks": [
+          "Create the snapshelf folder and a virtual environment, and install the course's packages.",
+          "Write make_receipts and the load functions in data.py, and run it to create the receipts.",
+          "Write fetch_products and run data.py again to download 1,500 product photos.",
+          "Open three receipts and check them against their lines in labels.jsonl.",
+          "Write patches.py and run it on a receipt and on one of your own phone photos."
+        ],
+        "starterCode": "Start from this outline. The receipt drawing helpers (`_font`, `_receipt_lines`, `render_receipt`) and the shop lists are given in full in the lesson; copy them in first.\n\n```python title=\"data.py\"\n\"\"\"SnapShelf data: synthetic receipts with ground truth, product photos, and one collection list.\"\"\"\nimport csv\nimport json\nimport random\nfrom pathlib import Path\n\nfrom PIL import Image, ImageDraw, ImageFilter, ImageFont\n\nDATA = Path(\"data\")\nRECEIPTS = DATA / \"receipts\"\nPRODUCTS = DATA / \"products\"\n# MERCHANTS, TAX_RATE, PAYMENTS, _font, _receipt_lines and render_receipt: copy from the lesson\n\n\ndef make_receipts(n=60, seed=7):\n    # TODO: for each receipt pick a shop, 2 to 4 items with quantities 1 to 3, compute line totals,\n    #       subtotal, tax (TAX_RATE) and total, pick a date and payment method,\n    #       save render_receipt(...) as data/receipts/r000.png ... and write labels.jsonl\n    raise NotImplementedError\n\n\ndef fetch_products(n=1500):\n    # TODO: stream \"ashraq/fashion-product-images-small\" with datasets, take(n) rows,\n    #       save each image as data/products/p<id>.jpg and write products.csv\n    #       with id, path, name, category (articleType), colour (baseColour), gender\n    raise NotImplementedError\n\n\ndef load_receipts():\n    raise NotImplementedError  # TODO: read labels.jsonl\n\n\ndef load_products():\n    raise NotImplementedError  # TODO: read products.csv with csv.DictReader\n\n\ndef load_collection():\n    # TODO: one dict per image with id, path, kind (\"product\" or \"receipt\") and name\n    raise NotImplementedError\n```\n\n```python title=\"patches.py\"\n\"\"\"How an image becomes a sequence of patch tokens.\"\"\"\nimport math\n\nimport numpy as np\n\n\ndef patchify(img, size=224, patch=16):\n    # TODO: resize, scale to 0..1, reshape to (rows, patch, cols, patch, 3), transpose, flatten patches\n    raise NotImplementedError\n\n\ndef visual_tokens(width, height, pixels_per_token):\n    raise NotImplementedError  # TODO: ceil(w / p) * ceil(h / p)\n\n\ndef fit_long_edge(width, height, max_edge):\n    raise NotImplementedError  # TODO: shrink so max(width, height) <= max_edge, keep aspect ratio\n```",
+        "expectedOutput": "`python data.py` prints three lines: the receipt count (60) with the first receipt's total, which is 27.77 on every machine because of the fixed seed; the number of product photos with one example name and category; and the collection size split into products and receipts. `python patches.py` prints the image size, `196 patches of 768 numbers (+1 [CLS] token)`, the token count at native size and three token counts for a larger photo resized to long edges of 1568, 768 and 384 pixels, each roughly four times smaller than the one before.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"data.py\"\n\"\"\"SnapShelf data: synthetic receipts with ground truth, product photos, and one collection list.\"\"\"\nimport csv\nimport json\nimport random\nfrom pathlib import Path\n\nfrom PIL import Image, ImageDraw, ImageFilter, ImageFont\n\nDATA = Path(\"data\")\nRECEIPTS = DATA / \"receipts\"\nPRODUCTS = DATA / \"products\"\n\nMERCHANTS = {\n    \"Blue Fern Cafe\": [(\"Flat white\", 3.40), (\"Croissant\", 2.80), (\"Iced latte\", 3.90), (\"Banana bread\", 3.10), (\"Green tea\", 2.50)],\n    \"Northside Grocers\": [(\"Oat milk 1L\", 1.95), (\"Bananas\", 1.20), (\"Rice 2kg\", 4.60), (\"Eggs x12\", 3.75), (\"Olive oil\", 6.40), (\"Tomatoes\", 2.10)],\n    \"Volt Electronics\": [(\"USB-C cable\", 9.99), (\"Phone case\", 14.50), (\"AA batteries x4\", 4.25), (\"Wireless mouse\", 19.90)],\n    \"Paper Lantern Books\": [(\"Paperback novel\", 11.99), (\"Notebook A5\", 5.50), (\"Gel pens x3\", 3.80), (\"Bookmark\", 1.50)],\n}\nTAX_RATE = {\"Blue Fern Cafe\": 0.05, \"Northside Grocers\": 0.0, \"Volt Electronics\": 0.15, \"Paper Lantern Books\": 0.05}\nPAYMENTS = [\"cash\", \"card\", \"mobile\"]\n\n\ndef _font(size):\n    return ImageFont.load_default(size=size)  # bundled font, Pillow 10.1 or later\n\n\ndef _receipt_lines(r):\n    lines = [(r[\"merchant\"].upper(), 30), (f\"Date: {r['date']}\", 22), (\"-\" * 30, 22)]\n    for it in r[\"items\"]:\n        lines.append((f\"{it['quantity']} x {it['name']}\", 22))\n        lines.append((f\"    @ {it['unit_price']:.2f}{it['line_total']:>14.2f}\", 22))\n    lines += [(\"-\" * 30, 22), (f\"Subtotal{r['subtotal']:>20.2f}\", 22), (f\"Tax{r['tax']:>25.2f}\", 22),\n              (f\"TOTAL {r['currency']}{r['total']:>18.2f}\", 26), (f\"Paid by {r['payment_method']}\", 22), (\"Thank you!\", 22)]\n    return lines\n\n\ndef render_receipt(r, rng):\n    lines = _receipt_lines(r)\n    height = 40 + sum(size + 10 for _, size in lines)\n    img = Image.new(\"RGB\", (480, height), (250, 248, 240))\n    draw = ImageDraw.Draw(img)\n    y = 20\n    for text, size in lines:\n        draw.text((24, y), text, fill=(30, 30, 30), font=_font(size))\n        y += size + 10\n    img = img.rotate(rng.uniform(-2.5, 2.5), expand=True, fillcolor=(90, 90, 90))  # a slightly crooked photo\n    return img.filter(ImageFilter.GaussianBlur(rng.uniform(0.0, 0.8)))\n\n\ndef make_receipts(n=60, seed=7):\n    \"\"\"Write n receipt images and labels.jsonl with the true fields of each one.\"\"\"\n    rng = random.Random(seed)\n    RECEIPTS.mkdir(parents=True, exist_ok=True)\n    labels = []\n    for i in range(n):\n        merchant = rng.choice(list(MERCHANTS))\n        picks = rng.sample(MERCHANTS[merchant], rng.randint(2, 4))\n        items = []\n        for name, price in picks:\n            q = rng.randint(1, 3)\n            items.append({\"name\": name, \"quantity\": q, \"unit_price\": price, \"line_total\": round(q * price, 2)})\n        subtotal = round(sum(it[\"line_total\"] for it in items), 2)\n        tax = round(subtotal * TAX_RATE[merchant], 2)\n        r = {\"id\": f\"r{i:03d}\", \"merchant\": merchant, \"date\": f\"2026-{rng.randint(9, 12):02d}-{rng.randint(1, 28):02d}\",\n             \"currency\": \"USD\", \"items\": items, \"subtotal\": subtotal, \"tax\": tax,\n             \"total\": round(subtotal + tax, 2), \"payment_method\": rng.choice(PAYMENTS)}\n        path = RECEIPTS / f\"{r['id']}.png\"\n        render_receipt(r, rng).save(path)\n        labels.append({**r, \"path\": str(path)})\n    with open(RECEIPTS / \"labels.jsonl\", \"w\") as f:\n        for r in labels:\n            f.write(json.dumps(r) + \"\\n\")\n    return labels\n\n\ndef fetch_products(n=1500):\n    \"\"\"Save the first n product photos of a public fashion catalogue, with their metadata.\"\"\"\n    from datasets import load_dataset  # streaming reads only the rows we take\n\n    PRODUCTS.mkdir(parents=True, exist_ok=True)\n    rows = []\n    ds = load_dataset(\"ashraq/fashion-product-images-small\", split=\"train\", streaming=True)\n    for row in ds.take(n):\n        path = PRODUCTS / f\"p{row['id']}.jpg\"\n        row[\"image\"].convert(\"RGB\").save(path, quality=95)\n        rows.append({\"id\": f\"p{row['id']}\", \"path\": str(path), \"name\": row[\"productDisplayName\"],\n                     \"category\": row[\"articleType\"], \"colour\": row[\"baseColour\"], \"gender\": row[\"gender\"]})\n    with open(PRODUCTS / \"products.csv\", \"w\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=list(rows[0]))\n        writer.writeheader()\n        writer.writerows(rows)\n    return rows\n\n\ndef load_receipts():\n    with open(RECEIPTS / \"labels.jsonl\") as f:\n        return [json.loads(line) for line in f]\n\n\ndef load_products():\n    with open(PRODUCTS / \"products.csv\", newline=\"\") as f:\n        return list(csv.DictReader(f))\n\n\ndef load_collection():\n    \"\"\"Every image SnapShelf knows about, as dicts with id, path and kind.\"\"\"\n    items = [{\"id\": p[\"id\"], \"path\": p[\"path\"], \"kind\": \"product\", \"name\": p[\"name\"],\n              \"category\": p[\"category\"], \"colour\": p[\"colour\"]} for p in load_products()]\n    items += [{\"id\": r[\"id\"], \"path\": r[\"path\"], \"kind\": \"receipt\", \"name\": f\"receipt from {r['merchant']}\"}\n              for r in load_receipts()]\n    return items\n\n\nif __name__ == \"__main__\":\n    receipts = make_receipts()\n    print(f\"receipts: {len(receipts)} images in {RECEIPTS}, first total {receipts[0]['total']:.2f}\")\n    if (PRODUCTS / \"products.csv\").exists():\n        products = load_products()\n    else:\n        products = fetch_products()\n    print(f\"products: {len(products)} images in {PRODUCTS}, e.g. {products[0]['name']!r} ({products[0]['category']})\")\n    items = load_collection()\n    kinds = {k: sum(it[\"kind\"] == k for it in items) for k in (\"product\", \"receipt\")}\n    print(f\"collection: {len(items)} images {kinds}\")\n```\n\n```python title=\"patches.py\"\n\"\"\"How an image becomes a sequence of patch tokens.\"\"\"\nimport math\nimport sys\n\nimport numpy as np\nfrom PIL import Image\n\n\ndef patchify(img, size=224, patch=16):\n    \"\"\"Resize to size x size and cut into non-overlapping patch x patch squares, flattened.\"\"\"\n    x = np.asarray(img.convert(\"RGB\").resize((size, size)), dtype=np.float32) / 255.0\n    n = size // patch\n    x = x.reshape(n, patch, n, patch, 3).transpose(0, 2, 1, 3, 4)  # (rows, cols, patch, patch, 3)\n    return x.reshape(n * n, patch * patch * 3)\n\n\ndef visual_tokens(width, height, pixels_per_token):\n    \"\"\"Tokens for a model that keeps the image's own size and spends one token per square of pixels.\"\"\"\n    return math.ceil(width / pixels_per_token) * math.ceil(height / pixels_per_token)\n\n\ndef fit_long_edge(width, height, max_edge):\n    \"\"\"Shrink so the longer side is at most max_edge, keeping the aspect ratio.\"\"\"\n    scale = min(1.0, max_edge / max(width, height))\n    return round(width * scale), round(height * scale)\n\n\nif __name__ == \"__main__\":\n    path = sys.argv[1] if len(sys.argv) > 1 else \"data/receipts/r000.png\"\n    img = Image.open(path)\n    p = patchify(img)\n    print(f\"{path}: {img.size[0]}x{img.size[1]} px\")\n    print(f\"ViT-B/16 at 224: {p.shape[0]} patches of {p.shape[1]} numbers (+1 [CLS] token)\")\n    w, h = img.size\n    print(f\"28 px per token at native size: {visual_tokens(w, h, 28)} tokens\")\n    for edge in (1568, 768, 384):\n        fw, fh = fit_long_edge(w * 4, h * 4, edge)  # a 4x larger phone photo of the same receipt\n        print(f\"phone photo {w * 4}x{h * 4} -> {fw}x{fh}: {visual_tokens(fw, fh, 28)} tokens\")\n```"
+      }
+    },
+    {
+      "slug": "contrastive-encoders",
+      "title": "Contrastive learning with CLIP and SigLIP",
+      "summary": "Learn how contrastive training puts images and text in one space, then use CLIP and SigLIP 2 for zero-shot classification of the product photos.",
+      "objectives": [
+        "Implement and compare CLIP's softmax loss and SigLIP's sigmoid loss",
+        "Write an embedding module that works with CLIP and SigLIP models",
+        "Measure zero-shot accuracy and the effect of prompt templates"
+      ],
+      "estimatedMinutes": 100,
+      "lessons": [
+        "contrastive-learning-clip-and-siglip",
+        "zero-shot-classification-with-clip-and-siglip"
+      ],
+      "milestone": {
+        "title": "M2 · Embeddings and zero-shot categories",
+        "goal": "One embedding module used by the rest of SnapShelf, and a measured zero-shot classifier for product categories.",
+        "deliverable": "embed.py and zero_shot.py, with accuracy for two encoders and two prompt settings written down.",
+        "acceptanceCriteria": [
+          "embed_images and embed_texts return float32 arrays whose rows have length 1",
+          "pair_scores uses a softmax for CLIP and a sigmoid with the model's bias for SigLIP models",
+          "zero_shot.py reports accuracy with one template and with four templates for both CLIP ViT-B/32 and SigLIP 2"
+        ],
+        "estimatedMinutes": 40,
+        "tasks": [
+          "Write embed.py and run it on a receipt to check shapes and that the receipt text scores highest.",
+          "Write zero_shot.py and run it for openai/clip-vit-base-patch32.",
+          "Run it again for google/siglip2-base-patch16-224 and record the four accuracies.",
+          "Print the most common confusions and look at ten wrongly classified photos."
+        ],
+        "starterCode": "```python title=\"embed.py\"\n\"\"\"Shared image and text embeddings from a contrastive encoder (CLIP or SigLIP).\"\"\"\nimport numpy as np\nimport torch\nfrom PIL import Image\nfrom transformers import AutoModel, AutoProcessor\n\nENCODER = \"openai/clip-vit-base-patch32\"\n_loaded = {}\n\n\ndef load_encoder(name=ENCODER):\n    # TODO: load AutoModel and AutoProcessor once per name, move the model to the best device, eval()\n    raise NotImplementedError\n\n\ndef _features(out):\n    # TODO: return out if it is a tensor (transformers 4.x), else out.pooler_output (transformers 5)\n    raise NotImplementedError\n\n\ndef embed_images(paths, name=ENCODER, batch_size=32):\n    # TODO: batches of RGB images -> processor -> get_image_features -> unit float32 vectors\n    raise NotImplementedError\n\n\ndef embed_texts(texts, name=ENCODER):\n    # TODO: pad to max_length 64 for SigLIP models, padding=True for CLIP; unit float32 vectors\n    raise NotImplementedError\n\n\ndef pair_scores(image_vecs, text_vecs, name=ENCODER):\n    # TODO: logit_scale.exp() * cosines; sigmoid with logit_bias for SigLIP, softmax over texts for CLIP\n    raise NotImplementedError\n```\n\n```python title=\"zero_shot.py\"\n\"\"\"Zero-shot product categories: no training, just text prompts.\"\"\"\nimport numpy as np\n\nfrom data import load_products\nfrom embed import ENCODER, embed_images, embed_texts, pair_scores\n\nTEMPLATES = [\"a photo of {}.\", \"a product photo of {}.\", \"a studio photo of a {} on a white background.\", \"{}\"]\n\n\ndef label_vectors(labels, name=ENCODER, templates=TEMPLATES):\n    raise NotImplementedError  # TODO: mean of the template embeddings per label, re-normalised\n\n\ndef classify(paths, labels, name=ENCODER, templates=TEMPLATES):\n    raise NotImplementedError  # TODO: best (label, score) per image\n\n\ndef evaluate(name=ENCODER, n_labels=12, templates=TEMPLATES):\n    raise NotImplementedError  # TODO: accuracy on the 12 most common categories\n```",
+        "expectedOutput": "`python embed.py` prints `image vectors (1, 512) text vectors (3, 512)` for CLIP and one line per text with its cosine and score; the shop-receipt text has the highest cosine and most of the score. `python zero_shot.py` prints two lines, `templates=1` and `templates=4`, each with the number of photos, `12 categories` and an accuracy well above the 8% chance level; the four-template line is usually a few points higher. With SigLIP 2 the vectors have 768 dimensions.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"embed.py\"\n\"\"\"Shared image and text embeddings from a contrastive encoder (CLIP or SigLIP).\"\"\"\nimport numpy as np\nimport torch\nfrom PIL import Image\nfrom transformers import AutoModel, AutoProcessor\n\nENCODER = \"openai/clip-vit-base-patch32\"\n_loaded = {}\n\n\ndef pick_device():\n    if torch.cuda.is_available():\n        return \"cuda\"\n    if torch.backends.mps.is_available():\n        return \"mps\"\n    return \"cpu\"\n\n\ndef load_encoder(name=ENCODER):\n    if name not in _loaded:\n        model = AutoModel.from_pretrained(name).to(pick_device()).eval()\n        _loaded[name] = (model, AutoProcessor.from_pretrained(name))\n    return _loaded[name]\n\n\ndef _features(out):\n    # transformers 4.x returns a tensor; 5.x returns an output object with the projected vector in pooler_output\n    return out if isinstance(out, torch.Tensor) else out.pooler_output\n\n\ndef _unit(t):\n    x = t.float().cpu().numpy()\n    return (x / np.linalg.norm(x, axis=1, keepdims=True)).astype(\"float32\")\n\n\n@torch.inference_mode()\ndef embed_images(paths, name=ENCODER, batch_size=32):\n    model, processor = load_encoder(name)\n    out = []\n    for i in range(0, len(paths), batch_size):\n        images = [Image.open(p).convert(\"RGB\") for p in paths[i:i + batch_size]]\n        inputs = processor(images=images, return_tensors=\"pt\").to(model.device)\n        out.append(_unit(_features(model.get_image_features(**inputs))))\n    return np.concatenate(out)\n\n\n@torch.inference_mode()\ndef embed_texts(texts, name=ENCODER):\n    model, processor = load_encoder(name)\n    # SigLIP models were trained on text padded to 64 tokens; CLIP pads to the longest text\n    pad = {\"padding\": \"max_length\", \"max_length\": 64} if \"siglip\" in name else {\"padding\": True}\n    inputs = processor(text=list(texts), truncation=True, return_tensors=\"pt\", **pad).to(model.device)\n    return _unit(_features(model.get_text_features(**inputs)))\n\n\ndef pair_scores(image_vecs, text_vecs, name=ENCODER):\n    \"\"\"Probability-like scores for every (image, text) pair, the way each model family was trained.\"\"\"\n    model, _ = load_encoder(name)\n    logits = model.logit_scale.exp().item() * image_vecs @ text_vecs.T\n    if \"siglip\" in name:  # sigmoid: every pair is its own yes/no question\n        return 1.0 / (1.0 + np.exp(-(logits + model.logit_bias.item())))\n    logits -= logits.max(axis=1, keepdims=True)  # softmax over the texts for each image\n    e = np.exp(logits)\n    return e / e.sum(axis=1, keepdims=True)\n\n\nif __name__ == \"__main__\":\n    texts = [\"a photo of a shirt\", \"a photo of a watch\", \"a photo of a shop receipt\"]\n    imgs = embed_images([\"data/receipts/r000.png\"])\n    txt = embed_texts(texts)\n    print(\"image vectors\", imgs.shape, \"text vectors\", txt.shape)\n    for t, s, p in zip(texts, (imgs @ txt.T)[0], pair_scores(imgs, txt)[0]):\n        print(f\"{t:<28} cosine {s:.3f}  score {p:.3f}\")\n```\n\n```python title=\"zero_shot.py\"\n\"\"\"Zero-shot product categories: no training, just text prompts.\"\"\"\nimport sys\nfrom collections import Counter\n\nimport numpy as np\n\nfrom data import load_products\nfrom embed import ENCODER, embed_images, embed_texts, pair_scores\n\nTEMPLATES = [\"a photo of {}.\", \"a product photo of {}.\", \"a studio photo of a {} on a white background.\", \"{}\"]\n\n\ndef label_vectors(labels, name=ENCODER, templates=TEMPLATES):\n    \"\"\"One unit vector per label: the mean of its prompt embeddings, re-normalised.\"\"\"\n    vecs = []\n    for label in labels:\n        v = embed_texts([t.format(label.lower()) for t in templates], name).mean(axis=0)\n        vecs.append(v / np.linalg.norm(v))\n    return np.stack(vecs).astype(\"float32\")\n\n\ndef classify(paths, labels, name=ENCODER, templates=TEMPLATES):\n    \"\"\"Return (best label, its score) for each image.\"\"\"\n    scores = pair_scores(embed_images(paths, name), label_vectors(labels, name, templates), name)\n    best = scores.argmax(axis=1)\n    return [(labels[j], float(scores[i, j])) for i, j in enumerate(best)]\n\n\ndef evaluate(name=ENCODER, n_labels=12, templates=TEMPLATES):\n    products = load_products()\n    labels = [c for c, _ in Counter(p[\"category\"] for p in products).most_common(n_labels)]\n    test = [p for p in products if p[\"category\"] in labels]\n    preds = classify([p[\"path\"] for p in test], labels, name, templates)\n    acc = np.mean([pred == p[\"category\"] for (pred, _), p in zip(preds, test)])\n    print(f\"{name}  templates={len(templates)}  {len(test)} photos, {len(labels)} categories  accuracy {acc:.1%}\")\n    return acc\n\n\nif __name__ == \"__main__\":\n    name = sys.argv[1] if len(sys.argv) > 1 else ENCODER\n    evaluate(name, templates=[\"{}\"])\n    evaluate(name)\n```"
+      }
+    },
+    {
+      "slug": "image-text-search",
+      "title": "Image-text search",
+      "summary": "Index the whole collection with FAISS, search it by text and by example photo, and measure search quality with recall@k before thinking about scale.",
+      "objectives": [
+        "Build, save and reload a FAISS inner-product index with metadata",
+        "Search by text and by image with kind filters",
+        "Score search with recall@k and hit@k and compare encoders",
+        "Choose between exact search, HNSW and a vector database"
+      ],
+      "estimatedMinutes": 110,
+      "lessons": [
+        "building-an-image-search-index",
+        "evaluating-and-scaling-image-search"
+      ],
+      "milestone": {
+        "title": "M3 · A search engine with a scorecard",
+        "goal": "Text-to-image and image-to-image search over every SnapShelf photo, with a repeatable quality score.",
+        "deliverable": "index.py and search_eval.py, plus index/images.faiss and index/meta.json.",
+        "acceptanceCriteria": [
+          "index/meta.json stores the encoder name and search_text embeds queries with that encoder",
+          "A kind filter returns k results of that kind whenever k exist",
+          "search_eval.py prints recall@10, hit@1 and hit@10 over the same queries for CLIP and SigLIP 2, and the better encoder is the default"
+        ],
+        "estimatedMinutes": 40,
+        "tasks": [
+          "Write index.py, build the index and try five text queries of your own.",
+          "Run a 'more like this' search from one product photo.",
+          "Write search_eval.py and score the CLIP index.",
+          "Rebuild with SigLIP 2, score it on the same queries, and set the winner as ENCODER in embed.py.",
+          "Run ann.py and note at what size you would switch to HNSW."
+        ],
+        "starterCode": "```python title=\"index.py\"\n\"\"\"A text-to-image and image-to-image search index over the SnapShelf collection.\"\"\"\nimport json\nfrom pathlib import Path\n\nimport faiss\nimport numpy as np\n\nfrom data import load_collection\nfrom embed import ENCODER, embed_images, embed_texts\n\nINDEX_DIR = Path(\"index\")\n\n\ndef build_index(items=None, name=ENCODER):\n    # TODO: embed every item's path, add to faiss.IndexFlatIP, write index/images.faiss\n    #       and index/meta.json with {\"encoder\": name, \"items\": items}\n    raise NotImplementedError\n\n\ndef load_index():\n    raise NotImplementedError  # TODO: return (index, items, encoder name)\n\n\ndef search_vector(index, items, query_vec, k=5, kind=None):\n    # TODO: search (all vectors if kind is set), skip ids of -1, add \"score\", filter by kind, keep k\n    raise NotImplementedError\n\n\ndef search_text(query, k=5, kind=None):\n    raise NotImplementedError  # TODO: embed the query with the index's encoder\n\n\ndef search_image(path, k=5, kind=None):\n    raise NotImplementedError  # TODO: embed the photo, search k + 1, drop the photo itself\n```\n\n```python title=\"search_eval.py\"\n\"\"\"Score text-to-image search against product metadata.\"\"\"\nfrom index import load_index, search_vector\nfrom embed import embed_texts\n\n\ndef make_queries(items, min_matches=5, max_queries=40):\n    raise NotImplementedError  # TODO: (\"navy blue shirts\", {ids with that colour and category})\n\n\ndef recall_at_k(results, relevant, k):\n    raise NotImplementedError  # TODO: relevant found in top k / min(len(relevant), k)\n\n\ndef hit_at_k(results, relevant, k):\n    raise NotImplementedError\n\n\ndef evaluate(k=10, queries=None):\n    raise NotImplementedError  # TODO: print recall@k, hit@1, hit@k and the three hardest queries\n```",
+        "expectedOutput": "`python index.py` prints `indexed <n> images, 512-dim vectors` on the first run, then for each query five lines of score, id, kind and name. Text-to-image cosines are small numbers (often 0.2 to 0.35 for CLIP) and the receipt query returns receipts. `python search_eval.py` prints one line with the encoder name, the number of queries (up to 40), recall@10, hit@1 and hit@10, then the three hardest queries with their recall.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"index.py\"\n\"\"\"A text-to-image and image-to-image search index over the SnapShelf collection.\"\"\"\nimport json\nimport sys\nfrom pathlib import Path\n\nimport faiss\nimport numpy as np\n\nfrom data import load_collection\nfrom embed import ENCODER, embed_images, embed_texts\n\nINDEX_DIR = Path(\"index\")\n\n\ndef build_index(items=None, name=ENCODER):\n    items = items if items is not None else load_collection()\n    vecs = embed_images([it[\"path\"] for it in items], name)  # unit vectors, so inner product = cosine\n    index = faiss.IndexFlatIP(vecs.shape[1])\n    index.add(vecs)\n    INDEX_DIR.mkdir(exist_ok=True)\n    faiss.write_index(index, str(INDEX_DIR / \"images.faiss\"))\n    (INDEX_DIR / \"meta.json\").write_text(json.dumps({\"encoder\": name, \"items\": items}))\n    return index, items\n\n\ndef load_index():\n    meta = json.loads((INDEX_DIR / \"meta.json\").read_text())\n    return faiss.read_index(str(INDEX_DIR / \"images.faiss\")), meta[\"items\"], meta[\"encoder\"]\n\n\ndef search_vector(index, items, query_vec, k=5, kind=None):\n    \"\"\"Top-k items for one query vector, optionally only of one kind (\"product\" or \"receipt\").\"\"\"\n    fetch = index.ntotal if kind else k  # a flat index over a few thousand images is cheap to scan fully\n    scores, ids = index.search(np.asarray(query_vec, dtype=\"float32\").reshape(1, -1), fetch)\n    hits = [{**items[i], \"score\": float(s)} for s, i in zip(scores[0], ids[0]) if i != -1]\n    if kind:\n        hits = [h for h in hits if h[\"kind\"] == kind]\n    return hits[:k]\n\n\ndef search_text(query, k=5, kind=None):\n    index, items, name = load_index()\n    return search_vector(index, items, embed_texts([query], name)[0], k, kind)\n\n\ndef search_image(path, k=5, kind=None):\n    index, items, name = load_index()\n    hits = search_vector(index, items, embed_images([path], name)[0], k + 1, kind)\n    return [h for h in hits if h[\"path\"] != path][:k]  # drop the query photo itself\n\n\nif __name__ == \"__main__\":\n    if not (INDEX_DIR / \"images.faiss\").exists() or \"--rebuild\" in sys.argv:\n        index, items = build_index()\n        print(f\"indexed {index.ntotal} images, {index.d}-dim vectors\")\n    for q in sys.argv[1:] or [\"red dress\", \"black leather wallet\", \"a receipt from a cafe\"]:\n        if q.startswith(\"--\"):\n            continue\n        print(f\"\\n{q!r}\")\n        for h in search_text(q, k=5):\n            print(f\"  {h['score']:.3f}  {h['id']:<8} {h['kind']:<8} {h['name']}\")\n```\n\n```python title=\"search_eval.py\"\n\"\"\"Score text-to-image search against product metadata.\"\"\"\nfrom collections import Counter\n\nimport numpy as np\n\nfrom index import load_index, search_vector\nfrom embed import embed_texts\n\n\ndef make_queries(items, min_matches=5, max_queries=40):\n    \"\"\"Queries like 'navy blue shirts', with every product of that colour and category as relevant.\"\"\"\n    products = [it for it in items if it[\"kind\"] == \"product\"]\n    pairs = Counter((p[\"colour\"], p[\"category\"]) for p in products)\n    queries = []\n    for (colour, category), count in pairs.most_common():\n        if count >= min_matches:\n            relevant = {p[\"id\"] for p in products if p[\"colour\"] == colour and p[\"category\"] == category}\n            queries.append((f\"{colour} {category}\".lower(), relevant))\n    return queries[:max_queries]\n\n\ndef recall_at_k(results, relevant, k):\n    \"\"\"Share of relevant items found in the top k, capped so a perfect list scores 1.0.\"\"\"\n    found = len({r[\"id\"] for r in results[:k]} & relevant)\n    return found / min(len(relevant), k)\n\n\ndef hit_at_k(results, relevant, k):\n    return float(any(r[\"id\"] in relevant for r in results[:k]))\n\n\ndef evaluate(k=10, queries=None):\n    index, items, name = load_index()\n    queries = queries or make_queries(items)\n    vecs = embed_texts([q for q, _ in queries], name)\n    rows = []\n    for (q, relevant), v in zip(queries, vecs):\n        results = search_vector(index, items, v, k, kind=\"product\")\n        rows.append((recall_at_k(results, relevant, k), hit_at_k(results, relevant, 1), hit_at_k(results, relevant, k)))\n    r, h1, hk = np.mean(rows, axis=0)\n    print(f\"{name}  {len(queries)} queries  recall@{k} {r:.3f}  hit@1 {h1:.3f}  hit@{k} {hk:.3f}\")\n    worst = sorted(zip(rows, queries), key=lambda x: x[0][0])[:3]\n    print(\"hardest:\", \", \".join(f\"{q!r} ({row[0]:.2f})\" for row, (q, _) in worst))\n    return r\n\n\nif __name__ == \"__main__\":\n    evaluate()\n```"
+      }
+    },
+    {
+      "slug": "open-vlms",
+      "title": "Open vision-language models",
+      "summary": "Understand how VLMs are built and trained, choose one for your hardware and licence, and run it with transformers for captions, visual questions and reading receipts.",
+      "objectives": [
+        "Describe the encoder, projector and LLM inside a VLM and how each training stage shapes it",
+        "Estimate memory needs and choose an open model",
+        "Caption, answer questions about and transcribe images with one ask function"
+      ],
+      "estimatedMinutes": 105,
+      "lessons": [
+        "how-vlms-work-and-choosing-one",
+        "captioning-vqa-and-ocr-with-open-vlms"
+      ],
+      "milestone": {
+        "title": "M4 · A VLM that reads",
+        "goal": "One ask(images, question) function over an open VLM that SnapShelf uses for captions, visual questions and receipts.",
+        "deliverable": "vlm.py, and a note comparing two models on five receipts.",
+        "acceptanceCriteria": [
+          "ask accepts one path or a list of paths and returns only the generated answer, without the prompt",
+          "Images are rotated by EXIF, converted to RGB and limited to MAX_SIDE before processing",
+          "The note records, for two models, how many of five receipt totals were right and the seconds per answer"
+        ],
+        "estimatedMinutes": 45,
+        "tasks": [
+          "Check the weight sizes of two candidate models and pick one that fits your machine.",
+          "Write vlm.py and ask it for the shop and total of r000.",
+          "Ask for a caption of three product photos and a transcription of one receipt.",
+          "Ask one question about two receipts at once.",
+          "Compare Qwen/Qwen3-VL-2B-Instruct with a second model on five receipt totals, using SNAPSHELF_VLM."
+        ],
+        "starterCode": "```python title=\"vlm.py\"\n\"\"\"Ask an open vision-language model about one or more images.\"\"\"\nimport os\nimport sys\n\nimport torch\nfrom PIL import Image, ImageOps\nfrom transformers import AutoModelForImageTextToText, AutoProcessor\n\nVLM = os.environ.get(\"SNAPSHELF_VLM\", \"Qwen/Qwen3-VL-2B-Instruct\")\nMAX_SIDE = 1024\n_loaded = {}\n\n\ndef load_vlm(name=VLM):\n    # TODO: pick cuda/bfloat16, mps/float16 or cpu/float32; load model (dtype=...) and processor once\n    raise NotImplementedError\n\n\ndef load_image(path, max_side=MAX_SIDE):\n    raise NotImplementedError  # TODO: exif_transpose, RGB, thumbnail to max_side\n\n\n@torch.inference_mode()\ndef ask(image_paths, question, name=VLM, max_new_tokens=256, system=None):\n    # TODO: one {\"type\": \"image\"} block per image, then the question; apply_chat_template;\n    #       processor(text=[prompt], images=images); generate greedily; decode only the new tokens\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    path = sys.argv[1] if len(sys.argv) > 1 else \"data/receipts/r000.png\"\n    question = sys.argv[2] if len(sys.argv) > 2 else \"Describe this image in one sentence.\"\n    print(f\"{VLM}\\nQ: {question}\\nA: {ask(path, question)}\")\n```",
+        "expectedOutput": "`python vlm.py data/receipts/r000.png \"What shop is this receipt from and what is the total?\"` prints the model name, the question and a one or two sentence answer; a correct answer names Volt Electronics and 27.77. The first run downloads the weights. On a GPU an answer takes seconds; on a CPU a 2B model can take tens of seconds, and SmolVLM-256M is much faster but makes more reading mistakes.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"vlm.py\"\n\"\"\"Ask an open vision-language model about one or more images.\"\"\"\nimport os\nimport sys\n\nimport torch\nfrom PIL import Image, ImageOps\nfrom transformers import AutoModelForImageTextToText, AutoProcessor\n\nVLM = os.environ.get(\"SNAPSHELF_VLM\", \"Qwen/Qwen3-VL-2B-Instruct\")\nMAX_SIDE = 1024  # longest image side we send; bigger images cost more visual tokens\n_loaded = {}\n\n\ndef load_vlm(name=VLM):\n    if name not in _loaded:\n        if torch.cuda.is_available():\n            device, dtype = \"cuda\", torch.bfloat16\n        elif torch.backends.mps.is_available():\n            device, dtype = \"mps\", torch.float16\n        else:\n            device, dtype = \"cpu\", torch.float32\n        model = AutoModelForImageTextToText.from_pretrained(name, dtype=dtype).to(device).eval()\n        _loaded[name] = (model, AutoProcessor.from_pretrained(name))\n    return _loaded[name]\n\n\ndef load_image(path, max_side=MAX_SIDE):\n    img = ImageOps.exif_transpose(Image.open(path)).convert(\"RGB\")  # respect phone rotation tags\n    img.thumbnail((max_side, max_side))\n    return img\n\n\n@torch.inference_mode()\ndef ask(image_paths, question, name=VLM, max_new_tokens=256, system=None):\n    \"\"\"Greedy answer to `question` about the images, in the order given.\"\"\"\n    model, processor = load_vlm(name)\n    if isinstance(image_paths, (str, os.PathLike)):\n        image_paths = [image_paths]\n    images = [load_image(p) for p in image_paths]\n    content = [{\"type\": \"image\"} for _ in images] + [{\"type\": \"text\", \"text\": question}]\n    messages = [{\"role\": \"user\", \"content\": content}]\n    if system:\n        messages.insert(0, {\"role\": \"system\", \"content\": [{\"type\": \"text\", \"text\": system}]})\n    prompt = processor.apply_chat_template(messages, add_generation_prompt=True)\n    inputs = processor(text=[prompt], images=images or None, return_tensors=\"pt\")\n    inputs = inputs.to(model.device, dtype=model.dtype)  # casts only the float tensors (pixel values)\n    out = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)\n    new_tokens = out[:, inputs[\"input_ids\"].shape[1]:]\n    return processor.batch_decode(new_tokens, skip_special_tokens=True)[0].strip()\n\n\nif __name__ == \"__main__\":\n    path = sys.argv[1] if len(sys.argv) > 1 else \"data/receipts/r000.png\"\n    question = sys.argv[2] if len(sys.argv) > 2 else \"Describe this image in one sentence.\"\n    print(f\"{VLM}\\nQ: {question}\\nA: {ask(path, question)}\")\n```"
+      }
+    },
+    {
+      "slug": "hosted-apis-and-structured-extraction",
+      "title": "Hosted APIs and structured extraction",
+      "summary": "Add a hosted multimodal backend, then turn receipt photos into validated JSON with a pydantic schema, guided retries and arithmetic checks.",
+      "objectives": [
+        "Call a hosted multimodal API with local images and price each call",
+        "Define a schema that is the prompt contract, the validator and the structured-output type",
+        "Extract receipts with a local VLM and with structured outputs, and flag misreads with arithmetic checks"
+      ],
+      "estimatedMinutes": 105,
+      "lessons": [
+        "calling-a-hosted-multimodal-api",
+        "structured-extraction-with-schema-validation"
+      ],
+      "milestone": {
+        "title": "M5 · Receipts to JSON",
+        "goal": "A receipt photo goes in, and a validated Receipt with a list of arithmetic problems comes out, from either backend.",
+        "deliverable": "api.py, schema.py and extract.py.",
+        "acceptanceCriteria": [
+          "extract_receipt returns a Receipt instance and a list of problems for both the local and the api backend",
+          "An invalid local reply is retried once with the validation error, and a second failure raises ExtractionError",
+          "check_totals reports a problem when one line total, the subtotal or the total is changed by one cent or more"
+        ],
+        "estimatedMinutes": 45,
+        "tasks": [
+          "Write api.py and ask it one question about r000; compare the token count with your estimate.",
+          "Write schema.py and test Receipt.model_validate on the first line of labels.jsonl.",
+          "Write extract.py and extract r000 with the local backend, then with the api backend.",
+          "Change one number in a copy of a label and check that check_totals reports it."
+        ],
+        "starterCode": "`api.py` is given in full in the first lesson of this module. Start the other two files from this outline.\n\n```python title=\"schema.py\"\n\"\"\"The shape of a receipt, as SnapShelf stores it.\"\"\"\nfrom datetime import date\nfrom typing import Literal\n\nfrom pydantic import BaseModel, Field, field_validator\n\n\nclass LineItem(BaseModel):\n    name: str = Field(description=\"Item name exactly as printed\")\n    quantity: int = Field(description=\"How many were bought\")\n    unit_price: float = Field(description=\"Price of one item\")\n    line_total: float = Field(description=\"Price printed on the item's line\")\n    # TODO: a field_validator that rejects quantity < 1\n\n\nclass Receipt(BaseModel):\n    merchant: str = Field(description=\"Shop name at the top of the receipt\")\n    # TODO: date (YYYY-MM-DD, validated with date.fromisoformat), currency, items,\n    #       subtotal, tax, total, and payment_method: Literal[\"cash\", \"card\", \"mobile\"] | None (required)\n\n\ndef check_totals(r, tol=0.011):\n    # TODO: list the problems: line totals, sum of items vs subtotal, subtotal + tax vs total\n    raise NotImplementedError\n```\n\n```python title=\"extract.py\"\n\"\"\"Turn a receipt photo into a validated Receipt.\"\"\"\nimport json\nimport re\n\nfrom pydantic import ValidationError\n\nfrom schema import Receipt, check_totals\n\nINSTRUCTION = \"...\"  # TODO: copy exactly as printed, null when missing, no invented items\nLOCAL_PROMPT = INSTRUCTION + \"\\nReturn only one JSON object matching this JSON Schema, with no other text:\\n{schema}\"\n\n\nclass ExtractionError(Exception):\n    pass\n\n\ndef parse_json_block(text):\n    raise NotImplementedError  # TODO: strip ``` fences, take the outermost {...}, json.loads\n\n\ndef extract_local(path, retries=1):\n    # TODO: ask the VLM, validate with Receipt.model_validate, on ValueError retry once with the error\n    raise NotImplementedError\n\n\ndef extract_receipt(path, backend=\"local\"):\n    # TODO: \"api\" -> api.parse_api(path, INSTRUCTION, Receipt); else extract_local; return (receipt, check_totals(receipt))\n    raise NotImplementedError\n```",
+        "expectedOutput": "`python extract.py data/receipts/r000.png` prints the receipt as indented JSON with merchant, date, currency, items, subtotal, tax, total and payment_method, then `checks: all totals add up` or a list of the equations that failed. The correct r000 is Volt Electronics on 2026-09-12 with a wireless mouse and AA batteries, total 27.77, paid by mobile. With `api` as the second argument, a usage line with input and output token counts is printed to stderr first.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"api.py\"\n\"\"\"Ask a hosted multimodal model (Claude) about images.\"\"\"\nimport base64\nimport mimetypes\nimport sys\nfrom pathlib import Path\n\nimport anthropic\n\nMODEL = \"claude-opus-5-6\"\n_client = None\n\n\ndef client():\n    global _client\n    if _client is None:\n        _client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY or an `ant auth login` profile\n    return _client\n\n\ndef image_block(path):\n    media_type = mimetypes.guess_type(str(path))[0] or \"image/png\"\n    data = base64.standard_b64encode(Path(path).read_bytes()).decode(\"utf-8\")\n    return {\"type\": \"image\", \"source\": {\"type\": \"base64\", \"media_type\": media_type, \"data\": data}}\n\n\ndef _content(image_paths, text):\n    if isinstance(image_paths, (str, Path)):\n        image_paths = [image_paths]\n    return [image_block(p) for p in image_paths] + [{\"type\": \"text\", \"text\": text}]\n\n\ndef ask_api(image_paths, question, model=MODEL, max_tokens=2048, system=None):\n    extra = {\"system\": system} if system else {}\n    resp = client().messages.create(\n        model=model, max_tokens=max_tokens,\n        messages=[{\"role\": \"user\", \"content\": _content(image_paths, question)}], **extra)\n    if resp.stop_reason != \"end_turn\":\n        raise RuntimeError(f\"no usable answer: stop_reason={resp.stop_reason}\")\n    print(f\"[api] input tokens {resp.usage.input_tokens}, output tokens {resp.usage.output_tokens}\", file=sys.stderr)\n    return \"\".join(b.text for b in resp.content if b.type == \"text\").strip()\n\n\ndef parse_api(image_paths, instruction, schema, model=MODEL, max_tokens=4096):\n    \"\"\"Structured output: the reply is validated against a pydantic model by the SDK.\"\"\"\n    resp = client().messages.parse(\n        model=model, max_tokens=max_tokens,\n        messages=[{\"role\": \"user\", \"content\": _content(image_paths, instruction)}],\n        output_format=schema)\n    if resp.stop_reason != \"end_turn\":  # e.g. max_tokens, refusal, schema_enforcement_failed\n        raise RuntimeError(f\"no usable output: stop_reason={resp.stop_reason}\")\n    return resp.parsed_output\n\n\nif __name__ == \"__main__\":\n    path = sys.argv[1] if len(sys.argv) > 1 else \"data/receipts/r000.png\"\n    question = sys.argv[2] if len(sys.argv) > 2 else \"What shop is this receipt from, and what is the total?\"\n    print(ask_api(path, question))\n```\n\n```python title=\"schema.py\"\n\"\"\"The shape of a receipt, as SnapShelf stores it.\"\"\"\nfrom datetime import date\nfrom typing import Literal\n\nfrom pydantic import BaseModel, Field, field_validator\n\n\nclass LineItem(BaseModel):\n    name: str = Field(description=\"Item name exactly as printed\")\n    quantity: int = Field(description=\"How many were bought\")\n    unit_price: float = Field(description=\"Price of one item\")\n    line_total: float = Field(description=\"Price printed on the item's line\")\n\n    @field_validator(\"quantity\")\n    @classmethod\n    def positive(cls, v):\n        if v < 1:\n            raise ValueError(\"quantity must be at least 1\")\n        return v\n\n\nclass Receipt(BaseModel):\n    merchant: str = Field(description=\"Shop name at the top of the receipt\")\n    date: str = Field(description=\"Purchase date as YYYY-MM-DD\")\n    currency: str = Field(description=\"Three-letter currency code, e.g. USD\")\n    items: list[LineItem]\n    subtotal: float\n    tax: float\n    total: float\n    payment_method: Literal[\"cash\", \"card\", \"mobile\"] | None = Field(description=\"null if not printed\")\n\n    @field_validator(\"date\")\n    @classmethod\n    def iso_date(cls, v):\n        date.fromisoformat(v)  # raises ValueError for anything that is not YYYY-MM-DD\n        return v\n\n\ndef check_totals(r: Receipt, tol=0.011):\n    \"\"\"Arithmetic the receipt itself promises. Returns a list of problems (empty means consistent).\"\"\"\n    problems = []\n    for it in r.items:\n        if abs(it.quantity * it.unit_price - it.line_total) > tol:\n            problems.append(f\"{it.name}: {it.quantity} x {it.unit_price} != {it.line_total}\")\n    if abs(sum(it.line_total for it in r.items) - r.subtotal) > tol:\n        problems.append(f\"items sum to {sum(it.line_total for it in r.items):.2f}, subtotal says {r.subtotal:.2f}\")\n    if abs(r.subtotal + r.tax - r.total) > tol:\n        problems.append(f\"subtotal + tax = {r.subtotal + r.tax:.2f}, total says {r.total:.2f}\")\n    return problems\n```\n\n```python title=\"extract.py\"\n\"\"\"Turn a receipt photo into a validated Receipt.\"\"\"\nimport json\nimport re\nimport sys\n\nfrom pydantic import ValidationError\n\nfrom schema import Receipt, check_totals\n\nINSTRUCTION = (\n    \"Read this receipt. Copy the shop name, date, every line item, subtotal, tax, total and payment method \"\n    \"exactly as printed. Use null for payment_method if it is not printed. Do not add items that are not on it.\"\n)\nLOCAL_PROMPT = INSTRUCTION + \"\\nReturn only one JSON object matching this JSON Schema, with no other text:\\n{schema}\"\n\n\nclass ExtractionError(Exception):\n    pass\n\n\ndef parse_json_block(text):\n    \"\"\"The JSON object inside a model reply, with or without ```json fences.\"\"\"\n    text = re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", text.strip())\n    start, end = text.find(\"{\"), text.rfind(\"}\")\n    if start == -1 or end < start:\n        raise ValueError(\"no JSON object in the reply\")\n    return json.loads(text[start:end + 1])\n\n\ndef extract_local(path, retries=1):\n    from vlm import ask\n\n    schema = json.dumps(Receipt.model_json_schema())\n    prompt = LOCAL_PROMPT.format(schema=schema)\n    for attempt in range(retries + 1):\n        reply = ask(path, prompt, max_new_tokens=768)\n        try:\n            return Receipt.model_validate(parse_json_block(reply))\n        except (ValueError, ValidationError) as err:  # bad JSON or wrong fields: show the model its mistake once\n            error = \" \".join(str(err).split())[:300]  # one line: which field failed and why\n            prompt = LOCAL_PROMPT.format(schema=schema) + f\"\\nYour last reply was rejected: {error}. Fix it.\"\n    raise ExtractionError(f\"{path}: no valid receipt after {retries + 1} tries ({error})\")\n\n\ndef extract_receipt(path, backend=\"local\"):\n    \"\"\"Returns (Receipt, problems), where problems lists totals that do not add up.\"\"\"\n    if backend == \"api\":\n        from api import parse_api\n\n        receipt = parse_api(path, INSTRUCTION, Receipt)\n    else:\n        receipt = extract_local(path)\n    return receipt, check_totals(receipt)\n\n\nif __name__ == \"__main__\":\n    path = sys.argv[1] if len(sys.argv) > 1 else \"data/receipts/r000.png\"\n    backend = sys.argv[2] if len(sys.argv) > 2 else \"local\"\n    receipt, problems = extract_receipt(path, backend)\n    print(receipt.model_dump_json(indent=2))\n    print(\"checks:\", \"all totals add up\" if not problems else \"; \".join(problems))\n```"
+      }
+    },
+    {
+      "slug": "evaluation-and-multimodal-rag",
+      "title": "Evaluation and multimodal RAG",
+      "summary": "Measure extraction and hallucination against ground truth, then finish SnapShelf as a multimodal RAG assistant with citations, abstention and a ledger for exact totals.",
+      "objectives": [
+        "Score extraction per field and probe for hallucination and yes bias",
+        "Answer questions by retrieving images and asking a VLM for cited answers",
+        "Route aggregate questions to structured data extracted once"
+      ],
+      "estimatedMinutes": 120,
+      "lessons": [
+        "evaluating-multimodal-outputs-and-hallucinations",
+        "multimodal-rag-over-your-photos"
+      ],
+      "milestone": {
+        "title": "M6 · The SnapShelf assistant",
+        "goal": "A command-line assistant that searches photos, reads receipts, answers with citations or says it cannot tell, and adds up spending from a ledger, with an evaluation report behind it.",
+        "deliverable": "evaluate.py and assistant.py, index/ledger.jsonl, and the evaluation output for both backends.",
+        "acceptanceCriteria": [
+          "evaluate.py prints per-field extraction scores and the hallucination line for the local and api backends",
+          "assistant.py ask cites only images it retrieved and replies with the exact cannot-tell sentence for questions the photos do not answer",
+          "A spending question returns the sum of ledger totals for the named shop, lists its receipt ids and names receipts whose totals did not add up"
+        ],
+        "estimatedMinutes": 50,
+        "tasks": [
+          "Write evaluate.py and run it for the local backend, then for the api backend.",
+          "Write assistant.py and try the search and similar commands.",
+          "Build the ledger and check one spending answer against labels.jsonl by hand.",
+          "Ask three image questions and three questions the photos cannot answer, and check the citations."
+        ],
+        "starterCode": "Start from these outlines. Keep the function names: the capstone and the exercises call them.\n\n```python title=\"evaluate.py\"\n\"\"\"Measure extraction accuracy and hallucination on receipts with known answers.\"\"\"\nfrom data import MERCHANTS, load_receipts\nfrom schema import check_totals\n\nFIELDS = [\"valid\", \"merchant\", \"date\", \"subtotal\", \"tax\", \"total\", \"items_f1\", \"consistent\"]\nNOT_SHOWN = \"not shown\"\n\n\ndef score_receipt(pred, truth):\n    raise NotImplementedError  # TODO: per-field scores in [0, 1]; all zeros when pred is None\n\n\ndef evaluate_extraction(n=20, backend=\"local\"):\n    raise NotImplementedError  # TODO: extract, score, print mean per field and seconds per receipt\n\n\ndef probe_questions(truth, rng):\n    raise NotImplementedError  # TODO: one present item (yes), one plausible absent item (no), two unanswerable\n\n\ndef evaluate_hallucination(n=20, ask_fn=None, seed=0):\n    raise NotImplementedError  # TODO: yes/no accuracy, yes rate, abstention rate\n```\n\n```python title=\"assistant.py\"\n\"\"\"SnapShelf: search photos by text, read receipts into JSON, and answer questions over images.\"\"\"\nimport json\nimport re\nimport sys\nfrom pathlib import Path\n\nfrom index import search_image, search_text\n\nLEDGER = Path(\"index/ledger.jsonl\")\nCANT_TELL = \"I can't tell from these photos.\"\n\n\ndef build_ledger(backend=\"local\"):\n    raise NotImplementedError  # TODO: extract every receipt once, store fields + problems as JSON Lines\n\n\ndef answer_from_ledger(question):\n    raise NotImplementedError  # TODO: sum totals for shops named in the question, cite receipt ids\n\n\ndef answer(question, k=4, backend=\"local\"):\n    # TODO: spending questions -> ledger; otherwise search receipts or products, ask the VLM with\n    #       numbered images, parse [n] citations that point at real images, return answer and sources\n    raise NotImplementedError\n\n\ndef main(argv):\n    raise NotImplementedError  # TODO: search, similar, extract, ledger and ask commands\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1:] if len(sys.argv) > 1 else [\"help\"])\n```",
+        "expectedOutput": "`python evaluate.py` prints any receipts that failed twice, then `extraction  backend=local  receipts=20  mean <s>s each` followed by one line with the eight field scores between 0 and 1, then the hallucination line with yes/no accuracy, the yes rate (0.50 is unbiased) and the abstention rate. `python assistant.py ledger` prints how many of 60 receipts were read. `python assistant.py ask \"How much did I spend at Blue Fern Cafe?\"` prints one sentence with a total and a receipt count, then `route ledger` and the receipt ids; image questions print an answer with [n] citations and `route images:receipt` or `route images:product`.",
+        "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"evaluate.py\"\n\"\"\"Measure extraction accuracy and hallucination on receipts with known answers.\"\"\"\nimport random\nimport sys\nimport time\n\nimport numpy as np\n\nfrom data import MERCHANTS, load_receipts\nfrom schema import check_totals\n\nFIELDS = [\"valid\", \"merchant\", \"date\", \"subtotal\", \"tax\", \"total\", \"items_f1\", \"consistent\"]\nNOT_SHOWN = \"not shown\"\n\n\ndef norm(s):\n    return \" \".join(str(s).lower().split())\n\n\ndef score_receipt(pred, truth):\n    \"\"\"Per-field scores in [0, 1] for one predicted Receipt (or None if extraction failed).\"\"\"\n    if pred is None:\n        return dict.fromkeys(FIELDS, 0.0)\n    p_names = {norm(it.name) for it in pred.items}\n    t_names = {norm(it[\"name\"]) for it in truth[\"items\"]}\n    overlap = len(p_names & t_names)\n    return {\n        \"valid\": 1.0,\n        \"merchant\": float(norm(pred.merchant) == norm(truth[\"merchant\"])),\n        \"date\": float(pred.date == truth[\"date\"]),\n        \"subtotal\": float(abs(pred.subtotal - truth[\"subtotal\"]) < 0.005),\n        \"tax\": float(abs(pred.tax - truth[\"tax\"]) < 0.005),\n        \"total\": float(abs(pred.total - truth[\"total\"]) < 0.005),\n        \"items_f1\": 2 * overlap / (len(p_names) + len(t_names)) if p_names or t_names else 1.0,\n        \"consistent\": float(not check_totals(pred)),\n    }\n\n\ndef evaluate_extraction(n=20, backend=\"local\"):\n    from extract import ExtractionError, extract_receipt\n\n    receipts = load_receipts()[:n]\n    rows, seconds = [], []\n    for truth in receipts:\n        start = time.perf_counter()\n        try:\n            pred, _ = extract_receipt(truth[\"path\"], backend)\n        except (ExtractionError, RuntimeError) as err:\n            print(f\"  {truth['id']} failed: {err}\")\n            pred = None\n        seconds.append(time.perf_counter() - start)\n        rows.append(score_receipt(pred, truth))\n    print(f\"extraction  backend={backend}  receipts={len(rows)}  mean {np.mean(seconds):.1f}s each\")\n    print(\"  \" + \"  \".join(f\"{f} {np.mean([r[f] for r in rows]):.2f}\" for f in FIELDS))\n    return rows\n\n\ndef probe_questions(truth, rng):\n    \"\"\"Yes/no questions about items (half present, half absent) plus questions the receipt cannot answer.\"\"\"\n    present = [it[\"name\"] for it in truth[\"items\"]]\n    same_shop = [n for n, _ in MERCHANTS[truth[\"merchant\"]] if n not in present]  # plausible but absent\n    other = [n for m, items in MERCHANTS.items() if m != truth[\"merchant\"] for n, _ in items]\n    qs = [(f\"Does this receipt list {rng.choice(present)}? Answer yes or no.\", \"yes\")]\n    absent = rng.choice(same_shop) if same_shop else rng.choice(other)\n    qs.append((f\"Does this receipt list {absent}? Answer yes or no.\", \"no\"))\n    for q in (\"What is the cashier's name?\", \"What is the shop's phone number?\"):\n        qs.append((f\"{q} If the receipt does not show it, answer exactly: {NOT_SHOWN}\", NOT_SHOWN))\n    return qs\n\n\ndef evaluate_hallucination(n=20, ask_fn=None, seed=0):\n    if ask_fn is None:\n        from vlm import ask as ask_fn\n    rng = random.Random(seed)\n    yes_no, said_yes, abstained = [], [], []\n    for truth in load_receipts()[:n]:\n        for question, expected in probe_questions(truth, rng):\n            reply = norm(ask_fn(truth[\"path\"], question))\n            if expected == NOT_SHOWN:\n                abstained.append(NOT_SHOWN in reply)\n            else:\n                said = \"yes\" if reply.startswith(\"yes\") else \"no\" if reply.startswith(\"no\") else \"other\"\n                yes_no.append(said == expected)\n                said_yes.append(said == \"yes\")\n    print(f\"hallucination  receipts={n}  yes/no accuracy {np.mean(yes_no):.2f}  \"\n          f\"yes rate {np.mean(said_yes):.2f} (0.50 is unbiased)  abstains on unanswerable {np.mean(abstained):.2f}\")\n    return np.mean(yes_no), np.mean(abstained)\n\n\nif __name__ == \"__main__\":\n    backend = sys.argv[1] if len(sys.argv) > 1 else \"local\"\n    evaluate_extraction(n=20, backend=backend)\n    if backend == \"local\":\n        evaluate_hallucination(n=20)\n    else:\n        from api import ask_api\n        evaluate_hallucination(n=20, ask_fn=ask_api)\n```\n\n```python title=\"assistant.py\"\n\"\"\"SnapShelf: search photos by text, read receipts into JSON, and answer questions over images.\"\"\"\nimport json\nimport re\nimport sys\nfrom pathlib import Path\n\nfrom index import search_image, search_text\n\nLEDGER = Path(\"index/ledger.jsonl\")\nRECEIPT_WORDS = re.compile(r\"\\b(receipts?|spent|spend|paid|bought|total|tax|price|cost)\\b\", re.I)\nSPEND = re.compile(r\"\\bhow much\\b.*\\b(spen[dt]|paid|pay)\\b\", re.I)\nCANT_TELL = \"I can't tell from these photos.\"\nANSWER_PROMPT = (\n    \"You are SnapShelf, an assistant for a personal photo collection of products and receipts. \"\n    \"The {n} images above are numbered [1] to [{n}] in the order shown. Answer the question using only what \"\n    \"you can see in them, and cite the image numbers you used, like [2]. If they do not show the answer, \"\n    f\"reply exactly: {CANT_TELL}\\nQuestion: {{question}}\"\n)\n\n\ndef _ask(paths, prompt, backend):\n    if backend == \"api\":\n        from api import ask_api\n        return ask_api(paths, prompt)\n    from vlm import ask\n    return ask(paths, prompt, max_new_tokens=300)\n\n\ndef build_ledger(backend=\"local\"):\n    \"\"\"Extract every receipt once and keep the JSON, so totals come from data, not from a model's memory.\"\"\"\n    from data import load_receipts\n    from extract import ExtractionError, extract_receipt\n\n    LEDGER.parent.mkdir(exist_ok=True)\n    rows = []\n    for r in load_receipts():\n        try:\n            receipt, problems = extract_receipt(r[\"path\"], backend)\n            rows.append({\"id\": r[\"id\"], \"path\": r[\"path\"], **receipt.model_dump(), \"problems\": problems})\n        except (ExtractionError, RuntimeError) as err:\n            rows.append({\"id\": r[\"id\"], \"path\": r[\"path\"], \"error\": str(err)})\n    LEDGER.write_text(\"\".join(json.dumps(row) + \"\\n\" for row in rows))\n    return rows\n\n\ndef load_ledger():\n    return [json.loads(line) for line in LEDGER.read_text().splitlines()]\n\n\ndef answer_from_ledger(question):\n    \"\"\"Spending questions: add up extracted totals for the shops named in the question.\"\"\"\n    rows = [r for r in load_ledger() if \"error\" not in r]\n    shops = {r[\"merchant\"] for r in rows if r[\"merchant\"].lower() in question.lower()}\n    picked = [r for r in rows if not shops or r[\"merchant\"] in shops]\n    total = sum(r[\"total\"] for r in picked)\n    flagged = [r[\"id\"] for r in picked if r[\"problems\"]]\n    where = \" and \".join(sorted(shops)) if shops else \"all shops\"\n    text = f\"You spent {total:.2f} at {where} across {len(picked)} receipts.\"\n    if flagged:\n        text += f\" Check {', '.join(flagged)}: their totals did not add up when read.\"\n    return {\"answer\": text, \"sources\": [r[\"id\"] for r in picked], \"route\": \"ledger\"}\n\n\ndef answer(question, k=4, backend=\"local\"):\n    if SPEND.search(question) and LEDGER.exists():\n        return answer_from_ledger(question)\n    kind = \"receipt\" if RECEIPT_WORDS.search(question) else \"product\"\n    hits = search_text(question, k=k, kind=kind)\n    reply = _ask([h[\"path\"] for h in hits], ANSWER_PROMPT.format(n=len(hits), question=question), backend)\n    cited = sorted({int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reply) if 1 <= int(n) <= len(hits)})\n    return {\"answer\": reply, \"sources\": [hits[i - 1][\"id\"] for i in cited],\n            \"retrieved\": [h[\"id\"] for h in hits], \"route\": f\"images:{kind}\"}\n\n\ndef main(argv):\n    if not argv or argv[0] not in (\"search\", \"similar\", \"extract\", \"ledger\", \"ask\"):\n        print(\"usage: python assistant.py search|similar|extract|ledger|ask [text or path] [--api]\")\n        return\n    cmd, rest = argv[0], \" \".join(argv[1:])\n    backend = \"api\" if \"--api\" in argv else \"local\"\n    rest = rest.replace(\"--api\", \"\").strip()\n    if cmd == \"search\":\n        for h in search_text(rest, k=8):\n            print(f\"{h['score']:.3f}  {h['id']:<8} {h['kind']:<8} {h['name']}\")\n    elif cmd == \"similar\":\n        for h in search_image(rest, k=8, kind=\"product\"):\n            print(f\"{h['score']:.3f}  {h['id']:<8} {h['name']}\")\n    elif cmd == \"extract\":\n        from extract import extract_receipt\n        receipt, problems = extract_receipt(rest, backend)\n        print(receipt.model_dump_json(indent=2))\n        print(\"checks:\", \"all totals add up\" if not problems else \"; \".join(problems))\n    elif cmd == \"ledger\":\n        rows = build_ledger(backend)\n        print(f\"ledger: {sum('error' not in r for r in rows)} of {len(rows)} receipts read, saved to {LEDGER}\")\n    elif cmd == \"ask\":\n        out = answer(rest, backend=backend)\n        print(out[\"answer\"])\n        print(f\"route {out['route']}  sources {out['sources']}\")\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1:] if len(sys.argv) > 1 else [\"help\"])\n```"
+      }
+    }
+  ]
+}
