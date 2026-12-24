@@ -1,0 +1,386 @@
+{
+ "slug": "causal-inference-for-data-scientists",
+ "title": "Causal Inference for Data Scientists",
+ "tagline": "Measure what a programme really did from observational data, with graphs, adjustment, quasi-experiments and causal machine learning in Python.",
+ "level": "intermediate",
+ "track": "data-science",
+ "language": "English",
+ "publishedOn": "2026-12-26",
+ "estimatedHours": 14,
+ "primaryTopic": "Causal inference",
+ "topics": [
+  "Potential outcomes",
+  "Causal graphs (DAGs)",
+  "Confounders and colliders",
+  "Regression adjustment",
+  "Propensity scores",
+  "Matching and inverse probability weighting",
+  "Doubly robust estimation",
+  "Difference-in-differences",
+  "Event studies",
+  "Regression discontinuity",
+  "Instrumental variables",
+  "Heterogeneous treatment effects",
+  "Uplift modelling",
+  "Sensitivity analysis"
+ ],
+ "skills": [
+  "Turning a business question into a causal estimand with a named population",
+  "Drawing a causal graph and choosing an adjustment set with the backdoor criterion",
+  "Estimating effects with regression, matching, IPW and AIPW, with bootstrap intervals",
+  "Running difference-in-differences, event studies, fuzzy regression discontinuity and 2SLS",
+  "Estimating and evaluating heterogeneous effects with EconML",
+  "Stress-testing an estimate with DoWhy refuters and omitted-variable sensitivity analysis"
+ ],
+ "technologies": [
+  {
+   "title": "Python",
+   "category": "language",
+   "url": "https://www.python.org"
+  },
+  {
+   "title": "pandas",
+   "category": "library",
+   "url": "https://pandas.pydata.org"
+  },
+  {
+   "title": "statsmodels",
+   "category": "library",
+   "url": "https://www.statsmodels.org"
+  },
+  {
+   "title": "scikit-learn",
+   "category": "library",
+   "url": "https://scikit-learn.org"
+  },
+  {
+   "title": "linearmodels",
+   "category": "library",
+   "url": "https://bashtage.github.io/linearmodels/"
+  },
+  {
+   "title": "DoWhy",
+   "category": "library",
+   "url": "https://github.com/py-why/dowhy"
+  },
+  {
+   "title": "EconML",
+   "category": "library",
+   "url": "https://www.pywhy.org/EconML/"
+  },
+  {
+   "title": "NetworkX",
+   "category": "library",
+   "url": "https://networkx.org"
+  }
+ ],
+ "authors": [
+  {
+   "name": "Agentic Academy",
+   "role": "Instructor"
+  }
+ ],
+ "learningObjectives": [
+  "Explain why correlations in observational data are not effects, using potential outcomes and causal graphs",
+  "Choose what to adjust for with the backdoor criterion and avoid mediators, post-treatment variables and colliders",
+  "Estimate ATEs and ATTs with regression, matching, inverse probability weighting and doubly robust AIPW",
+  "Use difference-in-differences, regression discontinuity and instrumental variables when confounders are not all measured",
+  "Estimate who benefits most with meta-learners and causal forests and evaluate targeting without ground truth",
+  "Test the robustness of an estimate and report it with its population, assumptions and sensitivity"
+ ],
+ "prerequisites": [
+  "Comfortable with Python and pandas",
+  "Know linear and logistic regression and what a standard error is",
+  "Trained a model with scikit-learn before",
+  "Helpful but not required: the A/B testing course on this site, which covers randomised experiments",
+  "A laptop is enough: every script runs on a CPU in about a minute or less"
+ ],
+ "description": "Most data a company holds is observational: customers chose to join, regions were picked for a launch, a rule decided who got an offer. This course teaches you to estimate what a programme actually caused from that kind of data. It is for data scientists and analysts who can fit a regression and want answers they can defend when someone asks \"but is that the effect, or just who signed up?\"\n\nYou build one project throughout: measuring the effect of Maple Rewards, a grocery loyalty programme, on customer spend. You generate the data yourself with a seeded script that gives every customer a hidden true effect, so you can check every method against the truth. The naive member gap of $195 turns out to be three times the real effect. You remove the bias with causal graphs and regression adjustment, then with propensity score matching, weighting and doubly robust estimation; you use the regional roll-out for difference-in-differences, the $2,000 auto-enrol rule for a regression discontinuity, and a randomly sent invitation letter as an instrument.\n\nThe last module asks who gains most, with meta-learners and causal forests from EconML, and how much a hidden confounder could change the answer, with DoWhy refutation tests and a sensitivity analysis. Every script was run and its real output is shown, with Python 3.13, pandas 3.1, statsmodels 0.15, scikit-learn 1.9, linearmodels 7.1, DoWhy 0.14 and EconML 0.17. Randomised experiment design is covered in the separate A/B testing course and is not repeated here.",
+ "resources": [
+  {
+   "title": "Causal Inference: What If",
+   "url": "https://miguelhernan.org/whatifbook",
+   "type": "article",
+   "source": "Miguel Hernán and James Robins",
+   "note": "The standard free textbook on potential outcomes, adjustment and weighting."
+  },
+  {
+   "title": "Causal Inference: The Remix",
+   "url": "https://mixtape.scunning.com/",
+   "type": "article",
+   "source": "Scott Cunningham",
+   "note": "The free online second edition of The Mixtape, strong on DiD, RD and IV, with Python code."
+  },
+  {
+   "title": "Causal Inference for the Brave and True",
+   "url": "https://matheusfacure.github.io/python-causality-handbook/landing-page.html",
+   "type": "article",
+   "source": "Matheus Facure",
+   "note": "A free Python-first book covering nearly every method in this course with different examples."
+  },
+  {
+   "title": "Introduction to Causal Inference",
+   "url": "https://www.bradyneal.com/causal-inference-course",
+   "type": "course",
+   "source": "Brady Neal",
+   "note": "A full university-style course with lectures and a free book; many of this course's videos come from it."
+  },
+  {
+   "title": "DoWhy",
+   "url": "https://github.com/py-why/dowhy",
+   "type": "repository",
+   "source": "PyWhy",
+   "note": "The library used for graphs, identification and refutation tests."
+  },
+  {
+   "title": "EconML documentation",
+   "url": "https://www.pywhy.org/EconML/",
+   "type": "documentation",
+   "source": "PyWhy",
+   "note": "Meta-learners, double machine learning and causal forests used in module 6."
+  }
+ ],
+ "capstone": {
+  "title": "The Maple Rewards impact report",
+  "tagline": "Bring every estimate together, stress-test it with a hidden confounder, and write the memo the marketing team asked for.",
+  "problemStatement": "Marketing wants to know whether Maple Rewards should launch in the six remaining regions and whom to recruit first. Finish the project with report.py, which puts every estimate from the course in one table next to the population it describes and the simulated truth, and a REPORT.md memo that a non-technical reader can act on. Then stress-test your conclusions: copy the project, add a hidden 'deal seeker' trait to make_data.py that makes customers more likely to join and adds $10 a month to their post-launch spend, never write it to the CSV, and rerun everything. Show which estimates move and explain why, from the assumptions each method makes.",
+  "overview": "Start report.py from this version, which imports the functions you wrote in every module:\n\n```python title=\"report.py\"\n\"\"\"One table with every estimate, the population it describes, and the simulated truth.\"\"\"\nfrom adjust import interacted_ate, ols_effect\nfrom data import COVARIATES, load_customers, load_monthly, load_truth, study_population\nfrom did import did_regression, region_months\nfrom iv import two_sls\nfrom naive import naive_difference\nfrom propensity import fit_propensity\nfrom rdd import fuzzy_rd, running_frame\nfrom weighting import aipw_ate, ipw_att, match_att\n\n\ndef main():\n    customers = load_customers().merge(load_truth(), on=\"customer_id\")\n    study = study_population(customers)\n    members = study[study[\"joined\"] == 1]\n    pilot = customers[customers[\"pilot\"] == 1]\n    ps = fit_propensity(study)\n    rd = running_frame(customers)\n\n    did, _ = did_regression(region_months(load_monthly(), customers))\n    rows = [\n        (\"naive difference\", \"members vs non-members\", naive_difference(study), members[\"tau\"].mean()),\n        (\"regression adjustment\", \"weighted average\", ols_effect(study, COVARIATES)[0], study[\"tau\"].mean()),\n        (\"interacted regression\", \"study population (ATE)\", interacted_ate(study, COVARIATES)[0], study[\"tau\"].mean()),\n        (\"matching\", \"members (ATT)\", match_att(study, ps)[0], members[\"tau\"].mean()),\n        (\"IPW\", \"members (ATT)\", ipw_att(study, ps), members[\"tau\"].mean()),\n        (\"AIPW\", \"study population (ATE)\", aipw_ate(study, ps), study[\"tau\"].mean()),\n        (\"diff-in-diff x 6\", \"per pilot customer\", 6 * did, (pilot[\"joined\"] * pilot[\"tau\"]).mean()),\n        (\"fuzzy RD, $800\", \"compliers at $2,000\", fuzzy_rd(rd, 800)[0], rd.loc[rd[\"x\"].abs() < 200, \"tau\"].mean()),\n        (\"2SLS, letter\", \"letter compliers (LATE)\", two_sls(study)[0], study.loc[study[\"complier\"] == 1, \"tau\"].mean()),\n    ]\n    print(f\"{'method':<22} {'who it is about':<26} {'estimate':>9} {'truth':>7}\")\n    for method, who, est, truth in rows:\n        print(f\"{method:<22} {who:<26} {est:9.1f} {truth:7.1f}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n`python report.py` prints:\n\n```text title=\"output\"\nmethod                 who it is about             estimate   truth\nnaive difference       members vs non-members         195.1    60.3\nregression adjustment  weighted average                61.8    66.1\ninteracted regression  study population (ATE)          65.0    66.1\nmatching               members (ATT)                   61.2    60.3\nIPW                    members (ATT)                   60.3    60.3\nAIPW                   study population (ATE)          65.7    66.1\ndiff-in-diff x 6       per pilot customer              21.1    21.1\nfuzzy RD, $800         compliers at $2,000             44.0    47.8\n2SLS, letter           letter compliers (LATE)         69.1    62.4\n```\n\nExtend it with intervals (reuse `bootstrap` from weighting.py and the standard errors the other functions return), and write REPORT.md from the result. For the stress test, add `deal_seeker = rng.binomial(1, 0.3, N)` before the joining score in make_data.py, add `0.8 * deal_seeker` to the score and `deal_seeker[:, None] * 10.0` to the post-launch months before `spend_after` is summed, regenerate the data and rerun report.py. Methods that rely on measuring every confounder should move above the truth; the designs that do not should stay close to it.",
+  "successCriteria": [
+   "report.py prints every estimate with an interval, the population it describes and the simulated truth",
+   "REPORT.md names the question and the population, gives the headline effects with intervals, and states the assumptions behind each",
+   "The memo recommends whom to recruit first using the CATE model and reports the expected effect per invitation estimated with doubly robust scores",
+   "The stress test shows which estimates the hidden confounder biases and explains, for each method, why it did or did not move",
+   "The sensitivity analysis is reported and compared with the size of the bias the hidden confounder actually caused"
+  ],
+  "finalDeliverable": "The maple-loyalty folder with every script from the course, report.py, a REPORT.md memo of one or two pages, and a short section on the stress test with both report tables."
+ },
+ "project": {
+  "title": "Maple Rewards: did the loyalty programme raise spend?",
+  "summary": "You build one study across the course: measuring the effect of a grocery loyalty programme on six-month spend from observational data, on a simulated dataset whose true effects you know. Each module adds a method and a file, and the capstone brings them into one impact report.",
+  "whatYouBuild": [
+   "make_data.py, data.py and naive.py: 30,000 customers with known true effects, the study population and the naive gap taken apart",
+   "adjust.py and dag_check.py: the causal graph, adjustment sets and regression estimates with statsmodels and DoWhy",
+   "propensity.py and weighting.py: overlap, balance, matching, IPW and AIPW with bootstrap intervals",
+   "did.py: difference-in-differences, an event study and a placebo test on the regional roll-out",
+   "rdd.py and iv.py: a fuzzy regression discontinuity at the $2,000 cutoff and 2SLS with the invitation letter",
+   "uplift.py and robustness.py: meta-learners and a causal forest for targeting, DoWhy refuters and a sensitivity analysis",
+   "report.py and REPORT.md: every estimate in one table and the memo for the marketing team"
+  ],
+  "setup": "Make one folder for the whole course and keep every file in it:\n\n```bash title=\"terminal\"\nmkdir maple-loyalty && cd maple-loyalty\npython -m venv .venv && source .venv/bin/activate\npip install -r requirements.txt\npython make_data.py\n```\n\nrequirements.txt and make_data.py are given in the second lesson. The data comes from make_data.py with a fixed seed, so your numbers will match the course. Every later script imports from the same folder, so run them from there.",
+  "finalResult": "A maple-loyalty folder with eight estimators measured against the simulated truth, from a naive gap of $195 down to estimates within a few dollars of the real $60 to $66 effect, a targeting rule that reaches customers with half again the average effect, a robustness section, and an impact report the capstone finishes."
+ },
+ "modules": [
+  {
+   "slug": "foundations",
+   "title": "Foundations",
+   "summary": "See why a correlation is not an effect, learn the potential outcomes language, and build the Maple Market data with a known true effect.",
+   "objectives": [
+    "Separate causal questions from predictive ones and recognise confounding, selection and reverse causation",
+    "Define ATE, ATT and ATU and split a naive comparison into effect plus selection bias",
+    "Generate the seeded Maple Market data and load the study population"
+   ],
+   "lessons": [
+    "correlation-is-not-causation",
+    "potential-outcomes-and-the-maple-market-data"
+   ],
+   "milestone": {
+    "title": "M1 · The data and the naive gap",
+    "goal": "The Maple Market data on disk, a data module every later script imports, and the naive comparison taken apart into effect and selection bias.",
+    "deliverable": "make_data.py, data.py and naive.py, with data/customers.csv, data/monthly.csv and data/truth.csv.",
+    "acceptanceCriteria": [
+     "make_data.py writes 30,000 customers and 540,000 monthly rows and prints the same true effects every time it runs",
+     "study_population keeps only pilot customers below the $2,000 auto-enrol cutoff (11,105 customers)",
+     "naive.py shows that the naive difference equals the true ATT plus selection bias"
+    ],
+    "estimatedMinutes": 30,
+    "tasks": [
+     "Create the project folder and virtual environment and install requirements.txt.",
+     "Copy make_data.py from the second lesson and run it.",
+     "Write the four functions in data.py.",
+     "Write naive_difference and main in naive.py and run it.",
+     "In one sentence, write down why the naive difference is not the effect of the programme."
+    ],
+    "starterCode": "make_data.py is given in full in the second lesson; copy it as it is. Start data.py and naive.py from these outlines.\n\n```python title=\"data.py\"\n\"\"\"Load the Maple Market data and pick out the customers each method studies.\"\"\"\nfrom pathlib import Path\n\nimport pandas as pd\n\nDATA = Path(\"data\")\nAUTO_ENROL = 2_000   # pilot customers at or above this 12-month spend were enrolled automatically\nCOVARIATES = [\"prior_spend\", \"prior_visits\", \"email_opt_in\", \"urban\", \"age\", \"tenure_months\"]\n\n\ndef load_customers():\n    # TODO: read data/customers.csv\n    raise NotImplementedError\n\n\ndef load_monthly():\n    # TODO: read data/monthly.csv\n    raise NotImplementedError\n\n\ndef load_truth():\n    # TODO: read data/truth.csv (only ever used to check an estimate)\n    raise NotImplementedError\n\n\ndef study_population(customers):\n    # TODO: keep pilot customers with prior_spend below AUTO_ENROL, with a fresh index\n    raise NotImplementedError\n```\n\n```python title=\"naive.py\"\n\"\"\"The naive comparison of members and non-members, and why it is wrong.\"\"\"\nfrom data import COVARIATES, load_customers, load_truth, study_population\n\n\ndef naive_difference(df, outcome=\"spend_after\", treatment=\"joined\"):\n    # TODO: mean outcome of the treated minus mean outcome of the untreated\n    raise NotImplementedError\n\n\ndef main():\n    study = study_population(load_customers()).merge(load_truth(), on=\"customer_id\")\n    # TODO: print the covariate means of members and non-members\n    # TODO: print the naive difference and the true ATT (mean tau among members)\n    # TODO: selection bias = mean of (spend_after - tau) among members minus mean spend of non-members\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python make_data.py` prints:\n\n```text title=\"output\"\ncustomers 30,000  pilot customers 14,910  monthly rows 540,000\nmembers 6,358  auto-enrolled 3,805  study population 11,105 (23.0% joined)\ntrue effects on 6-month spend, in dollars (for checking only):\n  ATE, study population          66.1\n  ATT, members in the study      60.3\n  LATE, invitation compliers     62.4\n  near the auto-enrol cutoff     47.8\n  launch, per pilot customer     21.1\n  ATT, all pilot members         49.5\n```\n\nand `python naive.py` prints:\n\n```text title=\"output\"\nstudy population 11,105  members 2,553  non-members 8,552\n\nbefore the launch, members already looked different:\njoined              0       1\nprior_spend    1194.6  1462.6\nprior_visits     43.6    58.3\nemail_opt_in      0.6     0.8\nurban             0.7     0.8\nage              45.0    43.5\ntenure_months    36.0    39.2\n\nnaive difference in 6-month spend    195.1\ntrue ATT (members)                    60.3\nselection bias E[Y0|T=1]-E[Y0|T=0]   134.8\nATT + selection bias                 195.1\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"data.py\"\n\"\"\"Load the Maple Market data and pick out the customers each method studies.\"\"\"\nfrom pathlib import Path\n\nimport pandas as pd\n\nDATA = Path(\"data\")\nAUTO_ENROL = 2_000   # pilot customers at or above this 12-month spend were enrolled automatically\nCOVARIATES = [\"prior_spend\", \"prior_visits\", \"email_opt_in\", \"urban\", \"age\", \"tenure_months\"]\n\n\ndef load_customers():\n    return pd.read_csv(DATA / \"customers.csv\")\n\n\ndef load_monthly():\n    return pd.read_csv(DATA / \"monthly.csv\")\n\n\ndef load_truth():\n    \"\"\"The simulated true effects. Use them only to check an estimate, never inside one.\"\"\"\n    return pd.read_csv(DATA / \"truth.csv\")\n\n\ndef study_population(customers):\n    \"\"\"Pilot-region customers below the auto-enrol cutoff: the ones who chose whether to join.\"\"\"\n    keep = (customers[\"pilot\"] == 1) & (customers[\"prior_spend\"] < AUTO_ENROL)\n    return customers[keep].reset_index(drop=True)\n```\n\n```python title=\"naive.py\"\n\"\"\"The naive comparison of members and non-members, and why it is wrong.\"\"\"\nfrom data import COVARIATES, load_customers, load_truth, study_population\n\n\ndef naive_difference(df, outcome=\"spend_after\", treatment=\"joined\"):\n    \"\"\"Mean outcome of the treated minus mean outcome of the untreated.\"\"\"\n    means = df.groupby(treatment)[outcome].mean()\n    return means[1] - means[0]\n\n\ndef main():\n    study = study_population(load_customers()).merge(load_truth(), on=\"customer_id\")\n    members, others = study[study[\"joined\"] == 1], study[study[\"joined\"] == 0]\n    print(f\"study population {len(study):,}  members {len(members):,}  non-members {len(others):,}\")\n    print(\"\\nbefore the launch, members already looked different:\")\n    print(study.groupby(\"joined\")[COVARIATES].mean().round(1).T.to_string())\n\n    naive = naive_difference(study)\n    att = members[\"tau\"].mean()\n    # Only a simulation lets us see Y(0) for members: their spend minus their own effect\n    y0_members = (members[\"spend_after\"] - members[\"tau\"]).mean()\n    bias = y0_members - others[\"spend_after\"].mean()\n    print(f\"\\nnaive difference in 6-month spend  {naive:7.1f}\")\n    print(f\"true ATT (members)                 {att:7.1f}\")\n    print(f\"selection bias E[Y0|T=1]-E[Y0|T=0] {bias:7.1f}\")\n    print(f\"ATT + selection bias               {att + bias:7.1f}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   },
+   "estimatedMinutes": 125
+  },
+  {
+   "slug": "graphs-and-adjustment",
+   "title": "Causal graphs and regression adjustment",
+   "summary": "Write the assumptions down as a causal graph, use it to choose what to control for, and estimate the effect by regression with statsmodels and DoWhy.",
+   "objectives": [
+    "Draw a DAG and apply the backdoor criterion to pick an adjustment set",
+    "Avoid bad controls: mediators, post-treatment variables and colliders",
+    "Estimate the effect by regression adjustment and with DoWhy, and recover the ATE with an interacted regression"
+   ],
+   "lessons": [
+    "causal-graphs-confounders-and-colliders",
+    "regression-adjustment-and-bad-controls"
+   ],
+   "milestone": {
+    "title": "M2 · A graph and an adjusted estimate",
+    "goal": "The causal graph in code, a check of candidate adjustment sets, and regression estimates that remove most of the selection bias.",
+    "deliverable": "adjust.py and dag_check.py.",
+    "acceptanceCriteria": [
+     "dag_check.py marks the six pre-launch covariates as a valid adjustment set and both post-launch variables as invalid",
+     "Adjusting for the confounders brings the estimate from about $195 to about $62",
+     "The table shows that adding visits_after or restricting to survey responders biases the estimate",
+     "DoWhy's backdoor set matches the minimal set found with networkx"
+    ],
+    "estimatedMinutes": 30,
+    "tasks": [
+     "Write EDGES and GRAPH at the top of adjust.py and run dag_check.py.",
+     "Write ols_effect and print the five rows of the comparison table.",
+     "Write interacted_ate and compare it with the true ATE.",
+     "Write dowhy_estimate and check its adjustment set against dag_check.py."
+    ],
+    "starterCode": "Keep the EDGES list and GRAPH from the third lesson at the top of adjust.py, and fill in the three functions and main.\n\n```python title=\"adjust.py\"\n\"\"\"Regression adjustment: what to control for, checked with a causal graph and DoWhy.\"\"\"\nimport warnings\n\nimport networkx as nx\nimport statsmodels.formula.api as smf\nfrom dowhy import CausalModel\n\nfrom data import COVARIATES, load_customers, load_truth, study_population\n\nwarnings.filterwarnings(\"ignore\", category=FutureWarning)\n\nEDGES = [...]          # TODO: paste the edges from the third lesson\nGRAPH = nx.DiGraph(EDGES)\n\n\ndef ols_effect(df, controls, outcome=\"spend_after\", treatment=\"joined\"):\n    # TODO: fit outcome ~ treatment + controls with statsmodels, HC1 standard errors\n    # TODO: return the treatment coefficient and its standard error\n    raise NotImplementedError\n\n\ndef interacted_ate(df, controls, outcome=\"spend_after\", treatment=\"joined\"):\n    # TODO: centre each control, fit outcome ~ treatment * (centred controls)\n    # TODO: return the treatment coefficient (the ATE) and its standard error\n    raise NotImplementedError\n\n\ndef dowhy_estimate(df):\n    # TODO: CausalModel(data, treatment, outcome, graph=GRAPH), identify_effect, then\n    #       estimate_effect with method_name=\"backdoor.linear_regression\"\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: print ols_effect for: no controls, COVARIATES, COVARIATES + visits_after,\n    #       COVARIATES on survey responders only, COVARIATES without prior_spend\n    # TODO: print interacted_ate, then DoWhy's backdoor set and estimate\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\ndag_check.py is given in full in the third lesson.",
+    "expectedOutput": "`python dag_check.py` prints:\n\n```text title=\"output\"\nparents of joined: ['age', 'email_opt_in', 'prior_spend', 'prior_visits', 'urban']\ndescendants of joined: ['spend_after', 'survey_response', 'visits_after']\nnothing                          NOT valid\nprior_spend only                 NOT valid\nall six pre-launch covariates    valid\nfive (no tenure_months)          valid\nfive, without prior_visits       NOT valid\nsix + visits_after               NOT valid\nsix + survey_response            NOT valid\n```\n\nand `python adjust.py` prints:\n\n```text title=\"output\"\ntrue ATE 66.1   true ATT 60.3\n\nno controls (naive)                      195.1  (se  4.1, n 11,105)\nall pre-launch confounders                61.8  (se  1.9, n 11,105)\nconfounders + visits_after                55.4  (se  1.8, n 11,105)\nconfounders, survey responders only       50.6  (se  3.8, n 2,257)\nconfounders without prior_spend          124.9  (se  3.9, n 11,105)\ninteracted regression (ATE)               65.0  (se  1.8)\n\nDoWhy backdoor set: ['age', 'email_opt_in', 'prior_spend', 'prior_visits', 'urban']\nDoWhy linear regression estimate 61.9\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"adjust.py\"\n\"\"\"Regression adjustment: what to control for, checked with a causal graph and DoWhy.\"\"\"\nimport warnings\n\nimport networkx as nx\nimport statsmodels.formula.api as smf\nfrom dowhy import CausalModel\n\nfrom data import COVARIATES, load_customers, load_truth, study_population\n\nwarnings.filterwarnings(\"ignore\", category=FutureWarning)\n\n# Our assumptions about how the data came about. Every arrow is a claim you can argue with.\nEDGES = [\n    (\"urban\", \"prior_spend\"), (\"age\", \"prior_spend\"), (\"tenure_months\", \"prior_spend\"),\n    (\"age\", \"email_opt_in\"), (\"urban\", \"email_opt_in\"),\n    (\"prior_spend\", \"prior_visits\"),\n    (\"prior_spend\", \"joined\"), (\"prior_visits\", \"joined\"), (\"email_opt_in\", \"joined\"),\n    (\"urban\", \"joined\"), (\"age\", \"joined\"),\n    (\"prior_spend\", \"spend_after\"), (\"prior_visits\", \"spend_after\"), (\"email_opt_in\", \"spend_after\"),\n    (\"urban\", \"spend_after\"), (\"age\", \"spend_after\"), (\"tenure_months\", \"spend_after\"),\n    (\"joined\", \"spend_after\"),\n    (\"spend_after\", \"visits_after\"),                                  # a consequence of the outcome\n    (\"joined\", \"survey_response\"), (\"spend_after\", \"survey_response\"),  # a collider\n]\nGRAPH = nx.DiGraph(EDGES)\n\n\ndef ols_effect(df, controls, outcome=\"spend_after\", treatment=\"joined\"):\n    \"\"\"Coefficient on the treatment after adjusting for `controls`, with a robust standard error.\"\"\"\n    formula = f\"{outcome} ~ {treatment}\" + \"\".join(f\" + {c}\" for c in controls)\n    fit = smf.ols(formula, data=df).fit(cov_type=\"HC1\")\n    return fit.params[treatment], fit.bse[treatment]\n\n\ndef interacted_ate(df, controls, outcome=\"spend_after\", treatment=\"joined\"):\n    \"\"\"Let the effect vary with centred covariates; the treatment coefficient is then the ATE.\"\"\"\n    d = df.copy()\n    centred = []\n    for c in controls:\n        d[f\"{c}_c\"] = d[c] - d[c].mean()\n        centred.append(f\"{c}_c\")\n    formula = f\"{outcome} ~ {treatment} * ({' + '.join(centred)})\"\n    fit = smf.ols(formula, data=d).fit(cov_type=\"HC1\")\n    return fit.params[treatment], fit.bse[treatment]\n\n\ndef dowhy_estimate(df):\n    \"\"\"Let DoWhy find the adjustment set from the graph, then estimate with linear regression.\"\"\"\n    model = CausalModel(data=df, treatment=\"joined\", outcome=\"spend_after\", graph=GRAPH)\n    estimand = model.identify_effect(proceed_when_unidentifiable=True)\n    estimate = model.estimate_effect(estimand, method_name=\"backdoor.linear_regression\")\n    return estimand, estimate\n\n\ndef main():\n    study = study_population(load_customers()).merge(load_truth(), on=\"customer_id\")\n    print(f\"true ATE {study['tau'].mean():.1f}   true ATT {study.loc[study['joined'] == 1, 'tau'].mean():.1f}\\n\")\n\n    rows = [\n        (\"no controls (naive)\", study, []),\n        (\"all pre-launch confounders\", study, COVARIATES),\n        (\"confounders + visits_after\", study, COVARIATES + [\"visits_after\"]),\n        (\"confounders, survey responders only\", study[study[\"survey_response\"] == 1], COVARIATES),\n        (\"confounders without prior_spend\", study, [c for c in COVARIATES if c != \"prior_spend\"]),\n    ]\n    for name, df, controls in rows:\n        est, se = ols_effect(df, controls)\n        print(f\"{name:<38} {est:7.1f}  (se {se:4.1f}, n {len(df):,})\")\n\n    est, se = interacted_ate(study, COVARIATES)\n    print(f\"{'interacted regression (ATE)':<38} {est:7.1f}  (se {se:4.1f})\")\n\n    estimand, estimate = dowhy_estimate(study[COVARIATES + [\"joined\", \"spend_after\", \"visits_after\", \"survey_response\"]])\n    print(\"\\nDoWhy backdoor set:\", sorted(estimand.get_backdoor_variables()))\n    print(f\"DoWhy linear regression estimate {estimate.value:.1f}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"dag_check.py\"\n\"\"\"Check candidate adjustment sets against the backdoor criterion on our graph.\"\"\"\nimport networkx as nx\n\nfrom adjust import GRAPH\n\n\ndef satisfies_backdoor(graph, treatment, outcome, adjust_for):\n    \"\"\"True if `adjust_for` blocks every backdoor path and contains no descendant of the treatment.\"\"\"\n    adjust_for = set(adjust_for)\n    if adjust_for & nx.descendants(graph, treatment):\n        return False\n    backdoor_graph = graph.copy()\n    backdoor_graph.remove_edges_from(list(graph.out_edges(treatment)))   # keep only paths into T\n    return nx.is_d_separator(backdoor_graph, {treatment}, {outcome}, adjust_for)\n\n\ncandidates = {\n    \"nothing\": [],\n    \"prior_spend only\": [\"prior_spend\"],\n    \"all six pre-launch covariates\": [\"prior_spend\", \"prior_visits\", \"email_opt_in\", \"urban\", \"age\", \"tenure_months\"],\n    \"five (no tenure_months)\": [\"prior_spend\", \"prior_visits\", \"email_opt_in\", \"urban\", \"age\"],\n    \"five, without prior_visits\": [\"prior_spend\", \"email_opt_in\", \"urban\", \"age\", \"tenure_months\"],\n    \"six + visits_after\": [\"prior_spend\", \"prior_visits\", \"email_opt_in\", \"urban\", \"age\", \"tenure_months\", \"visits_after\"],\n    \"six + survey_response\": [\"prior_spend\", \"prior_visits\", \"email_opt_in\", \"urban\", \"age\", \"tenure_months\", \"survey_response\"],\n}\nprint(\"parents of joined:\", sorted(GRAPH.predecessors(\"joined\")))\nprint(\"descendants of joined:\", sorted(nx.descendants(GRAPH, \"joined\")))\nfor name, z in candidates.items():\n    print(f\"{name:<32} {'valid' if satisfies_backdoor(GRAPH, 'joined', 'spend_after', z) else 'NOT valid'}\")\n```"
+   },
+   "estimatedMinutes": 135
+  },
+  {
+   "slug": "propensity-scores",
+   "title": "Propensity scores, matching and weighting",
+   "summary": "Model who joins instead of how much they spend: check overlap and balance, then estimate the ATT and ATE by matching, weighting and a doubly robust estimator.",
+   "objectives": [
+    "Estimate propensity scores and check overlap and covariate balance",
+    "Estimate the ATT by matching and IPW and the ATE by IPW and AIPW",
+    "Bootstrap the whole procedure for confidence intervals"
+   ],
+   "lessons": [
+    "propensity-scores-overlap-and-balance",
+    "matching-weighting-and-doubly-robust-estimation"
+   ],
+   "milestone": {
+    "title": "M3 · Matching, weighting and a doubly robust estimate",
+    "goal": "Propensity scores with good balance, and matching, IPW and AIPW estimates with bootstrap intervals that cover the true effects.",
+    "deliverable": "propensity.py and weighting.py.",
+    "acceptanceCriteria": [
+     "Every standardised mean difference is below 0.1 after weighting",
+     "Matching and IPW estimate the ATT within a few dollars of the true $60.3",
+     "The AIPW interval contains the true ATE of $66.1 and is narrower than the IPW ATE interval"
+    ],
+    "estimatedMinutes": 30,
+    "tasks": [
+     "Copy propensity.py from the first lesson and run it; check overlap and the SMD table.",
+     "Write ipw_ate, ipw_att and aipw_ate in weighting.py.",
+     "Write match_att with a caliper on the logit score.",
+     "Write bootstrap so it refits the propensity model once per resample, and run weighting.py."
+    ],
+    "starterCode": "propensity.py is given in full in the first lesson of this module. Start weighting.py from this outline.\n\n```python title=\"weighting.py\"\n\"\"\"Matching, inverse probability weighting and a doubly robust estimator, with bootstrap intervals.\"\"\"\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.neighbors import NearestNeighbors\n\nfrom data import load_customers, load_truth, study_population\nfrom propensity import features, fit_propensity\n\nCLIP = (0.01, 0.99)\n\n\ndef ipw_ate(df, ps):\n    # TODO: weights t/ps and (1-t)/(1-ps); difference of the two normalised weighted means\n    raise NotImplementedError\n\n\ndef ipw_att(df, ps):\n    # TODO: members' mean minus non-members' mean weighted by ps/(1-ps)\n    raise NotImplementedError\n\n\ndef aipw_ate(df, ps):\n    # TODO: fit LinearRegression on features(df) for members and for non-members,\n    #       then average mu1 - mu0 + t(y - mu1)/ps - (1-t)(y - mu0)/(1-ps)\n    raise NotImplementedError\n\n\ndef match_att(df, ps, caliper=0.05):\n    # TODO: nearest non-member on the logit score for each member (with replacement);\n    #       drop pairs further apart than caliper * std(logit); return (ATT, share matched)\n    raise NotImplementedError\n\n\ndef bootstrap(df, estimators, n_boot=200, seed=0):\n    # TODO: resample rows, refit fit_propensity once per resample, run every estimator,\n    #       return {name: [2.5th percentile, 97.5th percentile]}\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: print the true ATE and ATT, matching, and IPW (ATE), IPW (ATT), AIPW (ATE) with intervals\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python propensity.py` prints:\n\n```text title=\"output\"\npropensity score quantiles (1%, 25%, 50%, 75%, 99%):\n  members      0.048  0.206  0.315  0.442  0.704\n  non-members  0.020  0.095  0.170  0.280  0.570\n  scores below 0.02: 0.7%   above 0.98: 0.0%\n\nstandardised mean differences:\n                 raw  ATE weights  ATT weights\nprior_spend    0.741        0.021        0.004\nprior_visits   0.594        0.010        0.016\nemail_opt_in   0.367        0.001       -0.001\nurban          0.206       -0.010       -0.001\nage           -0.108        0.003        0.002\ntenure_months  0.124        0.002        0.000\n\nlargest ATE weight 49.4; effective sample size 5,012 of 11,105\n```\n\nand `python weighting.py` prints:\n\n```text title=\"output\"\ntrue ATE 66.1   true ATT 60.3\n\nmatching (ATT)     61.2   members matched within the caliper: 99.7%\nIPW (ATE)          69.3   95% bootstrap CI   63.6 to   74.2\nIPW (ATT)          60.3   95% bootstrap CI   55.6 to   64.6\nAIPW (ATE)         65.7   95% bootstrap CI   62.6 to   69.0\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"propensity.py\"\n\"\"\"Propensity scores: estimate them, check overlap, and measure covariate balance.\"\"\"\nimport numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nfrom data import COVARIATES, load_customers, study_population\n\n\ndef features(df):\n    \"\"\"Covariates plus log versions of the skewed ones, so the logistic model can bend.\"\"\"\n    X = df[COVARIATES].astype(float).copy()\n    X[\"log_prior_spend\"] = np.log(X[\"prior_spend\"])\n    X[\"log_prior_visits\"] = np.log(X[\"prior_visits\"])\n    return X\n\n\ndef fit_propensity(df, treatment=\"joined\"):\n    \"\"\"P(joined = 1 | covariates) for every row, from a logistic regression.\"\"\"\n    model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))\n    model.fit(features(df), df[treatment])\n    return model.predict_proba(features(df))[:, 1]\n\n\ndef smd(df, treatment=\"joined\", weights=None):\n    \"\"\"Standardised mean difference of each covariate between the groups (|SMD| < 0.1 is the usual bar).\"\"\"\n    w = np.ones(len(df)) if weights is None else np.asarray(weights)\n    t = df[treatment].to_numpy() == 1\n    out = {}\n    for c in COVARIATES:\n        x = df[c].to_numpy(dtype=float)\n        m1, m0 = np.average(x[t], weights=w[t]), np.average(x[~t], weights=w[~t])\n        pooled_sd = np.sqrt((x[t].var() + x[~t].var()) / 2)   # unweighted SD keeps the scale fixed\n        out[c] = (m1 - m0) / pooled_sd\n    return pd.Series(out)\n\n\ndef overlap_report(ps, t):\n    t = np.asarray(t)\n    for label, group in ((\"members\", ps[t == 1]), (\"non-members\", ps[t == 0])):\n        q = np.quantile(group, [0.01, 0.25, 0.5, 0.75, 0.99])\n        print(f\"  {label:<12} \" + \"  \".join(f\"{v:.3f}\" for v in q))\n    print(f\"  scores below 0.02: {np.mean(ps < 0.02):.1%}   above 0.98: {np.mean(ps > 0.98):.1%}\")\n\n\ndef main():\n    study = study_population(load_customers())\n    ps = fit_propensity(study)\n    t = study[\"joined\"].to_numpy()\n    print(\"propensity score quantiles (1%, 25%, 50%, 75%, 99%):\")\n    overlap_report(ps, t)\n\n    ate_w = np.where(t == 1, 1 / ps, 1 / (1 - ps))\n    att_w = np.where(t == 1, 1.0, ps / (1 - ps))\n    table = pd.DataFrame({\"raw\": smd(study), \"ATE weights\": smd(study, weights=ate_w),\n                          \"ATT weights\": smd(study, weights=att_w)})\n    print(\"\\nstandardised mean differences:\")\n    print(table.round(3).to_string())\n    print(f\"\\nlargest ATE weight {ate_w.max():.1f}; effective sample size \"\n          f\"{ate_w.sum() ** 2 / (ate_w ** 2).sum():,.0f} of {len(study):,}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"weighting.py\"\n\"\"\"Matching, inverse probability weighting and a doubly robust estimator, with bootstrap intervals.\"\"\"\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.neighbors import NearestNeighbors\n\nfrom data import load_customers, load_truth, study_population\nfrom propensity import features, fit_propensity\n\nCLIP = (0.01, 0.99)   # keep weights finite if a score lands at the edge\n\n\ndef ipw_ate(df, ps):\n    t, y = df[\"joined\"].to_numpy(), df[\"spend_after\"].to_numpy()\n    ps = np.clip(ps, *CLIP)\n    w1, w0 = t / ps, (1 - t) / (1 - ps)\n    return np.sum(w1 * y) / np.sum(w1) - np.sum(w0 * y) / np.sum(w0)   # normalised (Hajek) weights\n\n\ndef ipw_att(df, ps):\n    t, y = df[\"joined\"].to_numpy(), df[\"spend_after\"].to_numpy()\n    ps = np.clip(ps, *CLIP)\n    w0 = (1 - t) * ps / (1 - ps)       # non-members reweighted to look like members\n    return y[t == 1].mean() - np.sum(w0 * y) / np.sum(w0)\n\n\ndef aipw_ate(df, ps):\n    \"\"\"Outcome models plus a weighted correction: right if either model is right.\"\"\"\n    t, y, X = df[\"joined\"].to_numpy(), df[\"spend_after\"].to_numpy(), features(df).to_numpy()\n    ps = np.clip(ps, *CLIP)\n    mu1 = LinearRegression().fit(X[t == 1], y[t == 1]).predict(X)\n    mu0 = LinearRegression().fit(X[t == 0], y[t == 0]).predict(X)\n    scores = mu1 - mu0 + t * (y - mu1) / ps - (1 - t) * (y - mu0) / (1 - ps)\n    return scores.mean()\n\n\ndef match_att(df, ps, caliper=0.05):\n    \"\"\"Match each member to the non-member with the closest logit propensity score (with replacement).\"\"\"\n    t, y = df[\"joined\"].to_numpy(), df[\"spend_after\"].to_numpy()\n    logit = np.log(ps / (1 - ps)).reshape(-1, 1)\n    nn = NearestNeighbors(n_neighbors=1).fit(logit[t == 0])\n    dist, idx = nn.kneighbors(logit[t == 1])\n    ok = dist[:, 0] <= caliper * logit.std()\n    return (y[t == 1][ok] - y[t == 0][idx[ok, 0]]).mean(), ok.mean()\n\n\ndef bootstrap(df, estimators, n_boot=200, seed=0):\n    \"\"\"Resample customers, refit the propensity model once per resample, and re-run every estimator.\"\"\"\n    rng = np.random.default_rng(seed)\n    draws = {name: [] for name in estimators}\n    for _ in range(n_boot):\n        b = df.iloc[rng.integers(0, len(df), len(df))].reset_index(drop=True)\n        ps_b = fit_propensity(b)\n        for name, fn in estimators.items():\n            draws[name].append(fn(b, ps_b))\n    return {name: np.percentile(d, [2.5, 97.5]) for name, d in draws.items()}\n\n\ndef main():\n    study = study_population(load_customers()).merge(load_truth(), on=\"customer_id\")\n    ps = fit_propensity(study)\n    att_true = study.loc[study[\"joined\"] == 1, \"tau\"].mean()\n    print(f\"true ATE {study['tau'].mean():.1f}   true ATT {att_true:.1f}\\n\")\n\n    est, kept = match_att(study, ps)\n    print(f\"matching (ATT)   {est:6.1f}   members matched within the caliper: {kept:.1%}\")\n    estimators = {\"IPW (ATE)\": ipw_ate, \"IPW (ATT)\": ipw_att, \"AIPW (ATE)\": aipw_ate}\n    intervals = bootstrap(study, estimators)\n    for name, fn in estimators.items():\n        lo, hi = intervals[name]\n        print(f\"{name:<16} {fn(study, ps):6.1f}   95% bootstrap CI {lo:6.1f} to {hi:6.1f}\")\n\nif __name__ == \"__main__\":\n    main()\n```"
+   },
+   "estimatedMinutes": 140
+  },
+  {
+   "slug": "difference-in-differences",
+   "title": "Difference-in-differences",
+   "summary": "Use the regional roll-out: compare the change in pilot regions with the change elsewhere, then check parallel trends with an event study and a placebo.",
+   "objectives": [
+    "Estimate the launch effect with a 2x2 DiD and a two-way fixed effects regression with clustered errors",
+    "Convert the launch effect into an effect per member and state the assumption",
+    "Check parallel trends with an event study and a placebo launch date"
+   ],
+   "lessons": [
+    "difference-in-differences",
+    "event-studies-and-parallel-trends"
+   ],
+   "milestone": {
+    "title": "M4 · The regional roll-out",
+    "goal": "A DiD estimate of what the launch did in the pilot regions, an event study showing flat pre-trends, and a placebo test.",
+    "deliverable": "did.py.",
+    "acceptanceCriteria": [
+     "The 2x2 table and the TWFE regression give the same estimate, with standard errors clustered by region",
+     "The 6-month effect per pilot customer is within a dollar of the true $21.1",
+     "The event study shows pre-launch coefficients near zero and the placebo launch gives an estimate near zero"
+    ],
+    "estimatedMinutes": 30,
+    "tasks": [
+     "Write region_months and two_by_two and print the 2x2 table.",
+     "Write did_regression and convert the result to a 6-month effect per pilot customer and per member.",
+     "Write event_study and print one coefficient per month.",
+     "Write placebo and check that a fake launch at month -6 gives zero."
+    ],
+    "starterCode": "```python title=\"did.py\"\n\"\"\"Difference-in-differences: pilot regions against the rest, before and after the launch.\"\"\"\nimport pandas as pd\nimport statsmodels.formula.api as smf\n\nfrom data import load_customers, load_monthly, load_truth\n\n\ndef region_months(panel, customers):\n    # TODO: merge region and pilot onto the panel, average spend by region and month,\n    #       add post (month >= 0) and treated_post (pilot * post)\n    raise NotImplementedError\n\n\ndef two_by_two(rm):\n    # TODO: the 2x2 table of mean spend by pilot and post, and the difference of differences\n    raise NotImplementedError\n\n\ndef did_regression(rm):\n    # TODO: spend ~ treated_post + C(region) + C(month), clustered by region\n    raise NotImplementedError\n\n\ndef event_study(rm, reference=-1):\n    # TODO: one pilot-by-month indicator for every month except `reference`, plus region and\n    #       month dummies; return a DataFrame of month, coef and se\n    raise NotImplementedError\n\n\ndef placebo(rm, fake_launch=-6):\n    # TODO: keep months < 0, pretend the launch was at fake_launch, run did_regression\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: print the 2x2 table, the DiD and TWFE estimates, the 6-month effect per pilot customer,\n    #       the effect per member (divide by take-up), the event study and the placebo\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python did.py` prints:\n\n```text title=\"output\"\nmean monthly spend per customer:\npost           before   after\npilot                        \nother regions  125.87  130.42\npilot regions  136.40  144.47\n\n2x2 difference-in-differences          3.52 per customer per month\ntwo-way fixed effects                   3.52  (se 0.23, 12 region clusters)\n6-month effect per pilot customer       21.1  (true 21.1)\ndivided by take-up 42.6% = per member   49.6  (true 49.5)\n\nevent study (pilot minus other regions, relative to month -1):\n  month -12    0.38  (se 0.53)  \n  month -11   -0.85  (se 0.51)  \n  month -10    0.07  (se 0.61)  \n  month  -9   -0.09  (se 0.50)  \n  month  -8    0.21  (se 0.65)  \n  month  -7    0.50  (se 0.56)  #\n  month  -6   -0.14  (se 0.56)  \n  month  -5    0.35  (se 0.56)  \n  month  -4    0.40  (se 0.63)  \n  month  -3   -0.04  (se 0.64)  \n  month  -2    0.54  (se 0.61)  #\n  month   0    3.38  (se 0.87)  ###\n  month   1    3.25  (se 0.53)  ###\n  month   2    3.62  (se 0.74)  ####\n  month   3    3.83  (se 0.55)  ####\n  month   4    3.84  (se 0.77)  ####\n  month   5    3.89  (se 0.80)  ####\n\nplacebo launch at month -6: 0.15 (se 0.18)\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"did.py\"\n\"\"\"Difference-in-differences: pilot regions against the rest, before and after the launch.\"\"\"\nimport pandas as pd\nimport statsmodels.formula.api as smf\n\nfrom data import load_customers, load_monthly, load_truth\n\n\ndef region_months(panel, customers):\n    \"\"\"Average spend per region and month, with the pilot flag and the post-launch flag.\"\"\"\n    df = panel.merge(customers[[\"customer_id\", \"region\", \"pilot\"]], on=\"customer_id\")\n    out = df.groupby([\"region\", \"month\"], as_index=False).agg(spend=(\"spend\", \"mean\"), pilot=(\"pilot\", \"first\"))\n    out[\"post\"] = (out[\"month\"] >= 0).astype(int)\n    out[\"treated_post\"] = out[\"pilot\"] * out[\"post\"]\n    return out\n\n\ndef two_by_two(rm):\n    \"\"\"The four means and the difference of differences, per customer per month.\"\"\"\n    means = rm.groupby([\"pilot\", \"post\"])[\"spend\"].mean().unstack()\n    did = (means.loc[1, 1] - means.loc[1, 0]) - (means.loc[0, 1] - means.loc[0, 0])\n    return means, did\n\n\ndef did_regression(rm):\n    \"\"\"Two-way fixed effects: region and month dummies, standard errors clustered by region.\"\"\"\n    fit = smf.ols(\"spend ~ treated_post + C(region) + C(month)\", data=rm).fit(\n        cov_type=\"cluster\", cov_kwds={\"groups\": rm[\"region\"]})\n    return fit.params[\"treated_post\"], fit.bse[\"treated_post\"]\n\n\ndef event_study(rm, reference=-1):\n    \"\"\"One coefficient per month for pilot regions, relative to the month before launch.\"\"\"\n    df = rm.copy()\n    months = sorted(m for m in df[\"month\"].unique() if m != reference)\n    terms = []\n    for m in months:\n        name = f\"pilot_m{m + 12}\"          # names cannot hold a minus sign, so shift by 12\n        df[name] = ((df[\"month\"] == m) & (df[\"pilot\"] == 1)).astype(int)\n        terms.append(name)\n    fit = smf.ols(\"spend ~ \" + \" + \".join(terms) + \" + C(region) + C(month)\", data=df).fit(\n        cov_type=\"cluster\", cov_kwds={\"groups\": df[\"region\"]})\n    return pd.DataFrame({\"month\": months, \"coef\": [fit.params[t] for t in terms],\n                         \"se\": [fit.bse[t] for t in terms]})\n\n\ndef placebo(rm, fake_launch=-6):\n    \"\"\"Pretend the launch happened at `fake_launch` and use only real pre-launch months.\"\"\"\n    pre = rm[rm[\"month\"] < 0].copy()\n    pre[\"post\"] = (pre[\"month\"] >= fake_launch).astype(int)\n    pre[\"treated_post\"] = pre[\"pilot\"] * pre[\"post\"]\n    return did_regression(pre)\n\n\ndef main():\n    customers = load_customers()\n    rm = region_months(load_monthly(), customers)\n    means, did = two_by_two(rm)\n    print(\"mean monthly spend per customer:\")\n    print(means.round(2).rename(index={0: \"other regions\", 1: \"pilot regions\"},\n                                columns={0: \"before\", 1: \"after\"}).to_string())\n    print(f\"\\n2x2 difference-in-differences        {did:6.2f} per customer per month\")\n\n    est, se = did_regression(rm)\n    print(f\"two-way fixed effects                 {est:6.2f}  (se {se:.2f}, 12 region clusters)\")\n    pilot = customers[customers[\"pilot\"] == 1].merge(load_truth(), on=\"customer_id\")\n    take_up = pilot[\"joined\"].mean()\n    print(f\"6-month effect per pilot customer     {6 * est:6.1f}  (true {(pilot['joined'] * pilot['tau']).mean():.1f})\")\n    print(f\"divided by take-up {take_up:.1%} = per member {6 * est / take_up:6.1f}  \"\n          f\"(true {pilot.loc[pilot['joined'] == 1, 'tau'].mean():.1f})\")\n\n    print(\"\\nevent study (pilot minus other regions, relative to month -1):\")\n    for r in event_study(rm).itertuples():\n        bar = \"#\" * max(0, round(r.coef))\n        print(f\"  month {r.month:>3}  {r.coef:6.2f}  (se {r.se:.2f})  {bar}\")\n    p_est, p_se = placebo(rm)\n    print(f\"\\nplacebo launch at month -6: {p_est:.2f} (se {p_se:.2f})\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   },
+   "estimatedMinutes": 135
+  },
+  {
+   "slug": "discontinuities-and-instruments",
+   "title": "Regression discontinuity and instrumental variables",
+   "summary": "Use two pieces of near-random variation in who joined: the $2,000 auto-enrol cutoff and the randomly sent invitation letter.",
+   "objectives": [
+    "Estimate a fuzzy RD at the auto-enrol cutoff and check the design",
+    "Estimate the effect for letter compliers by Wald and 2SLS",
+    "Explain which population each estimate describes and why they differ"
+   ],
+   "lessons": [
+    "regression-discontinuity",
+    "instrumental-variables"
+   ],
+   "milestone": {
+    "title": "M5 · The cutoff and the letter",
+    "goal": "A fuzzy RD estimate for customers near $2,000 with design checks, and a 2SLS estimate for customers the letter moved.",
+    "deliverable": "rdd.py and iv.py.",
+    "acceptanceCriteria": [
+     "The RD first stage is about 0.5 and the placebo outcomes show no significant jump",
+     "The fuzzy RD interval at the widest bandwidth contains the true local effect of $47.8",
+     "The first-stage F statistic is reported, and 2SLS with covariates is within one standard error of the true LATE of $62.4"
+    ],
+    "estimatedMinutes": 30,
+    "tasks": [
+     "Copy rdd.py from the first lesson, run it and read the bandwidth table.",
+     "Check the placebo outcomes and the density table.",
+     "Write wald, first_stage and two_sls in iv.py.",
+     "Compare 2SLS with and without covariates and explain the difference in standard errors."
+    ],
+    "starterCode": "rdd.py is given in full in the first lesson of this module. Start iv.py from this outline.\n\n```python title=\"iv.py\"\n\"\"\"Instrumental variables: the random invitation letter as an instrument for joining.\"\"\"\nimport statsmodels.formula.api as smf\nfrom linearmodels.iv import IV2SLS\n\nfrom data import COVARIATES, load_customers, load_truth, study_population\n\nCONTROLS = \" + \".join(COVARIATES)\n\n\ndef wald(df):\n    # TODO: difference in mean spend by invited, difference in share joined by invited, and their ratio\n    raise NotImplementedError\n\n\ndef first_stage(df):\n    # TODO: OLS of joined on invited + CONTROLS; return the coefficient and its F (t squared)\n    raise NotImplementedError\n\n\ndef two_sls(df, controls=True):\n    # TODO: IV2SLS.from_formula(\"spend_after ~ 1 + ... + [joined ~ invited]\"), robust standard errors\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: print take-up with and without the letter, the Wald ratio, the first stage,\n    #       2SLS without and with covariates, the true LATE and OLS for comparison\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python rdd.py` prints:\n\n```text title=\"output\"\nshare joined just below the cutoff 45.5%, just above 100.0%\nbandwidth 300: n 3,009  first stage 0.518  reduced form  16.9  fuzzy RD  32.7 (se 18.3)\nbandwidth 500: n 5,107  first stage 0.510  reduced form  18.9  fuzzy RD  37.1 (se 14.1)\nbandwidth 800: n 8,546  first stage 0.507  reduced form  22.3  fuzzy RD  44.0 (se 11.1)\ntrue effect within $200 of the cutoff 47.8\n\nplacebo outcomes (should not jump):\n  age            jump  -0.91 (se 0.84)\n  email_opt_in   jump   0.01 (se 0.03)\n  tenure_months  jump   2.04 (se 1.75)\n\ncustomers per $100 bin around the cutoff:\nx\n[-500, -400)    776\n[-400, -300)    712\n[-300, -200)    643\n[-200, -100)    587\n[-100, 0)       537\n[0, 100)        443\n[100, 200)      443\n[200, 300)      356\n[300, 400)      338\n[400, 500)      272\n```\n\nand `python iv.py` prints:\n\n```text title=\"output\"\nletters sent 5,406 of 11,105; joined with letter 32.9%, without 13.6%\nWald: effect of the letter on spend 12.2 / on joining 0.192 = 63.6\nfirst stage with covariates: 0.193, F = 694\n2SLS without covariates     63.6  (se 20.1)\n2SLS with covariates        69.1  (se  7.1)\ntrue LATE for compliers 62.4  (compliers are 19.3% of the study population)\nOLS with the same covariates, for comparison 61.8\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"rdd.py\"\n\"\"\"Fuzzy regression discontinuity at the auto-enrol cutoff of $2,000 in 12-month spend.\"\"\"\nimport numpy as np\nimport pandas as pd\nimport statsmodels.formula.api as smf\nfrom linearmodels.iv import IV2SLS\n\nfrom data import AUTO_ENROL, load_customers, load_truth\n\n\ndef running_frame(customers):\n    \"\"\"Pilot customers with the running variable centred on the cutoff.\"\"\"\n    df = customers[customers[\"pilot\"] == 1].copy()\n    df[\"x\"] = df[\"prior_spend\"] - AUTO_ENROL\n    df[\"above\"] = (df[\"x\"] >= 0).astype(int)\n    return df\n\n\ndef window(df, bandwidth):\n    \"\"\"Customers within `bandwidth` dollars of the cutoff, with triangular kernel weights.\"\"\"\n    w = df[df[\"x\"].abs() < bandwidth].copy()\n    w[\"kernel\"] = 1 - w[\"x\"].abs() / bandwidth\n    return w\n\n\ndef jump(df, outcome, bandwidth):\n    \"\"\"Local linear fit on each side; the coefficient on `above` is the jump at the cutoff.\"\"\"\n    w = window(df, bandwidth)\n    fit = smf.wls(f\"{outcome} ~ above + x + above:x\", data=w, weights=w[\"kernel\"]).fit(cov_type=\"HC1\")\n    return fit.params[\"above\"], fit.bse[\"above\"]\n\n\ndef fuzzy_rd(df, bandwidth):\n    \"\"\"Two-stage least squares inside the window: `above` is the instrument for `joined`.\"\"\"\n    w = window(df, bandwidth)\n    w[\"above_x\"] = w[\"above\"] * w[\"x\"]\n    fit = IV2SLS.from_formula(\"spend_after ~ 1 + x + above_x + [joined ~ above]\", data=w,\n                              weights=w[\"kernel\"]).fit(cov_type=\"robust\")\n    return fit.params[\"joined\"], fit.std_errors[\"joined\"], len(w)\n\n\ndef density_check(df, width=100, bins=5):\n    \"\"\"Counts in equal bins either side of the cutoff: a pile-up just above would mean sorting.\"\"\"\n    edges = np.arange(-bins * width, bins * width + 1, width)\n    return pd.cut(df[\"x\"], edges, right=False).value_counts(sort=False)\n\n\ndef main():\n    df = running_frame(load_customers()).merge(load_truth(), on=\"customer_id\")\n    print(f\"share joined just below the cutoff {df.loc[df['x'].between(-100, -1), 'joined'].mean():.1%}, \"\n          f\"just above {df.loc[df['x'].between(0, 99), 'joined'].mean():.1%}\")\n    for h in (300, 500, 800):\n        fs, _ = jump(df, \"joined\", h)\n        rf, rf_se = jump(df, \"spend_after\", h)\n        est, se, n = fuzzy_rd(df, h)\n        print(f\"bandwidth {h:>3}: n {n:>5,}  first stage {fs:.3f}  reduced form {rf:5.1f}  \"\n              f\"fuzzy RD {est:5.1f} (se {se:4.1f})\")\n    print(f\"true effect within $200 of the cutoff {df.loc[df['x'].abs() < 200, 'tau'].mean():.1f}\")\n\n    print(\"\\nplacebo outcomes (should not jump):\")\n    for col in (\"age\", \"email_opt_in\", \"tenure_months\"):\n        est, se = jump(df, col, 500)\n        print(f\"  {col:<14} jump {est:6.2f} (se {se:.2f})\")\n    print(\"\\ncustomers per $100 bin around the cutoff:\")\n    print(density_check(df).to_string())\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"iv.py\"\n\"\"\"Instrumental variables: the random invitation letter as an instrument for joining.\"\"\"\nimport statsmodels.formula.api as smf\nfrom linearmodels.iv import IV2SLS\n\nfrom data import COVARIATES, load_customers, load_truth, study_population\n\nCONTROLS = \" + \".join(COVARIATES)\n\n\ndef wald(df):\n    \"\"\"Effect of the letter on spend divided by its effect on joining (no covariates).\"\"\"\n    itt = df.groupby(\"invited\")[\"spend_after\"].mean().diff().iloc[-1]\n    first = df.groupby(\"invited\")[\"joined\"].mean().diff().iloc[-1]\n    return itt, first, itt / first\n\n\ndef first_stage(df):\n    \"\"\"Regress joining on the letter and the covariates; report the letter's coefficient and F.\"\"\"\n    fit = smf.ols(f\"joined ~ invited + {CONTROLS}\", data=df).fit(cov_type=\"HC1\")\n    return fit.params[\"invited\"], fit.tvalues[\"invited\"] ** 2\n\n\ndef two_sls(df, controls=True):\n    formula = f\"spend_after ~ 1 + {CONTROLS if controls else '1'} + [joined ~ invited]\"\n    fit = IV2SLS.from_formula(formula, data=df).fit(cov_type=\"robust\")\n    return fit.params[\"joined\"], fit.std_errors[\"joined\"]\n\n\ndef main():\n    study = study_population(load_customers()).merge(load_truth(), on=\"customer_id\")\n    print(f\"letters sent {study['invited'].sum():,} of {len(study):,}; \"\n          f\"joined with letter {study.loc[study['invited'] == 1, 'joined'].mean():.1%}, \"\n          f\"without {study.loc[study['invited'] == 0, 'joined'].mean():.1%}\")\n    itt, first, ratio = wald(study)\n    print(f\"Wald: effect of the letter on spend {itt:.1f} / on joining {first:.3f} = {ratio:.1f}\")\n    coef, f_stat = first_stage(study)\n    print(f\"first stage with covariates: {coef:.3f}, F = {f_stat:,.0f}\")\n    for label, use in ((\"2SLS without covariates\", False), (\"2SLS with covariates\", True)):\n        est, se = two_sls(study, controls=use)\n        print(f\"{label:<25} {est:6.1f}  (se {se:4.1f})\")\n    print(f\"true LATE for compliers {study.loc[study['complier'] == 1, 'tau'].mean():.1f}  \"\n          f\"(compliers are {study['complier'].mean():.1%} of the study population)\")\n    ols = smf.ols(f\"spend_after ~ joined + {CONTROLS}\", data=study).fit(cov_type=\"HC1\")\n    print(f\"OLS with the same covariates, for comparison {ols.params['joined']:.1f}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   },
+   "estimatedMinutes": 140
+  },
+  {
+   "slug": "heterogeneity-and-robustness",
+   "title": "Heterogeneous effects and robustness",
+   "summary": "Find out who gains most, turn that into a targeting rule, and measure how much a hidden confounder could change the answer.",
+   "objectives": [
+    "Estimate CATEs with meta-learners and a causal forest in EconML and evaluate them on held-out data",
+    "Run DoWhy refutation tests and an omitted-variable sensitivity analysis",
+    "Write up an estimate with its population, assumptions, checks and limits"
+   ],
+   "lessons": [
+    "heterogeneous-effects-and-uplift",
+    "sensitivity-analysis-and-reporting"
+   ],
+   "milestone": {
+    "title": "M6 · Who to target, and how sure we are",
+    "goal": "A comparison of four CATE models with a targeting rule, and a robustness section with refutation tests and a sensitivity analysis.",
+    "deliverable": "uplift.py and robustness.py.",
+    "acceptanceCriteria": [
+     "Every CATE model is fitted on one half of the data and judged on the other",
+     "Targeting the top 30% by the best model reaches customers whose true average effect is well above the random 30%",
+     "All three DoWhy refuters pass and the bias grid shows the strength needed to explain the effect away"
+    ],
+    "estimatedMinutes": 30,
+    "tasks": [
+     "Copy uplift.py from the first lesson and run it; pick the model you would use and say why.",
+     "Write refutations with DoWhy's three refuters.",
+     "Write benchmark_leave_one_out and bias_grid.",
+     "Write three sentences on how strong a hidden confounder would have to be."
+    ],
+    "starterCode": "uplift.py is given in full in the first lesson of this module. Start robustness.py from this outline.\n\n```python title=\"robustness.py\"\n\"\"\"How much should we trust the estimate? Refutation tests and a sensitivity analysis.\"\"\"\nimport warnings\n\nimport numpy as np\nfrom dowhy import CausalModel\n\nfrom adjust import GRAPH, ols_effect\nfrom data import COVARIATES, load_customers, study_population\n\nwarnings.filterwarnings(\"ignore\")\n\n\ndef refutations(df, n_sims=50):\n    # TODO: build the CausalModel, identify, estimate with backdoor.linear_regression, then run\n    #       placebo_treatment_refuter (placebo_type=\"permute\"), random_common_cause and\n    #       data_subset_refuter (subset_fraction=0.5); return the estimate and {name: (new effect, p-value)}\n    raise NotImplementedError\n\n\ndef benchmark_leave_one_out(df):\n    # TODO: the full estimate, and how far it moves when each covariate is left out\n    raise NotImplementedError\n\n\ndef bias_grid(estimate, gammas=(10, 25, 50, 100), deltas=(0.1, 0.25, 0.5)):\n    # TODO: print estimate - gamma * delta for every pair\n    raise NotImplementedError\n\n\ndef main():\n    # TODO: run all three and print what it would take to explain the effect away\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "expectedOutput": "`python uplift.py` prints:\n\n```text title=\"output\"\ntest customers 5,553; their average true effect 65.8\nmodel             ATE  RMSE vs truth   corr  top 30% true  top 30% DR\nS-learner        65.0           20.6   0.65          88.3        85.3\nT-learner        68.0           26.1   0.63          88.0        91.3\nX-learner        66.6           20.6   0.72          91.9        90.6\ncausal forest    67.2           16.6   0.80          94.1        92.4\nperfect                                              98.1\ncustomer 9238: visits 31, email 0 -> 70 (95% CI 52 to 87), true 60\ncustomer 24693: visits 42, email 0 -> 65 (95% CI 49 to 81), true 48\ncustomer 6010: visits 53, email 1 -> 74 (95% CI 49 to 98), true 62\n```\n\nand `python robustness.py` prints:\n\n```text title=\"output\"\nestimate 61.9\n  placebo treatment    new effect    -0.2   p-value 0.46\n  random common cause  new effect    61.9   p-value 0.45\n  half of the data     new effect    62.1   p-value 0.44\n\nleave one confounder out (change in the estimate):\n  without prior_spend      +63.1\n  without email_opt_in      +1.3\n  without prior_visits      +1.0\n  without age               -0.1\n  without urban             +0.1\n  without tenure_months     +0.0\n\nremaining effect if a hidden binary trait existed (rows: gamma in $, columns: delta):\n             0.1    0.25     0.5\n    10      60.8    59.3    56.8\n    25      59.3    55.6    49.3\n    50      56.8    49.3    36.8\n   100      51.8    36.8    11.8\n\nto explain away all of 61.8, gamma x delta must reach 61.8: for example a trait worth $124 that is 50 points more common among members\n```",
+    "solution": "A complete version of the files for this milestone. Compare it with yours after you have tried.\n\n```python title=\"uplift.py\"\n\"\"\"Who gains most from the programme? Meta-learners and a causal forest, checked on held-out customers.\"\"\"\nimport warnings\n\nimport numpy as np\nfrom econml.dml import CausalForestDML\nfrom econml.metalearners import SLearner, TLearner, XLearner\nfrom sklearn.ensemble import GradientBoostingClassifier, GradientBoostingRegressor\nfrom sklearn.linear_model import LinearRegression, LogisticRegression\nfrom sklearn.model_selection import train_test_split\n\nfrom data import COVARIATES, load_customers, load_truth, study_population\nfrom propensity import features\n\nwarnings.filterwarnings(\"ignore\")\nTARGET_SHARE = 0.3   # the marketing team can afford to invite 30% of customers\n\n\ndef gbr():\n    return GradientBoostingRegressor(n_estimators=200, max_depth=3, learning_rate=0.05, random_state=0)\n\n\ndef fit_learners(X, t, y):\n    learners = {\n        \"S-learner\": SLearner(overall_model=gbr()),\n        \"T-learner\": TLearner(models=gbr()),\n        \"X-learner\": XLearner(models=gbr(), propensity_model=LogisticRegression(max_iter=2000)),\n        \"causal forest\": CausalForestDML(model_y=gbr(),\n                                         model_t=GradientBoostingClassifier(random_state=0),\n                                         discrete_treatment=True, n_estimators=400,\n                                         min_samples_leaf=20, random_state=0),\n    }\n    for name, est in learners.items():\n        est.fit(y, t, X=X)\n    return learners\n\n\ndef dr_scores(X_tr, t_tr, y_tr, X_te, t_te, y_te):\n    \"\"\"Doubly robust per-customer effect scores on the test half, from models fitted on the train half.\"\"\"\n    ps = LogisticRegression(max_iter=2000).fit(X_tr, t_tr).predict_proba(X_te)[:, 1].clip(0.01, 0.99)\n    mu1 = LinearRegression().fit(X_tr[t_tr == 1], y_tr[t_tr == 1]).predict(X_te)\n    mu0 = LinearRegression().fit(X_tr[t_tr == 0], y_tr[t_tr == 0]).predict(X_te)\n    return mu1 - mu0 + t_te * (y_te - mu1) / ps - (1 - t_te) * (y_te - mu0) / (1 - ps)\n\n\ndef top_share_effect(pred, values, share=TARGET_SHARE):\n    \"\"\"Average of `values` over the customers with the highest predicted effects.\"\"\"\n    top = np.argsort(-pred)[: int(share * len(pred))]\n    return values[top].mean()\n\n\ndef main():\n    study = study_population(load_customers()).merge(load_truth(), on=\"customer_id\")\n    X = features(study).to_numpy()\n    t, y, tau = study[\"joined\"].to_numpy(), study[\"spend_after\"].to_numpy(), study[\"tau\"].to_numpy()\n    idx_tr, idx_te = train_test_split(np.arange(len(study)), test_size=0.5, random_state=0)\n\n    learners = fit_learners(X[idx_tr], t[idx_tr], y[idx_tr])\n    scores = dr_scores(X[idx_tr], t[idx_tr], y[idx_tr], X[idx_te], t[idx_te], y[idx_te])\n    print(f\"test customers {len(idx_te):,}; their average true effect {tau[idx_te].mean():.1f}\")\n    print(f\"{'model':<14} {'ATE':>6} {'RMSE vs truth':>14} {'corr':>6} {'top 30% true':>13} {'top 30% DR':>11}\")\n    for name, est in learners.items():\n        pred = est.effect(X[idx_te])\n        rmse = np.sqrt(np.mean((pred - tau[idx_te]) ** 2))\n        corr = np.corrcoef(pred, tau[idx_te])[0, 1]\n        print(f\"{name:<14} {pred.mean():6.1f} {rmse:14.1f} {corr:6.2f} \"\n              f\"{top_share_effect(pred, tau[idx_te]):13.1f} {top_share_effect(pred, scores):11.1f}\")\n    print(f\"{'perfect':<14} {'':>6} {'':>14} {'':>6} {top_share_effect(tau[idx_te], tau[idx_te]):13.1f}\")\n\n    forest = learners[\"causal forest\"]\n    lo, hi = forest.effect_interval(X[idx_te][:3], alpha=0.05)\n    for i in range(3):\n        c = study.iloc[idx_te[i]]\n        print(f\"customer {int(c['customer_id'])}: visits {int(c['prior_visits'])}, email {int(c['email_opt_in'])} -> \"\n              f\"{forest.effect(X[idx_te][i:i + 1])[0]:.0f} (95% CI {lo[i]:.0f} to {hi[i]:.0f}), true {c['tau']:.0f}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python title=\"robustness.py\"\n\"\"\"How much should we trust the estimate? Refutation tests and a sensitivity analysis.\"\"\"\nimport warnings\n\nimport numpy as np\nfrom dowhy import CausalModel\n\nfrom adjust import GRAPH, ols_effect\nfrom data import COVARIATES, load_customers, study_population\n\nwarnings.filterwarnings(\"ignore\")\n\n\ndef refutations(df, n_sims=50):\n    \"\"\"DoWhy's built-in checks: each changes the data in a way that should (or should not) move the estimate.\"\"\"\n    model = CausalModel(data=df, treatment=\"joined\", outcome=\"spend_after\", graph=GRAPH)\n    estimand = model.identify_effect(proceed_when_unidentifiable=True)\n    estimate = model.estimate_effect(estimand, method_name=\"backdoor.linear_regression\")\n    checks = {\n        \"placebo treatment\": dict(method_name=\"placebo_treatment_refuter\", placebo_type=\"permute\"),\n        \"random common cause\": dict(method_name=\"random_common_cause\"),\n        \"half of the data\": dict(method_name=\"data_subset_refuter\", subset_fraction=0.5),\n    }\n    results = {}\n    for name, kwargs in checks.items():\n        r = model.refute_estimate(estimand, estimate, num_simulations=n_sims, random_seed=0, **kwargs)\n        results[name] = (r.new_effect, r.refutation_result[\"p_value\"])\n    return estimate.value, results\n\n\ndef benchmark_leave_one_out(df):\n    \"\"\"How far the estimate moves when each observed confounder is left out.\"\"\"\n    full, _ = ols_effect(df, COVARIATES)\n    return full, {c: ols_effect(df, [x for x in COVARIATES if x != c])[0] - full for c in COVARIATES}\n\n\ndef bias_grid(estimate, gammas=(10, 25, 50, 100), deltas=(0.1, 0.25, 0.5)):\n    \"\"\"Omitted-variable bias for a binary hidden trait U: bias = gamma x delta.\n\n    gamma: extra 6-month spend from having U; delta: how much more common U is among members,\n    after the covariates. The estimate minus the bias is what remains of the effect.\n    \"\"\"\n    print(\"remaining effect if a hidden binary trait existed (rows: gamma in $, columns: delta):\")\n    print(\"        \" + \"\".join(f\"{d:>8}\" for d in deltas))\n    for g in gammas:\n        print(f\"  {g:>4}  \" + \"\".join(f\"{estimate - g * d:8.1f}\" for d in deltas))\n\n\ndef main():\n    study = study_population(load_customers())\n    cols = COVARIATES + [\"joined\", \"spend_after\", \"visits_after\", \"survey_response\"]\n    value, results = refutations(study[cols])\n    print(f\"estimate {value:.1f}\")\n    for name, (new, p) in results.items():\n        print(f\"  {name:<20} new effect {new:7.1f}   p-value {p:.2f}\")\n\n    full, shifts = benchmark_leave_one_out(study)\n    print(\"\\nleave one confounder out (change in the estimate):\")\n    for c, s in sorted(shifts.items(), key=lambda kv: -abs(kv[1])):\n        print(f\"  without {c:<14} {s:+7.1f}\")\n    print()\n    bias_grid(full)\n    print(f\"\\nto explain away all of {full:.1f}, gamma x delta must reach {full:.1f}: \"\n          f\"for example a trait worth ${full / 0.5:.0f} that is 50 points more common among members\")\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+   },
+   "estimatedMinutes": 145
+  }
+ ]
+}
